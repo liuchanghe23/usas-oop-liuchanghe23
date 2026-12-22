@@ -5,3 +5,5 @@
 *.sh text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+# Keep the original byte-level evidence hashes valid across Windows and Linux.
+course-project/experiments/t11/2026-12-21/*.json -text

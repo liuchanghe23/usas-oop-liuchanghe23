@@ -1,0 +1,112 @@
+{
+  "systemId": "otel-demo-t13",
+  "revision": "dedc0178918e260823323b8d95005a8cb924b007",
+  "environment": "DEPLOYMENT",
+  "entities": [
+    {
+      "id": "router",
+      "kind": "service",
+      "facts": {
+        "capability.load_balancer": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "timeoutMs": {
+          "value": 200,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "outlierEjection": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "latencyWeighted": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "inflightWeighted": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quotes",
+      "kind": "replica-group",
+      "facts": {
+        "capability.health_check": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "replicaCount": {
+          "value": 3,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "health.portOrProcessOnly": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "router",
+      "to": "quotes",
+      "type": "BALANCES",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    }
+  ],
+  "facts": {},
+  "evidence": [
+    {
+      "id": "config",
+      "kind": "SOURCE",
+      "scope": "oop-t11/t13",
+      "locator": "scripts/verify_t13.py",
+      "detail": "按 TCP 就绪状态轮询三个 quote 实例。replicas 角色是一个实例组。"
+    },
+    {
+      "id": "runtime",
+      "kind": "RUNTIME",
+      "scope": "oop-t11/t13",
+      "locator": "experiments/five/2026-12-22/t13.json",
+      "detail": "核对目标、镜像和实际参数；动态结论未作为匹配输入。"
+    }
+  ]
+}

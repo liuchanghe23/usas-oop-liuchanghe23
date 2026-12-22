@@ -155,7 +155,59 @@ public class PlanningService {
               "Protection",
               "A recorded duplicate is rejected atomically with its side effect",
               List.of("protection.dedup")));
-    } else throw Problem.bad("RULESET_NOT_IMPLEMENTED", "No plan compiler for this template");
+    } else {
+      if (!request.strategy().equals("PRECISE"))
+        throw Problem.bad("INVALID_STRATEGY", "Select a specific dependency or replica");
+      injectPoint = "on_request";
+      targets.putAll(binding.roles());
+      switch (match.templateId()) {
+        case "DT-TIMEOUT-INV-001" -> {
+          faultType = "response_delay";
+          executors.add("delay.downstream");
+          parameters.put("duration", new Parameter(120000, "ms", List.of(), "T03: 120 seconds"));
+          derived(parameters, blockers, profile, targets, "delay", "(caller + callee * attempts) / 2",
+              a -> Math.addExact(a[0], Math.multiplyExact(a[1], a[2])) / 2,
+              "caller.timeoutMs", "callee.timeoutMs", "callee.maxAttempts");
+          observations.add(new Observation("Exposure", "Delay on the downstream response",
+              List.of("exposure.delay")));
+          observations.add(new Observation("Activation", "Caller times out", List.of("caller.timeout")));
+          observations.add(new Observation("Consequence",
+              "Same trace completes after caller timeout and worker occupancy exceeds baseline",
+              List.of("trace.completion", "worker.occupancy")));
+        }
+        case "DT-PROBE-CASCADE-001" -> {
+          faultType = "service_unavailable";
+          executors.add("dependency.unavailable");
+          derived(parameters, blockers, profile, targets, "duration", "failureThreshold * periodMs * 1.5",
+              a -> Math.multiplyExact(Math.multiplyExact(a[0], a[1]), 3) / 2,
+              "service.failureThreshold", "service.periodMs");
+          observations.add(new Observation("Exposure", "Measure dependency outage",
+              List.of("dependency.availability")));
+          observations.add(new Observation("Activation", "Liveness probe fails",
+              List.of("liveness.events")));
+          observations.add(new Observation("Consequence",
+              "Multiple replicas restart during the fault and business outage exceeds dependency outage",
+              List.of("pod.uid_restart", "business.availability")));
+        }
+        case "DT-GRAY-LB-001" -> {
+          faultType = "response_delay";
+          executors.add("delay.single_replica");
+          parameters.put("duration", new Parameter(300000, "ms", List.of(), "T13: 300 seconds"));
+          derived(parameters, blockers, profile, targets, "delay", "caller.timeoutMs * 0.7",
+              a -> Math.multiplyExact(a[0], 7) / 10, "caller.timeoutMs");
+          observations.add(new Observation("Exposure", "Select exactly one member of the replica group",
+              List.of("exposure.delay")));
+          observations.add(new Observation("Activation", "The slow member remains healthy",
+              List.of("replica.latency", "replica.health")));
+          observations.add(new Observation("Consequence",
+              "After 60 s its traffic share stays near baseline and overall p99 remains elevated",
+              List.of("replica.share", "overall.p99")));
+        }
+        default -> throw Problem.bad("RULESET_NOT_IMPLEMENTED", "No plan compiler for this template");
+      }
+      observations.add(new Observation("Protection", "Compare the same exposure and a healthy control",
+          List.of("recovery.healthy")));
+    }
     for (String capability : executors)
       if (!request.catalog().executorCapabilities().contains(capability))
         blockers.add(new Blocker("UNSUPPORTED", "Declared executor lacks " + capability));
@@ -266,10 +318,34 @@ public class PlanningService {
       blockers.add(
           new Blocker(
               "PARAMETER_UNRESOLVED",
-              "Need confirmed positive integer " + subject + "." + key + " in milliseconds"));
+              "Need confirmed positive integer " + subject + "." + key));
       return null;
     }
     return fact.value().longValue();
+  }
+
+  private void derived(
+      Map<String, Parameter> parameters, List<Blocker> blockers, ProfileInput profile,
+      Map<String, String> roles, String name, String formula,
+      java.util.function.ToLongFunction<long[]> compute, String... inputs) {
+    long[] values = new long[inputs.length];
+    Set<String> refs = new LinkedHashSet<>();
+    for (int i = 0; i < inputs.length; i++) {
+      int split = inputs[i].indexOf('.');
+      String subject = roles.get(inputs[i].substring(0, split));
+      String key = inputs[i].substring(split + 1);
+      Long value = positiveFact(profile, subject, key, blockers);
+      if (value == null) return;
+      values[i] = value;
+      refs.addAll(evaluator.fact(profile, subject, key).evidenceIds());
+    }
+    try {
+      long value = compute.applyAsLong(values);
+      if (value <= 0) throw new ArithmeticException();
+      parameters.put(name, new Parameter(value, "ms", List.copyOf(refs), formula + "; floor to ms"));
+    } catch (ArithmeticException e) {
+      blockers.add(new Blocker("PARAMETER_UNRESOLVED", "Out of range: " + formula));
+    }
   }
 
   private Parameter parameter(

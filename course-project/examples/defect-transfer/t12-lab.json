@@ -1,0 +1,97 @@
+{
+  "systemId": "otel-demo-t12",
+  "revision": "dedc0178918e260823323b8d95005a8cb924b007",
+  "environment": "DEPLOYMENT",
+  "entities": [
+    {
+      "id": "shipping",
+      "kind": "service",
+      "facts": {
+        "capability.liveness_probe": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "capability.replicas": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "replicaCount": {
+          "value": 2,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "periodMs": {
+          "value": 3000,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "failureThreshold": {
+          "value": 2,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quote",
+      "kind": "service",
+      "facts": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "shipping",
+      "to": "quote",
+      "type": "SYNC_CALL",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    },
+    {
+      "from": "shipping",
+      "to": "quote",
+      "type": "LIVENESS_PROBES",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    }
+  ],
+  "facts": {},
+  "evidence": [
+    {
+      "id": "config",
+      "kind": "SOURCE",
+      "scope": "oop-t11/t12",
+      "locator": "scripts/verify_t12.py",
+      "detail": "external 组，两个 shipping 实例的探针与业务均访问同一独立 quote。"
+    },
+    {
+      "id": "runtime",
+      "kind": "RUNTIME",
+      "scope": "oop-t11/t12",
+      "locator": "experiments/five/2026-12-22/t12.json",
+      "detail": "核对目标、镜像和实际参数；动态结论未作为匹配输入。"
+    }
+  ]
+}

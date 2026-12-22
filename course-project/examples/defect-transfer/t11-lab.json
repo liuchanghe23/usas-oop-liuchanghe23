@@ -1,0 +1,160 @@
+{
+  "systemId": "otel-demo-t11",
+  "revision": "dedc0178918e260823323b8d95005a8cb924b007",
+  "environment": "DEPLOYMENT",
+  "entities": [
+    {
+      "id": "checkout",
+      "kind": "service",
+      "facts": {
+        "capability.side_effect_write": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "capability.publish": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "sideEffectBeforePublish": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "effectAndPublishIndependent": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "durableRetry.present": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "outbox.present": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "cdc.present": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "reconciliation.present": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "publish.acks": {
+          "value": 0,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "downstreamRecoveryBoundMs": {
+          "value": 45000,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kafka",
+      "kind": "service",
+      "facts": {
+        "capability.queue": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "accounting",
+      "kind": "service",
+      "facts": {
+        "capability.consume": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "checkout",
+      "to": "kafka",
+      "type": "PUBLISHES",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    },
+    {
+      "from": "kafka",
+      "to": "accounting",
+      "type": "DELIVERS",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    }
+  ],
+  "facts": {},
+  "evidence": [
+    {
+      "id": "config",
+      "kind": "SOURCE",
+      "scope": "oop-t11/t11",
+      "locator": "OpenTelemetry Demo 3.1.0: src/checkout/main.go, src/checkout/kafka/producer.go, scripts/t11-lab-prepare.py",
+      "detail": "仅限原版 PlaceOrder 的支付到发布路径和隔离集群的 13 个组件。无外部补偿任务；未将观测耗时当成配置预算。"
+    },
+    {
+      "id": "runtime",
+      "kind": "RUNTIME",
+      "scope": "oop-t11/t11",
+      "locator": "experiments/t11/2026-12-21/long-evidence.json",
+      "detail": "核对目标、镜像和实际参数；动态结论未作为匹配输入。"
+    }
+  ]
+}

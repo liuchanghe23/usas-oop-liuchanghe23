@@ -1,0 +1,94 @@
+@startuml
+!include _style.puml
+title 4.2 角色匹配与三值判定：关键类图
+class Template <<record>> {
+  - templateId : String
+  - version : int
+  - status : String
+  - sourceHash : String
+  - yaml : String
+  - document : JsonNode
+}
+class Match <<record>> {
+  - id : String
+  - templateId : String
+  - templateVersion : int
+  - templateHash : String
+  - rulesetVersion : String
+  - profileId : String
+  - suitability : String
+  - enumerationComplete : boolean
+  - limitations : List<String>
+  - bindings : List<Binding>
+}
+class Binding <<record>> {
+  - roles : Map<String, String>
+  - conditions : List<Condition>
+  - applicability : Truth
+  - defectConditions : Truth
+}
+class Condition <<record>> {
+  - id : String
+  - expression : String
+  - result : Assessment
+}
+class Assessment <<record>> {
+  - truth : Truth
+  - evidenceIds : List<String>
+  - missing : List<String>
+  - reason : String
+  + {static} unknown(missing : String) : Assessment
+  + not() : Assessment
+  + {static} combine(all : boolean, items : List<Assessment>) : Assessment
+}
+enum Truth {
+  TRUE
+  FALSE
+  UNKNOWN
+  --
+  + not() : Truth
+  + {static} all(values : Collection<Truth>) : Truth
+  + {static} any(values : Collection<Truth>) : Truth
+}
+class MatchingService <<Service>> {
+  + match(request : MatchRequest) : Match
+  - enumerate(...) : void
+  - assess(...) : Binding
+  - condition(...) : Condition
+}
+class PredicateEvaluator <<Component>> {
+  + evaluate(rule : JsonNode, roles : Map, p : ProfileInput) : Assessment
+  + equalsFact(...) : Assessment
+  + relation(p : ProfileInput, from : String, to : String, type : String) : Assessment
+}
+class RuleRegistry <<Component>> {
+  - rules : JsonNode
+  + find(template : Template) : JsonNode
+}
+MatchingService --> RuleRegistry : registry
+MatchingService --> PredicateEvaluator : evaluator
+MatchingService ..> Match : 创建并保存
+MatchingService ..> Template : 读取模板
+RuleRegistry ..> Template : 版本 + sourceHash 选择规则
+PredicateEvaluator ..> Assessment : 返回并递归组合
+Match "0..*" --> "0..*" Binding : bindings
+Binding "0..*" --> "0..*" Condition : conditions
+Condition "0..*" --> "1" Assessment : result
+Assessment --> "1" Truth : truth
+Binding --> Truth : applicability / defectConditions
+Match ..> Template : templateId + templateVersion
+note right of Binding
+  roles 保存“角色名 → Entity.id”，
+  没有为目标服务编写继承子类。
+  适用性与静态缺陷条件分别计算。
+end note
+note bottom of PredicateEvaluator
+  白名单运算符：EQ / RELATION / ALL / ANY / NOT。
+  缺少已确认依据时返回 UNKNOWN。
+  自然语言 expression 只用于展示。
+end note
+legend bottom left
+  private 方法的 ... 表示省略参数；未省略方法名或可见性。
+  MatchingService / PredicateEvaluator / RuleRegistry 为顶层类；其余为 Model 的嵌套类型。
+endlegend
+@enduml

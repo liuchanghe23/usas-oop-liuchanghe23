@@ -67,6 +67,34 @@ def main():
             save(name + "-" + kind + ".json", item)
         summary["cases"].append({"name": name, "profileId": profile["id"], "matchId": match["id"], "planId": plan["id"],
                                  "defectConditions": match["bindings"][index]["defectConditions"], "readiness": plan["readiness"], "executionEnabled": False})
+    # Replay the five scoped lab profiles separately from the synthetic examples.
+    # No live adapter is declared by this HTTP client, even if a separate script ran the experiment.
+    lab = {}
+    for case, template_id in {
+        "T03": "DT-TIMEOUT-INV-001", "T10": "DT-MQ-REDELIVER-001", "T11": "DT-DUALWRITE-LOST-001",
+        "T12": "DT-PROBE-CASCADE-001", "T13": "DT-GRAY-LB-001",
+    }.items():
+        path = ROOT / "examples" / "defect-transfer" / (case.lower() + "-lab.json")
+        profile = call("POST", "/profiles", json.loads(path.read_text(encoding="utf-8")))
+        match = call("POST", "/matches", {"templateId": template_id, "templateVersion": 1,
+                                          "profileId": profile["id"], "maxBindings": 128})
+        index = next(i for i, b in enumerate(match["bindings"]) if b["applicability"] == "TRUE")
+        binding = match["bindings"][index]
+        plan = call("POST", "/plans", dict(
+            matchId=match["id"], bindingIndex=index, strategy="PRECISE",
+            catalog=dict(id="offline-review", version="1", evidenceIds=["config"],
+                         executorCapabilities=[], observerCapabilities=[]),
+            workload=dict(description="Bounded review only", businessKey="requestId",
+                          ratePerSecond=2, requests=600),
+            limits=dict(maxRequests=600, maxRatePerSecond=2, maxFaultDurationMs=300000)))
+        assert not plan["executionEnabled"] and not plan["reviewInputsComplete"]
+        lab[case] = dict(templateId=template_id, templateHash=match["templateHash"],
+                         ruleset=match["rulesetVersion"], profile=path.name, roles=binding["roles"],
+                         applicability=binding["applicability"], defectConditions=binding["defectConditions"],
+                         conditions={c["id"]: c["result"]["truth"] for c in binding["conditions"]},
+                         parameters=plan["parameters"], readiness=plan["readiness"],
+                         executionEnabled=plan["executionEnabled"])
+    save("five-lab-matches.json", lab)
     unsupported = call("POST", "/matches", {"templateId": "DT-RETRY-DUP-001", "templateVersion": 1,
                                               "profileId": summary["cases"][0]["profileId"], "maxBindings": 128})
     assert any(item.startswith("RULESET_NOT_IMPLEMENTED") for item in unsupported["limitations"])
@@ -99,6 +127,7 @@ def main():
     for item in summary["cases"]:
         report.append(f"| {item['name']} | {item['defectConditions']} | {item['readiness']} | 未执行 |")
     report += ["", "UNSUPPORTED 的原因包括：真实执行适配器尚未接入。reviewInputsComplete 只表示用于审核的输入完整。"]
+    report += ["", "五份实验画像的角色绑定、条件与审核参数见 five-lab-matches.json。本次接口调用不声明执行器或观察器。"]
     if "source" in summary:
         report += ["", f"目标源码版本：`{summary['source']['revision']}`。提取 {summary['source']['inferredFacts']} 条待核实线索；没有把线索当作已确认事实。", "",
                    "完整 15 条预筛结果见 source-prescreen-all15.json；未知结果需要补充源码、有效配置和运行证据。"]

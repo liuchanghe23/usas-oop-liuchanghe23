@@ -1,0 +1,79 @@
+@startuml
+!include _style.puml
+title
+4.2 系统画像与证据：领域类图
+类型均声明于 Model.java
+end title
+class Profile <<record>> {
+  - id : String
+  - createdAt : String
+  - snapshot : ProfileInput
+}
+class ProfileInput <<record>> {
+  - systemId : String
+  - revision : String
+  - environment : String
+  - entities : List<Entity>
+  - edges : List<Edge>
+  - facts : Map<String, Fact>
+  - evidence : List<Evidence>
+}
+class Entity <<record>> {
+  - id : String
+  - kind : String
+  - facts : Map<String, Fact>
+}
+class Edge <<record>> {
+  - from : String
+  - to : String
+  - type : String
+  - certainty : Certainty
+  - evidenceIds : List<String>
+}
+class Fact <<record>> {
+  - value : JsonNode
+  - certainty : Certainty
+  - evidenceIds : List<String>
+}
+class Evidence <<record>> {
+  - id : String
+  - kind : EvidenceKind
+  - locator : String
+  - scope : String
+  - detail : String
+  - reviewer : String
+}
+enum Certainty {
+  CONFIRMED
+  INFERRED
+  UNKNOWN
+}
+enum EvidenceKind {
+  SOURCE
+  CONFIG
+  RUNTIME
+  MANUAL
+  SYNTHETIC
+}
+Profile "0..*" --> "1" ProfileInput : snapshot
+ProfileInput "0..*" --> "0..64" Entity : entities
+ProfileInput "0..*" --> "0..1024" Edge : edges
+ProfileInput "0..*" --> "0..*" Fact : facts（系统级）
+ProfileInput "0..*" --> "0..2048" Evidence : evidence
+Entity "0..*" --> "0..*" Fact : facts（组件级）
+Fact --> "1" Certainty : certainty
+Edge --> "1" Certainty : certainty
+Evidence --> "1" EvidenceKind : kind
+Fact ..> Evidence : evidenceIds 引用
+Edge ..> Evidence : evidenceIds 引用
+Edge ..> Entity : from / to 引用 id
+note bottom of ProfileInput
+  environment 为字符串：SYNTHETIC / SOURCE_SNAPSHOT / DEPLOYMENT。
+  画像由 ProfileService 校验后保存；事实、边的证据引用必须存在。
+end note
+legend bottom left
+  实线：字段中的对象引用；虚线：按 ID 建立的逻辑引用。
+  record 是 Java 数据载体，字段为 private final；省略自动生成的访问器。
+  集合字段不自动具备深层不可变性，因此不画排他所有权的组合关系。
+endlegend
+@enduml

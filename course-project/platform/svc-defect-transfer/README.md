@@ -2,9 +2,9 @@
 
 把一类故障的说明书（模板）与目标系统资料对照，列出哪些条件成立、哪些不成立、还缺什么证据，再生成供审核的实验操作单。
 
-当前实现：15 条模板导入；不可变版本快照；带证据的系统画像；Go/Kafka 与 .NET 源码片段线索；T10/T11 的角色和条件匹配；抽象实验计划；HTTP 示例。
+当前实现：15 条模板导入；不可变版本快照；带证据的系统画像；Go/Kafka 与 .NET 源码片段线索；T03、T10、T11、T12、T13 的角色和条件匹配、抽象实验计划与 HTTP 示例。
 
-还未实现：真实故障执行、运行日志/数据库取证、动态结论、修改前后对比，以及另外 13 条模板的机器检查规则。那些模板会返回 RULESET_NOT_IMPLEMENTED。本服务无需 MySQL/Redis；现有平台服务仍使用原来的数据库。
+另外 10 条模板返回 RULESET_NOT_IMPLEMENTED。[五条实验、动态判定和修改前后对比](../../docs/五条缺陷模板验证.md)由独立脚本完成，尚未接入服务。本服务无需 MySQL/Redis；现有平台服务仍使用原来的数据库。
 
 ## 在 WSL 中运行
 
@@ -53,7 +53,7 @@ java -jar svc-defect-transfer/target/svc-defect-transfer-1.0.0-SNAPSHOT-boot.jar
 ## 画像怎么填写
 
 - entity：一个服务或组件；例如发消息的服务、消息队列、消费服务。
-- edge：组件之间的方向关系。PUBLISHES 表示发布消息，DELIVERS 表示向消费者投递，PROTECTS 表示去重组件保护某个消费者。
+- edge：PUBLISHES 发布消息，DELIVERS 投递，PROTECTS 去重保护，SYNC_CALL 同步调用，LIVENESS_PROBES 存活探针访问，BALANCES 按策略向实例组分流。
 - fact：具体事实，例如是否自动提交位点。含 value、certainty 和 evidenceIds。
 - evidence：事实来源；记录位置 locator、覆盖范围 scope、说明 detail。人工依据 MANUAL 必须填写 reviewer。示例使用 SYNTHETIC，明确表示人为编写的演示资料。
 - certainty：CONFIRMED 是已核实；INFERRED 是待核实线索；UNKNOWN 是尚不清楚。后两种都不会被当作确定判断。
@@ -70,10 +70,15 @@ CONFIRMED 表示调用者已经核实证据，服务只检查格式与引用关�
 
 | 模板 | 必要事实（角色名后的字段） |
 | --- | --- |
+| T03 / DT-TIMEOUT-INV-001 | 两跳 SYNC_CALL；caller 和 callee 有 sync_call、timeout 及正整数 timeoutMs。检查上游预算 ≤ 下游 timeoutMs × maxAttempts，且 callee 的 propagatesDeadline、checksCancellation 均为 false |
 | T10 / DT-MQ-REDELIVER-001 | broker.capability.at_least_once_delivery；consumer.capability.side_effect_write；DELIVERS；consumer.sideEffectBeforeCommit=true 或 commitMode=periodic |
 | T10 缺陷条件 | consumer.dedup.present=false，或者 dedup.stableKey=false / dedup.atomicWithEffect=false；检查结果保留每个 D 编号 |
 | T11 / DT-DUALWRITE-LOST-001 | producer 的 side_effect_write/publish 能力；broker.queue；downstream.consume；PUBLISHES、DELIVERS；producer.sideEffectBeforePublish=true；effectAndPublishIndependent=true |
 | T11 缺陷条件 | producer.durableRetry.present=false，且 outbox.present、cdc.present、reconciliation.present 全为 false |
+| T12 / DT-PROBE-CASCADE-001 | service 有 liveness_probe、replicas，replicaCount ≥ 2，SYNC_CALL 指向依赖。D1 要求 LIVENESS_PROBES 指向同一依赖 |
+| T13 / DT-GRAY-LB-001 | caller 有 load_balancer，BALANCES 指向有 health_check 且 replicaCount ≥ 3 的组。health.portOrProcessOnly=true，outlierEjection、latencyWeighted、inflightWeighted 均为 false |
+
+角色的 any 不限制能力。T03 取两端预算的中点，T12 取 failureThreshold × periodMs × 1.5，T13 取 timeoutMs × 0.7。计划参数向下取整到毫秒，缺失、溢出或结果小于 1 ms 时阻塞。按模板分别提供实验画像，见 [examples](../../examples/defect-transfer) 中的 tNN-lab.json。demo-defect 另存 five-lab-matches.json，回放时未声明运行适配器。
 
 上表简写的组件能力都放在 capability.<名称> 事实中。FALSE 的静态缺陷条件仍保留候选，可用于后续防护实验；它还不能直接得到“已防护”的动态结论。
 
@@ -108,7 +113,7 @@ T10 保留模板 5 分钟、每分钟 1 次的参数；PRECISE 要求准确的�
 
 第一阶段使用单服务进程的不可变 JSON 文件快照，写入临时文件后原子移动；同一模板版本不同内容返回 409，完全相同的重复导入不改变记录。批量导入先校验全部模板再写入，但不提供跨文件的断电事务保证。不要用多个进程共享同一目录。后续数据量增加或需要多实例时，再按设计迁移独立数据库表。
 
-下一阶段优先补 T11 的真实部署画像、业务键取证、ChaosBlade 能力检查和恢复流程；完成一条真实实验后，再扩展五条验证和修复对照。
+后续工作包括独立人工评审和服务内执行、恢复与动态取证。
 
 ## T11 独立真实诊断
 

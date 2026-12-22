@@ -1,0 +1,2492 @@
+{
+  "templateId": "DT-DUALWRITE-LOST-001",
+  "name": "t11-7a5b88fde0",
+  "mode": "repair",
+  "limitSeconds": 360,
+  "startedAt": "2026-12-21T11:04:36.628649+00:00",
+  "cleanupStatus": "RESTORED",
+  "recoverySeconds": 45,
+  "events": [
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851083343612141,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851083774132302,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851084226469748,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851091857232369,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851091857241415,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851092648138968,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851092648154597,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851093639570335,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851093639577658,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+      "startNs": 1797851091857031775,
+      "endNs": 1797851103755601541,
+      "spanId": "6ffef02d7072a4b5",
+      "parentId": "3e1b3f3eebbb28f6",
+      "span": "orders publish",
+      "success": false,
+      "status": "Context cancelled: context canceled"
+    },
+    {
+      "podIp": "10.42.0.43",
+      "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+      "startNs": 1797851091768828685,
+      "endNs": 1797851103755696748,
+      "spanId": "3e1b3f3eebbb28f6",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+      "trackingId": "9d490fd5-7d82-4ebc-b04a-21d50639e5c9",
+      "transactionIds": [
+        "07250b67-4b42-42ea-b488-905e55fb202e"
+      ]
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851103755464906,
+      "message": "Context canceled before success message received: context canceled",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+      "startNs": 1797851092647961698,
+      "endNs": 1797851104596068018,
+      "spanId": "dd5515ab272943b3",
+      "parentId": "1913fce7f8e95dd6",
+      "span": "orders publish",
+      "success": false,
+      "status": "Context cancelled: context canceled"
+    },
+    {
+      "podIp": "10.42.0.44",
+      "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+      "startNs": 1797851092610576106,
+      "endNs": 1797851104596203550,
+      "spanId": "1913fce7f8e95dd6",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "58d92976-fd2e-11f1-ba4e-268d442b2457",
+      "trackingId": "87c01c0f-28b6-460c-98ae-af546fea4def",
+      "transactionIds": [
+        "ed5907ab-7f59-4a0a-ba6d-d18b70b0f226"
+      ]
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851104595897961,
+      "message": "Context canceled before success message received: context canceled",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851105592111273,
+      "message": "Context canceled before success message received: context canceled",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+      "startNs": 1797851093639136056,
+      "endNs": 1797851105592310924,
+      "spanId": "5b33ab5b7db72161",
+      "parentId": "ddf3376d790b49f1",
+      "span": "orders publish",
+      "success": false,
+      "status": "Context cancelled: context canceled"
+    },
+    {
+      "podIp": "10.42.0.45",
+      "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+      "startNs": 1797851093605287249,
+      "endNs": 1797851105592421059,
+      "spanId": "ddf3376d790b49f1",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "59709d49-fd2e-11f1-b9de-264bbff84591",
+      "trackingId": "8fc0b5d8-0cb0-4413-bedb-0a719fc66f31",
+      "transactionIds": [
+        "7a20944f-9ae6-4b24-83ae-06548a424879"
+      ]
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851121858863245,
+      "message": "producer/broker/1 state change to [closing] because dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851121859146332,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851122649247463,
+      "message": "producer/broker/1 state change to [closing] because dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851122649316030,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851123640216393,
+      "message": "producer/broker/1 state change to [closing] because dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851123640440801,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851151860203977,
+      "message": "client/metadata got error from broker 1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851151860215368,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851152650355373,
+      "message": "client/metadata got error from broker 1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851152650366043,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851153641855201,
+      "message": "client/metadata got error from broker 1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851153641886209,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851181861385958,
+      "message": "client/metadata got error from broker -1 while fetching metadata: read tcp 10.42.0.43:45114->10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851181861581162,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851182112738002,
+      "message": "client/metadata retrying after 250ms... (2 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851182112783557,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851182651617837,
+      "message": "client/metadata got error from broker -1 while fetching metadata: read tcp 10.42.0.44:34434->10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851182651727842,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851182902260329,
+      "message": "client/metadata retrying after 250ms... (2 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851182902447158,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851183643144215,
+      "message": "client/metadata got error from broker -1 while fetching metadata: read tcp 10.42.0.45:49648->10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851183643296649,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851183893415897,
+      "message": "client/metadata retrying after 250ms... (2 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851183893491297,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851212113048466,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851212113122193,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851212363635984,
+      "message": "client/metadata retrying after 250ms... (1 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851212363692159,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851212903483457,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851212903492664,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851213154737054,
+      "message": "client/metadata retrying after 250ms... (1 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851213154894036,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851213894200061,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851213894209078,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851214145270569,
+      "message": "client/metadata retrying after 250ms... (1 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851214145426179,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851242364953566,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851242364960279,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851242615092111,
+      "message": "client/metadata retrying after 250ms... (0 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851242615151050,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851243155660696,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851243155666096,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851243406199916,
+      "message": "client/metadata retrying after 250ms... (0 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851243406239730,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851244145995106,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851244146028458,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851244396316600,
+      "message": "client/metadata retrying after 250ms... (0 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851244396394045,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851272616393076,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851272616403997,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851272616503432,
+      "message": "Failed refreshing metadata because of kafka: client has run out of available brokers to talk to: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851272616612244,
+      "message": "Retrying batch for orders-0 because of dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851272717489096,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851273406636859,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851273406654171,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851273406745601,
+      "message": "Failed refreshing metadata because of kafka: client has run out of available brokers to talk to: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851273406874391,
+      "message": "Retrying batch for orders-0 because of dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851273507628113,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851274397452754,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851274397460057,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851274397601470,
+      "message": "Failed refreshing metadata because of kafka: client has run out of available brokers to talk to: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851274397678764,
+      "message": "Retrying batch for orders-0 because of dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851274498272910,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851302718359257,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851302718372562,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851302968944246,
+      "message": "client/metadata retrying after 250ms... (2 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851302969034694,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851303507930006,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851303507937420,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851303759102603,
+      "message": "client/metadata retrying after 250ms... (2 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851303759288078,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851304499015453,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851304499022547,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851304750098696,
+      "message": "client/metadata retrying after 250ms... (2 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851304750240670,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851332970029864,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851332970071822,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851333220559612,
+      "message": "client/metadata retrying after 250ms... (1 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851333220585660,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851333760445671,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851333760498429,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851334011438503,
+      "message": "client/metadata retrying after 250ms... (1 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851334011502993,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851334751487986,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851334751529383,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851335002279540,
+      "message": "client/metadata retrying after 250ms... (1 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851335002406667,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851363221603175,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851363221608986,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851363472114358,
+      "message": "client/metadata retrying after 250ms... (0 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851363472167547,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851364012709450,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851364012721282,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851364263819088,
+      "message": "client/metadata retrying after 250ms... (0 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851364263859043,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851365002726997,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851365002738228,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851365253285081,
+      "message": "client/metadata retrying after 250ms... (0 attempts remaining)",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851365253371652,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851393472905549,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851393472916600,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851393473002590,
+      "message": "Failed retrying batch for orders-0 because of kafka: client has run out of available brokers to talk to: dial tcp 10.43.32.231:9092: i/o timeout while looking up for new leader",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851393476684545,
+      "message": "T11 persisted 58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851393476718738,
+      "message": "Failed to write message: kafka: Failed to produce message to topic orders: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851394264501965,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851394264514619,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851394264627749,
+      "message": "Failed retrying batch for orders-0 because of kafka: client has run out of available brokers to talk to: dial tcp 10.43.32.231:9092: i/o timeout while looking up for new leader",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851394271060716,
+      "message": "T11 persisted 58d92976-fd2e-11f1-ba4e-268d442b2457",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851394271174879,
+      "message": "Failed to write message: kafka: Failed to produce message to topic orders: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851395254179511,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851395254187846,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851395254230816,
+      "message": "Failed retrying batch for orders-0 because of kafka: client has run out of available brokers to talk to: dial tcp 10.43.32.231:9092: i/o timeout while looking up for new leader",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851395262988521,
+      "message": "T11 persisted 59709d49-fd2e-11f1-b9de-264bbff84591",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851395263088407,
+      "message": "Failed to write message: kafka: Failed to produce message to topic orders: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851395348755615,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851395778973887,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851396231510922,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851397248550247,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851397248566057,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851397263085667,
+      "message": "T11 acked 59709d49-fd2e-11f1-b9de-264bbff84591 0 21",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851397263397457,
+      "message": "producer/broker/1 input chan closed",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851397263406604,
+      "message": "producer/broker/1 shut down",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397349963528,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397349972254,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397350068263,
+      "message": "T11 retained 58587aca-fd2e-11f1-87fb-b6ce08cb16c1.pending",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397350310183,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397353520771,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397353532152,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397357656541,
+      "message": "T11 acked 58587aca-fd2e-11f1-87fb-b6ce08cb16c1 0 22",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397358150450,
+      "message": "producer/broker/1 input chan closed",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851397358189583,
+      "message": "producer/broker/1 shut down",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397780129524,
+      "message": "client/metadata got error from broker -1 while fetching metadata: dial tcp 10.43.32.231:9092: i/o timeout",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397780135385,
+      "message": "client/metadata no available broker to send metadata request to",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397780177423,
+      "message": "T11 retained 58d92976-fd2e-11f1-ba4e-268d442b2457.pending",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397780375913,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397783307621,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397783330102,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397786308838,
+      "message": "T11 acked 58d92976-fd2e-11f1-ba4e-268d442b2457 0 23",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397786449871,
+      "message": "producer/broker/1 input chan closed",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851397786453688,
+      "message": "producer/broker/1 shut down",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "traceId": "d9598fa8fa974f308c2a3b2fab1eb7e5",
+      "startNs": 1797851398569190990,
+      "endNs": 1797851398704436600,
+      "spanId": "a01455dbe0dcc045",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "0f362862-fd2f-11f1-87fb-b6ce08cb16c1",
+      "trackingId": "1ede9bac-3b4b-4753-874e-cdfc15457060",
+      "transactionIds": [
+        "a6304920-8fe7-4860-9043-5b19e215951e"
+      ]
+    },
+    {
+      "podIp": "10.42.0.43",
+      "traceId": "d9598fa8fa974f308c2a3b2fab1eb7e5",
+      "startNs": 1797851398596510121,
+      "endNs": 1797851398704386386,
+      "spanId": "88cf0c770a24632a",
+      "parentId": "a01455dbe0dcc045",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851398596661743,
+      "message": "producer/broker/1 input chan closed",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851398596676150,
+      "message": "producer/broker/1 shut down",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851398697282390,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851398701801213,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851398701814017,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.43",
+      "atNs": 1797851398702947948,
+      "message": "Successful to write message. offset: 0, duration: 106.418862ms",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "traceId": "03ad1b4988494eeeba095808664dc533",
+      "startNs": 1797851398926065810,
+      "endNs": 1797851399053241474,
+      "spanId": "8c2ad349f0243c81",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "0f6c9903-fd2f-11f1-ba4e-268d442b2457",
+      "trackingId": "6d59a11b-046d-4f78-b643-f349fa9b5eac",
+      "transactionIds": [
+        "d6886271-80f9-4500-b047-62e2658eac7a"
+      ]
+    },
+    {
+      "podIp": "10.42.0.44",
+      "traceId": "03ad1b4988494eeeba095808664dc533",
+      "startNs": 1797851398947205575,
+      "endNs": 1797851399053184949,
+      "spanId": "e9960214d1ce74c7",
+      "parentId": "8c2ad349f0243c81",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851398947318876,
+      "message": "producer/broker/1 input chan closed",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851398947325508,
+      "message": "producer/broker/1 shut down",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851399047817646,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851399050813294,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851399050818864,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.44",
+      "atNs": 1797851399052425064,
+      "message": "Successful to write message. offset: 0, duration: 105.200694ms",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851399279524146,
+      "message": "producer/broker/1 input chan closed",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851399279534065,
+      "message": "producer/broker/1 shut down",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851399380033236,
+      "message": "client/metadata fetching metadata for [orders] from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851399383732283,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851399383745116,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "atNs": 1797851399385001586,
+      "message": "Successful to write message. offset: 0, duration: 105.539895ms",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.45",
+      "traceId": "dc76f12f04fc41d3b49b149fbbb37e08",
+      "startNs": 1797851399260518394,
+      "endNs": 1797851399386268955,
+      "spanId": "153e792dfa423ff0",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "0f9fa130-fd2f-11f1-b9de-264bbff84591",
+      "trackingId": "ccdb2b7e-6b4d-4110-a9fb-f2f713545e73",
+      "transactionIds": [
+        "89c53eb8-b5d7-4c92-bcfd-0ccbdaa75b31"
+      ]
+    },
+    {
+      "podIp": "10.42.0.45",
+      "traceId": "dc76f12f04fc41d3b49b149fbbb37e08",
+      "startNs": 1797851399279430713,
+      "endNs": 1797851399386219203,
+      "spanId": "29ae8a8d5140cc71",
+      "parentId": "153e792dfa423ff0",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    }
+  ],
+  "orders": [
+    {
+      "phase": "baseline",
+      "traceId": "0035e685407642a994f5da146762ec1b",
+      "podIp": "10.43.101.125",
+      "startedAt": "2026-12-21T11:04:37.473336+00:00",
+      "placeOrderAt": "2026-12-21T11:04:37.656473+00:00",
+      "responseId": "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+      "responseTrackingId": "1632e6d7-c82c-456d-a0d0-438743671228",
+      "endedAt": "2026-12-21T11:04:37.703463+00:00"
+    },
+    {
+      "phase": "baseline",
+      "traceId": "e313032c69bd4bd99db749e3b915d013",
+      "podIp": "10.43.101.125",
+      "startedAt": "2026-12-21T11:04:37.703503+00:00",
+      "placeOrderAt": "2026-12-21T11:04:37.734684+00:00",
+      "responseId": "4fff2988-fd2e-11f1-8add-ee617803fc52",
+      "responseTrackingId": "581dff63-2d6b-4257-b559-9ae063e78c3c",
+      "endedAt": "2026-12-21T11:04:37.782532+00:00"
+    },
+    {
+      "phase": "baseline",
+      "traceId": "f50a6a1c5cd64b389115122fb1e917cf",
+      "podIp": "10.43.101.125",
+      "startedAt": "2026-12-21T11:04:37.782567+00:00",
+      "placeOrderAt": "2026-12-21T11:04:37.811727+00:00",
+      "responseId": "500a7520-fd2e-11f1-8add-ee617803fc52",
+      "responseTrackingId": "65a4fdbb-b680-4d20-8681-b8fb0d272e1d",
+      "endedAt": "2026-12-21T11:04:37.856108+00:00"
+    },
+    {
+      "phase": "fault",
+      "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+      "podIp": "10.42.0.43",
+      "startedAt": "2026-12-21T11:04:51.549030+00:00",
+      "placeOrderAt": "2026-12-21T11:04:51.740704+00:00",
+      "rpcError": "ERROR:\n  Code: DeadlineExceeded\n  Message: stream terminated by RST_STREAM with error code: CANCEL\n",
+      "endedAt": "2026-12-21T11:05:03.758629+00:00"
+    },
+    {
+      "phase": "fault",
+      "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+      "podIp": "10.42.0.44",
+      "startedAt": "2026-12-21T11:04:52.550129+00:00",
+      "placeOrderAt": "2026-12-21T11:04:52.584731+00:00",
+      "rpcError": "ERROR:\n  Code: DeadlineExceeded\n  Message: context deadline exceeded\n",
+      "endedAt": "2026-12-21T11:05:04.598646+00:00"
+    },
+    {
+      "phase": "fault",
+      "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+      "podIp": "10.42.0.45",
+      "startedAt": "2026-12-21T11:04:53.551056+00:00",
+      "placeOrderAt": "2026-12-21T11:04:53.579331+00:00",
+      "rpcError": "ERROR:\n  Code: DeadlineExceeded\n  Message: context deadline exceeded\n",
+      "endedAt": "2026-12-21T11:05:05.597567+00:00"
+    },
+    {
+      "phase": "control",
+      "traceId": "d9598fa8fa974f308c2a3b2fab1eb7e5",
+      "podIp": "10.42.0.43",
+      "startedAt": "2026-12-21T11:09:58.348489+00:00",
+      "placeOrderAt": "2026-12-21T11:09:58.540136+00:00",
+      "responseId": "0f362862-fd2f-11f1-87fb-b6ce08cb16c1",
+      "responseTrackingId": "1ede9bac-3b4b-4753-874e-cdfc15457060",
+      "endedAt": "2026-12-21T11:09:58.710469+00:00"
+    },
+    {
+      "phase": "control",
+      "traceId": "03ad1b4988494eeeba095808664dc533",
+      "podIp": "10.42.0.44",
+      "startedAt": "2026-12-21T11:09:58.710515+00:00",
+      "placeOrderAt": "2026-12-21T11:09:58.898422+00:00",
+      "responseId": "0f6c9903-fd2f-11f1-ba4e-268d442b2457",
+      "responseTrackingId": "6d59a11b-046d-4f78-b643-f349fa9b5eac",
+      "endedAt": "2026-12-21T11:09:59.059532+00:00"
+    },
+    {
+      "phase": "control",
+      "traceId": "dc76f12f04fc41d3b49b149fbbb37e08",
+      "podIp": "10.42.0.45",
+      "startedAt": "2026-12-21T11:09:59.059574+00:00",
+      "placeOrderAt": "2026-12-21T11:09:59.233151+00:00",
+      "responseId": "0f9fa130-fd2f-11f1-b9de-264bbff84591",
+      "responseTrackingId": "ccdb2b7e-6b4d-4110-a9fb-f2f713545e73",
+      "endedAt": "2026-12-21T11:09:59.392014+00:00"
+    }
+  ],
+  "apps": {
+    "accounting": {
+      "name": "accounting-58c8f49bdb-p24b2",
+      "uid": "cd5f8216-52c3-4394-afce-53f6ef065764",
+      "ip": "10.42.0.35",
+      "container": "containerd://61dc7c2138294283fc83e4616092f96c67350969b06b4aa9521fdf1644bd5591",
+      "image": "ghcr.io/open-telemetry/demo@sha256:24c7a4d180d510179e5f9cbc8cc962804ff5472ada52b9ce6536878d16442f99",
+      "restarts": 1
+    },
+    "astronomy-db": {
+      "name": "astronomy-db-5974b8f76c-sldwz",
+      "uid": "f337a429-44fe-4884-bc1d-64e29541ff80",
+      "ip": "10.42.0.26",
+      "container": "containerd://1b41605e4d493a5d3e943d382e09e5f3caa6da8a733973833f25589665540f3c",
+      "image": "docker.io/library/postgres@sha256:4cc13dede823cab4e05290c7fb3350fb4e599ecabd9b07e6706b5d5e8f5bc929",
+      "restarts": 1
+    },
+    "cart": {
+      "name": "cart-7997d7b45d-48cxs",
+      "uid": "5bc9b6af-8014-496d-8160-0828aa3f85f2",
+      "ip": "10.42.0.21",
+      "container": "containerd://42d3e93891c96163c61acfb817e65f02a460ef6623aa7241f2adf724bb22b8c6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:4b1ecc263cd8b0d63ce7cd6e99012d4cac73a2d39721aad812f2608d1730e846",
+      "restarts": 1
+    },
+    "checkout": {
+      "name": "checkout-794fd6dff5-jp9r8",
+      "uid": "3166b29c-763c-4bb8-a42c-e7c34cc979dd",
+      "ip": "10.42.0.27",
+      "container": "containerd://8ef422513201d52dffba86281f33e8313d976c21fb7dfdf09585112dbbf8e9a6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 2
+    },
+    "currency": {
+      "name": "currency-77cd96bf9d-t2424",
+      "uid": "42732b45-c6e0-4c4e-b7b1-606cf021bca3",
+      "ip": "10.42.0.22",
+      "container": "containerd://676380373643e9457c40b94cd2730067a866f407e2d41dff918b04506f26c7d9",
+      "image": "ghcr.io/open-telemetry/demo@sha256:6bfc08ad09cca353e211ef478b150ebd9c9d360385fe86f4c432a816692eb8ce",
+      "restarts": 1
+    },
+    "email": {
+      "name": "email-55bc9d5779-s9g9f",
+      "uid": "cd11e94c-96e7-46ce-9cdf-9f8e604033b5",
+      "ip": "10.42.0.33",
+      "container": "containerd://4def893d68f0428d29c2051fffa19f40454d8df9bc35bd5d4f4dcfa71bf43784",
+      "image": "ghcr.io/open-telemetry/demo@sha256:c69d721733f5c99fb259b5739cb71639a1a308903f58f42bfeea25820eb14fab",
+      "restarts": 1
+    },
+    "flagd": {
+      "name": "flagd-7fffb4df9f-b47sx",
+      "uid": "65f9d5cc-4445-459f-9fae-c05b4e89b190",
+      "ip": "10.42.0.25",
+      "container": "containerd://d26a0784f6760003d7d150b37473035d6de57dad5b902cabde69620e62dc3112",
+      "image": "ghcr.io/open-feature/flagd@sha256:128e5f6a0d34dc3224c762167997db767b034c0bd660db15a42fc487b5df0541",
+      "restarts": 1
+    },
+    "kafka": {
+      "name": "kafka-74dcbf58c7-w5xvj",
+      "uid": "84969a3b-a368-4048-a4d1-e08a8e3b6073",
+      "ip": "10.42.0.32",
+      "container": "containerd://a32cdd4bf2680649fcef5f790be62380c3cc23b3d793474899012f93c37bfc71",
+      "image": "ghcr.io/open-telemetry/demo@sha256:626584c8e41a5f93cb74c82554d137809b0304a74272c0a9724fdfec7d76c9c2",
+      "restarts": 5
+    },
+    "payment": {
+      "name": "payment-8478ff598b-v2b7w",
+      "uid": "da429910-1cb9-4a09-846f-1ead84cf634f",
+      "ip": "10.42.0.31",
+      "container": "containerd://dabf786f89d0365ff7dcdfc9ac4bad399b0224fd8618ce86d7f62f97e06a16a1",
+      "image": "ghcr.io/open-telemetry/demo@sha256:3f9e0b47920817c98f950a02f7deedd4b32917e9bc5dd82bd49b2b6b2dba7751",
+      "restarts": 1
+    },
+    "product-catalog": {
+      "name": "product-catalog-68f7ff576-fxps5",
+      "uid": "b5181f5b-2bd9-4753-abd0-123f73feed0a",
+      "ip": "10.42.0.29",
+      "container": "containerd://f92f707f5ff840aba12201773499aabf0edd84eb4f9a39c72ff942f04fc5150f",
+      "image": "ghcr.io/open-telemetry/demo@sha256:ab877a13a0496a616b0dfe5bd5979c0afcb297d85811be7264e1c0b950f608d2",
+      "restarts": 4
+    },
+    "quote": {
+      "name": "quote-84d5cc8c84-925wq",
+      "uid": "c2bbb4bd-f342-46a5-93df-6318193f31ce",
+      "ip": "10.42.0.34",
+      "container": "containerd://422a6f0687f53dfee778e4ac97c54a25e23a3f121e15185be97da7bd2c964a24",
+      "image": "ghcr.io/open-telemetry/demo@sha256:b6ab106c25defd5072bcad7d22cdb7895bc7cf5a8fd9dd9f2c5c94d65b6bf5b5",
+      "restarts": 1
+    },
+    "shipping": {
+      "name": "shipping-6866f4f4fb-4tlrn",
+      "uid": "a5f1b963-9253-4198-9417-5878929cb145",
+      "ip": "10.42.0.30",
+      "container": "containerd://c8084cab5a3e6a0396d9c060b11b260ebc7f258a2d527a15c1a26c7096ed0222",
+      "image": "ghcr.io/open-telemetry/demo@sha256:9ac833f24c4976202be61308d7d53038882c13b793029a8fd59d39bb9fadd674",
+      "restarts": 1
+    },
+    "valkey-cart": {
+      "name": "valkey-cart-574b949dd9-djwmp",
+      "uid": "bbe063e7-1d06-4623-bae4-f8b422f79589",
+      "ip": "10.42.0.23",
+      "container": "containerd://84e1ba57f326ae3bad688cbe3a3f0f022a39802ba371c40a7a4d3d37c7f7192c",
+      "image": "ghcr.io/valkey-io/valkey@sha256:b559f9babc64e52c9eefc8734e392707cebf4264be7acf5f7b69ba484e053367",
+      "restarts": 1
+    }
+  },
+  "services": {
+    "astronomy-db": "10.43.99.134",
+    "cart": "10.43.98.48",
+    "checkout": "10.43.101.125",
+    "currency": "10.43.126.200",
+    "email": "10.43.114.126",
+    "flagd": "10.43.165.112",
+    "kafka": "10.43.32.231",
+    "payment": "10.43.84.169",
+    "product-catalog": "10.43.154.101",
+    "quote": "10.43.32.189",
+    "shipping": "10.43.147.104",
+    "valkey-cart": "10.43.186.215"
+  },
+  "node": "v1.32.9+k3s1",
+  "build": {
+    "source": "dedc0178918e260823323b8d95005a8cb924b007",
+    "go": "go version go1.27.1 linux/amd64",
+    "command": [
+      "go",
+      "build",
+      "-mod=readonly",
+      "-ldflags",
+      "-s -w",
+      "-o",
+      "checkout",
+      "main.go"
+    ],
+    "original": "38b080e2d608bd2ef5bf9423a6da20bc767e75ae096617109fe2b11f15a161b8",
+    "repaired": "283ddb9994c0ba931ea90a855559329fc03f32a7bd13b9db40f69f3f1c78382d",
+    "overlay": "6b8669ace7d5d29a3a7dbd0776155e09c36f3010e3531523d967e67e8bb85b0d",
+    "builder": "3d08b8996eec774b4d5b0af4f347eff605c3b3b79953808812205b7fc1d2d08a",
+    "goSum": "200e84cb01ba97eab759eaf42d1226fe3939d7f6f8201ce0cb0115119e0b2f36"
+  },
+  "before": {
+    "at": "2026-12-21T11:04:41.856291+00:00",
+    "broker": {
+      "topic": "orders",
+      "partition": 0,
+      "begin": 0,
+      "end": 21,
+      "records": [
+        {
+          "offset": 0,
+          "orderId": "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "7242ec25-2067-4a63-ae54-a84de9bd7987",
+          "traceId": "eb2c5c1eb55dfd2e56ee747d5ac6a8c1",
+          "producerSpanId": "40de265c50c2f660"
+        },
+        {
+          "offset": 1,
+          "orderId": "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "ff1875b9-42dc-4171-808e-13b7205099f1",
+          "traceId": "1f11b72cdd17f0edbf2f47ba10cf3353",
+          "producerSpanId": "94d6e6507d308789"
+        },
+        {
+          "offset": 2,
+          "orderId": "6e147255-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "24137be1-e2e0-42f7-af7b-4c8a1dfaf2c7",
+          "traceId": "aaf0a07b17598cca0001b13ab38b07c0",
+          "producerSpanId": "6a8716ff024e84b2"
+        },
+        {
+          "offset": 3,
+          "orderId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+          "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+          "producerSpanId": "3a9a54b59de9a5c4"
+        },
+        {
+          "offset": 4,
+          "orderId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+          "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+          "producerSpanId": "a973722234b80f73"
+        },
+        {
+          "offset": 5,
+          "orderId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+          "traceId": "b9d83dc492f940798f672829b6c8deca",
+          "producerSpanId": "5a4a29bec50e5d04"
+        },
+        {
+          "offset": 6,
+          "orderId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+          "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+          "producerSpanId": "cfb1467cda42e4b0"
+        },
+        {
+          "offset": 7,
+          "orderId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+          "traceId": "5956848a4b494023b07db0568e892283",
+          "producerSpanId": "8bb97685df8404ee"
+        },
+        {
+          "offset": 8,
+          "orderId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+          "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+          "producerSpanId": "cec395b20a699e05"
+        },
+        {
+          "offset": 9,
+          "orderId": "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "c3b201de-c8bb-4ead-8685-dd1acf9e489c",
+          "traceId": "9a6e290c347041919b9c30568cd6890f",
+          "producerSpanId": "0b5bc65bf838b834"
+        },
+        {
+          "offset": 10,
+          "orderId": "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "e3141eba-feb3-4a73-8ffa-6f2a97d4d2f0",
+          "traceId": "9952334811904a7d9f416488014f1556",
+          "producerSpanId": "21fcf12aac831f6c"
+        },
+        {
+          "offset": 11,
+          "orderId": "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "e1892330-6c67-4bce-880c-79412aaf73ce",
+          "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+          "producerSpanId": "517cf7f18088e19e"
+        },
+        {
+          "offset": 12,
+          "orderId": "6a37742f-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "c504a139-23ba-4241-8a39-301493d9ba1a",
+          "traceId": "62042ff332ad45de80fff8628356d8b8",
+          "producerSpanId": "be025594c8dce8f6"
+        },
+        {
+          "offset": 13,
+          "orderId": "6a728a56-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "1ff82e4d-ca4a-4f86-9933-0dbb6f343b90",
+          "traceId": "19294120c7354dedb18015fb07f3cc0e",
+          "producerSpanId": "ac595c327c531784"
+        },
+        {
+          "offset": 14,
+          "orderId": "6a87dcd7-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "d4aaaf45-e9b7-4174-9bd7-433a3fbbb679",
+          "traceId": "c43d92a6653a4addaff003b92d87ff57",
+          "producerSpanId": "139a95f621e08e81"
+        },
+        {
+          "offset": 15,
+          "orderId": "2a0ad947-fd2e-11f1-aae9-da211de2b0aa",
+          "trackingId": "8dfcfe77-e373-4809-8b25-fe230a24c332",
+          "traceId": "a4d9da8eb15f4e08841696c2613c9c9d",
+          "producerSpanId": "5fb963614c9ef1d9"
+        },
+        {
+          "offset": 16,
+          "orderId": "2a45df89-fd2e-11f1-910b-72a5ac41ef66",
+          "trackingId": "2c6f28c1-9f30-48fa-b998-075cfb8c14a1",
+          "traceId": "465d90ca21ca402892c48ae55fe8ae82",
+          "producerSpanId": "7a5e207f7fbc5471"
+        },
+        {
+          "offset": 17,
+          "orderId": "2a7b7b49-fd2e-11f1-a362-c214f076b47b",
+          "trackingId": "0129186a-1374-42bc-b2ca-80bfb9ff4afc",
+          "traceId": "9f7c9dc5f64640e4b9bd39e606572c9c",
+          "producerSpanId": "6c98c56cce3d1928"
+        },
+        {
+          "offset": 18,
+          "orderId": "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "1632e6d7-c82c-456d-a0d0-438743671228",
+          "traceId": "0035e685407642a994f5da146762ec1b",
+          "producerSpanId": "f1678b04a63465f1"
+        },
+        {
+          "offset": 19,
+          "orderId": "4fff2988-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "581dff63-2d6b-4257-b559-9ae063e78c3c",
+          "traceId": "e313032c69bd4bd99db749e3b915d013",
+          "producerSpanId": "55465269b1962911"
+        },
+        {
+          "offset": 20,
+          "orderId": "500a7520-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "65a4fdbb-b680-4d20-8681-b8fb0d272e1d",
+          "traceId": "f50a6a1c5cd64b389115122fb1e917cf",
+          "producerSpanId": "9fa1b15ce95f9164"
+        }
+      ]
+    },
+    "database": [
+      "2a0ad947-fd2e-11f1-aae9-da211de2b0aa",
+      "2a45df89-fd2e-11f1-910b-72a5ac41ef66",
+      "2a7b7b49-fd2e-11f1-a362-c214f076b47b",
+      "333c3c35-e0e8-11f1-a932-72ae03d4ea3d",
+      "33c174ff-e0e8-11f1-a932-72ae03d4ea3d",
+      "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "34442ae7-e0e8-11f1-a932-72ae03d4ea3d",
+      "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "39584cbf-e0e8-11f1-a932-72ae03d4ea3d",
+      "3a163b7d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3ad164ef-e0e8-11f1-a932-72ae03d4ea3d",
+      "3b8d1030-e0e8-11f1-a932-72ae03d4ea3d",
+      "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+      "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+      "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+      "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+      "4fff2988-fd2e-11f1-8add-ee617803fc52",
+      "500a7520-fd2e-11f1-8add-ee617803fc52",
+      "596087f5-e0e8-11f1-a932-72ae03d4ea3d",
+      "64fc88bd-e0e7-11f1-a932-72ae03d4ea3d",
+      "65b889dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "667488dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "67328a0d-e0e7-11f1-a932-72ae03d4ea3d",
+      "67ed0620-e0e7-11f1-a932-72ae03d4ea3d",
+      "6a37742f-fd2d-11f1-8add-ee617803fc52",
+      "6a728a56-fd2d-11f1-8add-ee617803fc52",
+      "6a87dcd7-fd2d-11f1-8add-ee617803fc52",
+      "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+      "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+      "6e147255-fd2c-11f1-8add-ee617803fc52",
+      "84e9e6f7-e0e7-11f1-a932-72ae03d4ea3d",
+      "d9952f01-e0e6-11f1-a932-72ae03d4ea3d",
+      "dac0bf45-e0e6-11f1-a932-72ae03d4ea3d",
+      "db579442-e0e6-11f1-a932-72ae03d4ea3d"
+    ],
+    "sampledAt": "2026-12-21T11:04:42.297216+00:00"
+  },
+  "probes": {
+    "t11-7a5b88fde0-0": {
+      "name": "t11-7a5b88fde0-0",
+      "uid": "bae93179-2ebd-4007-88d9-7b1f56ba2296",
+      "ip": "10.42.0.43",
+      "container": "containerd://235b01d05ef336f39e67214ea8f89eb955de0fb5473f916ebb672f94f6457bc8",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-7a5b88fde0-1": {
+      "name": "t11-7a5b88fde0-1",
+      "uid": "315599ad-6122-4386-a4df-556282feda58",
+      "ip": "10.42.0.44",
+      "container": "containerd://ca7bcaed11d5bc6e2e12dcb4a02817526fdce17946b25075c9a403c2d73b81e3",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-7a5b88fde0-2": {
+      "name": "t11-7a5b88fde0-2",
+      "uid": "ce5e1695-bab6-4ac5-978a-27913b80b0c5",
+      "ip": "10.42.0.45",
+      "container": "containerd://445b4f1d7215fbba08225e69cd8bc04ad2f35686ae061023fee037084c5e3b3b",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    }
+  },
+  "executableSha256": {
+    "t11-7a5b88fde0-0": "283ddb9994c0ba931ea90a855559329fc03f32a7bd13b9db40f69f3f1c78382d",
+    "t11-7a5b88fde0-1": "283ddb9994c0ba931ea90a855559329fc03f32a7bd13b9db40f69f3f1c78382d",
+    "t11-7a5b88fde0-2": "283ddb9994c0ba931ea90a855559329fc03f32a7bd13b9db40f69f3f1c78382d"
+  },
+  "tcBefore": {
+    "t11-7a5b88fde0-0": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-7a5b88fde0-1": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-7a5b88fde0-2": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    }
+  },
+  "fault": {
+    "apiVersion": "chaosblade.io/v1alpha1",
+    "kind": "ChaosBlade",
+    "metadata": {
+      "name": "t11-7a5b88fde0"
+    },
+    "spec": {
+      "experiments": [
+        {
+          "scope": "pod",
+          "target": "network",
+          "action": "loss",
+          "matchers": [
+            {
+              "name": "names",
+              "value": [
+                "t11-7a5b88fde0-0",
+                "t11-7a5b88fde0-1",
+                "t11-7a5b88fde0-2"
+              ]
+            },
+            {
+              "name": "namespace",
+              "value": [
+                "oop-t11"
+              ]
+            },
+            {
+              "name": "interface",
+              "value": [
+                "eth0"
+              ]
+            },
+            {
+              "name": "percent",
+              "value": [
+                "100"
+              ]
+            },
+            {
+              "name": "remote-port",
+              "value": [
+                "9092"
+              ]
+            },
+            {
+              "name": "destination-ip",
+              "value": [
+                "10.43.32.231",
+                "10.42.0.32"
+              ]
+            },
+            {
+              "name": "use-sidecar-container-network",
+              "value": [
+                "true"
+              ]
+            },
+            {
+              "name": "timeout",
+              "value": [
+                "395"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "schedulerTtl": 420,
+  "created": {
+    "faultId": "9d758d86cbd248c7a41437b61e7d6aea",
+    "bladeName": "t11-7a5b88fde0"
+  },
+  "operator": {
+    "expStatuses": [
+      {
+        "action": "loss",
+        "resStatuses": [
+          {
+            "id": "5e7e05b60d490fac",
+            "identifier": "oop-t11/oop-t11/t11-7a5b88fde0-0/checkout/235b01d05ef336f39e67214ea8f89eb955de0fb5473f916ebb672f94f6457bc8/containerd",
+            "kind": "pod",
+            "state": "Success",
+            "success": true
+          },
+          {
+            "id": "0ff1fc68837bd8c6",
+            "identifier": "oop-t11/oop-t11/t11-7a5b88fde0-1/checkout/ca7bcaed11d5bc6e2e12dcb4a02817526fdce17946b25075c9a403c2d73b81e3/containerd",
+            "kind": "pod",
+            "state": "Success",
+            "success": true
+          },
+          {
+            "id": "a18fc505e94795ea",
+            "identifier": "oop-t11/oop-t11/t11-7a5b88fde0-2/checkout/445b4f1d7215fbba08225e69cd8bc04ad2f35686ae061023fee037084c5e3b3b/containerd",
+            "kind": "pod",
+            "state": "Success",
+            "success": true
+          }
+        ],
+        "scope": "pod",
+        "state": "Success",
+        "success": true,
+        "target": "network"
+      }
+    ],
+    "phase": "Running"
+  },
+  "injectedAt": "2026-12-21T11:04:51.518040+00:00",
+  "tcInjected": {
+    "t11-7a5b88fde0-0": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 155 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 2454168473594999177\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2b20e7/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 0
+    },
+    "t11-7a5b88fde0-1": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 155 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 1897615030297565233\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2b20e7/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 0
+    },
+    "t11-7a5b88fde0-2": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 155 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 4002581445821110872\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2b20e7/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 0
+    }
+  },
+  "pendingAtRelease": {
+    "t11-7a5b88fde0-0": [
+      "58587aca-fd2e-11f1-87fb-b6ce08cb16c1.pending"
+    ],
+    "t11-7a5b88fde0-1": [
+      "58d92976-fd2e-11f1-ba4e-268d442b2457.pending"
+    ],
+    "t11-7a5b88fde0-2": [
+      "59709d49-fd2e-11f1-b9de-264bbff84591.pending"
+    ]
+  },
+  "tcEnd": {
+    "t11-7a5b88fde0-0": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 113576 bytes 633 pkt (dropped 96, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 2454168473594999177\n Sent 0 bytes 0 pkt (dropped 96, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 681 success 96)\n  match 0a2b20e7/ffffffff at 16 (success 96 ) \n  match 00002384/0000ffff at 20 (success 96 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 585 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 96
+    },
+    "t11-7a5b88fde0-1": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 109316 bytes 611 pkt (dropped 96, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 1897615030297565233\n Sent 0 bytes 0 pkt (dropped 96, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 658 success 96)\n  match 0a2b20e7/ffffffff at 16 (success 96 ) \n  match 00002384/0000ffff at 20 (success 96 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 562 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 96
+    },
+    "t11-7a5b88fde0-2": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 109920 bytes 617 pkt (dropped 95, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 4002581445821110872\n Sent 0 bytes 0 pkt (dropped 95, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 663 success 95)\n  match 0a2b20e7/ffffffff at 16 (success 95 ) \n  match 00002384/0000ffff at 20 (success 95 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 568 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 95
+    }
+  },
+  "releaseAt": "2026-12-21T11:09:56.199333+00:00",
+  "elapsedSeconds": 304.651,
+  "tcAfter": {
+    "t11-7a5b88fde0-0": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-7a5b88fde0-1": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-7a5b88fde0-2": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    }
+  },
+  "restoredAt": "2026-12-21T11:09:57.910129+00:00",
+  "after": {
+    "at": "2026-12-21T11:09:57.931255+00:00",
+    "broker": {
+      "topic": "orders",
+      "partition": 0,
+      "begin": 0,
+      "end": 24,
+      "records": [
+        {
+          "offset": 0,
+          "orderId": "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "7242ec25-2067-4a63-ae54-a84de9bd7987",
+          "traceId": "eb2c5c1eb55dfd2e56ee747d5ac6a8c1",
+          "producerSpanId": "40de265c50c2f660"
+        },
+        {
+          "offset": 1,
+          "orderId": "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "ff1875b9-42dc-4171-808e-13b7205099f1",
+          "traceId": "1f11b72cdd17f0edbf2f47ba10cf3353",
+          "producerSpanId": "94d6e6507d308789"
+        },
+        {
+          "offset": 2,
+          "orderId": "6e147255-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "24137be1-e2e0-42f7-af7b-4c8a1dfaf2c7",
+          "traceId": "aaf0a07b17598cca0001b13ab38b07c0",
+          "producerSpanId": "6a8716ff024e84b2"
+        },
+        {
+          "offset": 3,
+          "orderId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+          "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+          "producerSpanId": "3a9a54b59de9a5c4"
+        },
+        {
+          "offset": 4,
+          "orderId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+          "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+          "producerSpanId": "a973722234b80f73"
+        },
+        {
+          "offset": 5,
+          "orderId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+          "traceId": "b9d83dc492f940798f672829b6c8deca",
+          "producerSpanId": "5a4a29bec50e5d04"
+        },
+        {
+          "offset": 6,
+          "orderId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+          "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+          "producerSpanId": "cfb1467cda42e4b0"
+        },
+        {
+          "offset": 7,
+          "orderId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+          "traceId": "5956848a4b494023b07db0568e892283",
+          "producerSpanId": "8bb97685df8404ee"
+        },
+        {
+          "offset": 8,
+          "orderId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+          "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+          "producerSpanId": "cec395b20a699e05"
+        },
+        {
+          "offset": 9,
+          "orderId": "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "c3b201de-c8bb-4ead-8685-dd1acf9e489c",
+          "traceId": "9a6e290c347041919b9c30568cd6890f",
+          "producerSpanId": "0b5bc65bf838b834"
+        },
+        {
+          "offset": 10,
+          "orderId": "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "e3141eba-feb3-4a73-8ffa-6f2a97d4d2f0",
+          "traceId": "9952334811904a7d9f416488014f1556",
+          "producerSpanId": "21fcf12aac831f6c"
+        },
+        {
+          "offset": 11,
+          "orderId": "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "e1892330-6c67-4bce-880c-79412aaf73ce",
+          "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+          "producerSpanId": "517cf7f18088e19e"
+        },
+        {
+          "offset": 12,
+          "orderId": "6a37742f-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "c504a139-23ba-4241-8a39-301493d9ba1a",
+          "traceId": "62042ff332ad45de80fff8628356d8b8",
+          "producerSpanId": "be025594c8dce8f6"
+        },
+        {
+          "offset": 13,
+          "orderId": "6a728a56-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "1ff82e4d-ca4a-4f86-9933-0dbb6f343b90",
+          "traceId": "19294120c7354dedb18015fb07f3cc0e",
+          "producerSpanId": "ac595c327c531784"
+        },
+        {
+          "offset": 14,
+          "orderId": "6a87dcd7-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "d4aaaf45-e9b7-4174-9bd7-433a3fbbb679",
+          "traceId": "c43d92a6653a4addaff003b92d87ff57",
+          "producerSpanId": "139a95f621e08e81"
+        },
+        {
+          "offset": 15,
+          "orderId": "2a0ad947-fd2e-11f1-aae9-da211de2b0aa",
+          "trackingId": "8dfcfe77-e373-4809-8b25-fe230a24c332",
+          "traceId": "a4d9da8eb15f4e08841696c2613c9c9d",
+          "producerSpanId": "5fb963614c9ef1d9"
+        },
+        {
+          "offset": 16,
+          "orderId": "2a45df89-fd2e-11f1-910b-72a5ac41ef66",
+          "trackingId": "2c6f28c1-9f30-48fa-b998-075cfb8c14a1",
+          "traceId": "465d90ca21ca402892c48ae55fe8ae82",
+          "producerSpanId": "7a5e207f7fbc5471"
+        },
+        {
+          "offset": 17,
+          "orderId": "2a7b7b49-fd2e-11f1-a362-c214f076b47b",
+          "trackingId": "0129186a-1374-42bc-b2ca-80bfb9ff4afc",
+          "traceId": "9f7c9dc5f64640e4b9bd39e606572c9c",
+          "producerSpanId": "6c98c56cce3d1928"
+        },
+        {
+          "offset": 18,
+          "orderId": "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "1632e6d7-c82c-456d-a0d0-438743671228",
+          "traceId": "0035e685407642a994f5da146762ec1b",
+          "producerSpanId": "f1678b04a63465f1"
+        },
+        {
+          "offset": 19,
+          "orderId": "4fff2988-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "581dff63-2d6b-4257-b559-9ae063e78c3c",
+          "traceId": "e313032c69bd4bd99db749e3b915d013",
+          "producerSpanId": "55465269b1962911"
+        },
+        {
+          "offset": 20,
+          "orderId": "500a7520-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "65a4fdbb-b680-4d20-8681-b8fb0d272e1d",
+          "traceId": "f50a6a1c5cd64b389115122fb1e917cf",
+          "producerSpanId": "9fa1b15ce95f9164"
+        },
+        {
+          "offset": 21,
+          "orderId": "59709d49-fd2e-11f1-b9de-264bbff84591",
+          "trackingId": "8fc0b5d8-0cb0-4413-bedb-0a719fc66f31",
+          "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+          "producerSpanId": "5b33ab5b7db72161"
+        },
+        {
+          "offset": 22,
+          "orderId": "58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+          "trackingId": "9d490fd5-7d82-4ebc-b04a-21d50639e5c9",
+          "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+          "producerSpanId": "6ffef02d7072a4b5"
+        },
+        {
+          "offset": 23,
+          "orderId": "58d92976-fd2e-11f1-ba4e-268d442b2457",
+          "trackingId": "87c01c0f-28b6-460c-98ae-af546fea4def",
+          "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+          "producerSpanId": "dd5515ab272943b3"
+        }
+      ]
+    },
+    "database": [
+      "2a0ad947-fd2e-11f1-aae9-da211de2b0aa",
+      "2a45df89-fd2e-11f1-910b-72a5ac41ef66",
+      "2a7b7b49-fd2e-11f1-a362-c214f076b47b",
+      "333c3c35-e0e8-11f1-a932-72ae03d4ea3d",
+      "33c174ff-e0e8-11f1-a932-72ae03d4ea3d",
+      "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "34442ae7-e0e8-11f1-a932-72ae03d4ea3d",
+      "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "39584cbf-e0e8-11f1-a932-72ae03d4ea3d",
+      "3a163b7d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3ad164ef-e0e8-11f1-a932-72ae03d4ea3d",
+      "3b8d1030-e0e8-11f1-a932-72ae03d4ea3d",
+      "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+      "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+      "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+      "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+      "4fff2988-fd2e-11f1-8add-ee617803fc52",
+      "500a7520-fd2e-11f1-8add-ee617803fc52",
+      "58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+      "58d92976-fd2e-11f1-ba4e-268d442b2457",
+      "596087f5-e0e8-11f1-a932-72ae03d4ea3d",
+      "59709d49-fd2e-11f1-b9de-264bbff84591",
+      "64fc88bd-e0e7-11f1-a932-72ae03d4ea3d",
+      "65b889dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "667488dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "67328a0d-e0e7-11f1-a932-72ae03d4ea3d",
+      "67ed0620-e0e7-11f1-a932-72ae03d4ea3d",
+      "6a37742f-fd2d-11f1-8add-ee617803fc52",
+      "6a728a56-fd2d-11f1-8add-ee617803fc52",
+      "6a87dcd7-fd2d-11f1-8add-ee617803fc52",
+      "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+      "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+      "6e147255-fd2c-11f1-8add-ee617803fc52",
+      "84e9e6f7-e0e7-11f1-a932-72ae03d4ea3d",
+      "d9952f01-e0e6-11f1-a932-72ae03d4ea3d",
+      "dac0bf45-e0e6-11f1-a932-72ae03d4ea3d",
+      "db579442-e0e6-11f1-a932-72ae03d4ea3d"
+    ],
+    "sampledAt": "2026-12-21T11:09:58.338624+00:00"
+  },
+  "final": {
+    "at": "2026-12-21T11:10:42.931354+00:00",
+    "broker": {
+      "topic": "orders",
+      "partition": 0,
+      "begin": 0,
+      "end": 27,
+      "records": [
+        {
+          "offset": 0,
+          "orderId": "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "7242ec25-2067-4a63-ae54-a84de9bd7987",
+          "traceId": "eb2c5c1eb55dfd2e56ee747d5ac6a8c1",
+          "producerSpanId": "40de265c50c2f660"
+        },
+        {
+          "offset": 1,
+          "orderId": "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "ff1875b9-42dc-4171-808e-13b7205099f1",
+          "traceId": "1f11b72cdd17f0edbf2f47ba10cf3353",
+          "producerSpanId": "94d6e6507d308789"
+        },
+        {
+          "offset": 2,
+          "orderId": "6e147255-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "24137be1-e2e0-42f7-af7b-4c8a1dfaf2c7",
+          "traceId": "aaf0a07b17598cca0001b13ab38b07c0",
+          "producerSpanId": "6a8716ff024e84b2"
+        },
+        {
+          "offset": 3,
+          "orderId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+          "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+          "producerSpanId": "3a9a54b59de9a5c4"
+        },
+        {
+          "offset": 4,
+          "orderId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+          "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+          "producerSpanId": "a973722234b80f73"
+        },
+        {
+          "offset": 5,
+          "orderId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+          "traceId": "b9d83dc492f940798f672829b6c8deca",
+          "producerSpanId": "5a4a29bec50e5d04"
+        },
+        {
+          "offset": 6,
+          "orderId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+          "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+          "producerSpanId": "cfb1467cda42e4b0"
+        },
+        {
+          "offset": 7,
+          "orderId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+          "traceId": "5956848a4b494023b07db0568e892283",
+          "producerSpanId": "8bb97685df8404ee"
+        },
+        {
+          "offset": 8,
+          "orderId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+          "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+          "producerSpanId": "cec395b20a699e05"
+        },
+        {
+          "offset": 9,
+          "orderId": "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "c3b201de-c8bb-4ead-8685-dd1acf9e489c",
+          "traceId": "9a6e290c347041919b9c30568cd6890f",
+          "producerSpanId": "0b5bc65bf838b834"
+        },
+        {
+          "offset": 10,
+          "orderId": "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "e3141eba-feb3-4a73-8ffa-6f2a97d4d2f0",
+          "traceId": "9952334811904a7d9f416488014f1556",
+          "producerSpanId": "21fcf12aac831f6c"
+        },
+        {
+          "offset": 11,
+          "orderId": "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "e1892330-6c67-4bce-880c-79412aaf73ce",
+          "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+          "producerSpanId": "517cf7f18088e19e"
+        },
+        {
+          "offset": 12,
+          "orderId": "6a37742f-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "c504a139-23ba-4241-8a39-301493d9ba1a",
+          "traceId": "62042ff332ad45de80fff8628356d8b8",
+          "producerSpanId": "be025594c8dce8f6"
+        },
+        {
+          "offset": 13,
+          "orderId": "6a728a56-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "1ff82e4d-ca4a-4f86-9933-0dbb6f343b90",
+          "traceId": "19294120c7354dedb18015fb07f3cc0e",
+          "producerSpanId": "ac595c327c531784"
+        },
+        {
+          "offset": 14,
+          "orderId": "6a87dcd7-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "d4aaaf45-e9b7-4174-9bd7-433a3fbbb679",
+          "traceId": "c43d92a6653a4addaff003b92d87ff57",
+          "producerSpanId": "139a95f621e08e81"
+        },
+        {
+          "offset": 15,
+          "orderId": "2a0ad947-fd2e-11f1-aae9-da211de2b0aa",
+          "trackingId": "8dfcfe77-e373-4809-8b25-fe230a24c332",
+          "traceId": "a4d9da8eb15f4e08841696c2613c9c9d",
+          "producerSpanId": "5fb963614c9ef1d9"
+        },
+        {
+          "offset": 16,
+          "orderId": "2a45df89-fd2e-11f1-910b-72a5ac41ef66",
+          "trackingId": "2c6f28c1-9f30-48fa-b998-075cfb8c14a1",
+          "traceId": "465d90ca21ca402892c48ae55fe8ae82",
+          "producerSpanId": "7a5e207f7fbc5471"
+        },
+        {
+          "offset": 17,
+          "orderId": "2a7b7b49-fd2e-11f1-a362-c214f076b47b",
+          "trackingId": "0129186a-1374-42bc-b2ca-80bfb9ff4afc",
+          "traceId": "9f7c9dc5f64640e4b9bd39e606572c9c",
+          "producerSpanId": "6c98c56cce3d1928"
+        },
+        {
+          "offset": 18,
+          "orderId": "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "1632e6d7-c82c-456d-a0d0-438743671228",
+          "traceId": "0035e685407642a994f5da146762ec1b",
+          "producerSpanId": "f1678b04a63465f1"
+        },
+        {
+          "offset": 19,
+          "orderId": "4fff2988-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "581dff63-2d6b-4257-b559-9ae063e78c3c",
+          "traceId": "e313032c69bd4bd99db749e3b915d013",
+          "producerSpanId": "55465269b1962911"
+        },
+        {
+          "offset": 20,
+          "orderId": "500a7520-fd2e-11f1-8add-ee617803fc52",
+          "trackingId": "65a4fdbb-b680-4d20-8681-b8fb0d272e1d",
+          "traceId": "f50a6a1c5cd64b389115122fb1e917cf",
+          "producerSpanId": "9fa1b15ce95f9164"
+        },
+        {
+          "offset": 21,
+          "orderId": "59709d49-fd2e-11f1-b9de-264bbff84591",
+          "trackingId": "8fc0b5d8-0cb0-4413-bedb-0a719fc66f31",
+          "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+          "producerSpanId": "5b33ab5b7db72161"
+        },
+        {
+          "offset": 22,
+          "orderId": "58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+          "trackingId": "9d490fd5-7d82-4ebc-b04a-21d50639e5c9",
+          "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+          "producerSpanId": "6ffef02d7072a4b5"
+        },
+        {
+          "offset": 23,
+          "orderId": "58d92976-fd2e-11f1-ba4e-268d442b2457",
+          "trackingId": "87c01c0f-28b6-460c-98ae-af546fea4def",
+          "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+          "producerSpanId": "dd5515ab272943b3"
+        },
+        {
+          "offset": 24,
+          "orderId": "0f362862-fd2f-11f1-87fb-b6ce08cb16c1",
+          "trackingId": "1ede9bac-3b4b-4753-874e-cdfc15457060",
+          "traceId": "d9598fa8fa974f308c2a3b2fab1eb7e5",
+          "producerSpanId": "88cf0c770a24632a"
+        },
+        {
+          "offset": 25,
+          "orderId": "0f6c9903-fd2f-11f1-ba4e-268d442b2457",
+          "trackingId": "6d59a11b-046d-4f78-b643-f349fa9b5eac",
+          "traceId": "03ad1b4988494eeeba095808664dc533",
+          "producerSpanId": "e9960214d1ce74c7"
+        },
+        {
+          "offset": 26,
+          "orderId": "0f9fa130-fd2f-11f1-b9de-264bbff84591",
+          "trackingId": "ccdb2b7e-6b4d-4110-a9fb-f2f713545e73",
+          "traceId": "dc76f12f04fc41d3b49b149fbbb37e08",
+          "producerSpanId": "29ae8a8d5140cc71"
+        }
+      ]
+    },
+    "database": [
+      "0f362862-fd2f-11f1-87fb-b6ce08cb16c1",
+      "0f6c9903-fd2f-11f1-ba4e-268d442b2457",
+      "0f9fa130-fd2f-11f1-b9de-264bbff84591",
+      "2a0ad947-fd2e-11f1-aae9-da211de2b0aa",
+      "2a45df89-fd2e-11f1-910b-72a5ac41ef66",
+      "2a7b7b49-fd2e-11f1-a362-c214f076b47b",
+      "333c3c35-e0e8-11f1-a932-72ae03d4ea3d",
+      "33c174ff-e0e8-11f1-a932-72ae03d4ea3d",
+      "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "34442ae7-e0e8-11f1-a932-72ae03d4ea3d",
+      "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "39584cbf-e0e8-11f1-a932-72ae03d4ea3d",
+      "3a163b7d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3ad164ef-e0e8-11f1-a932-72ae03d4ea3d",
+      "3b8d1030-e0e8-11f1-a932-72ae03d4ea3d",
+      "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+      "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+      "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+      "4ff20d3e-fd2e-11f1-8add-ee617803fc52",
+      "4fff2988-fd2e-11f1-8add-ee617803fc52",
+      "500a7520-fd2e-11f1-8add-ee617803fc52",
+      "58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+      "58d92976-fd2e-11f1-ba4e-268d442b2457",
+      "596087f5-e0e8-11f1-a932-72ae03d4ea3d",
+      "59709d49-fd2e-11f1-b9de-264bbff84591",
+      "64fc88bd-e0e7-11f1-a932-72ae03d4ea3d",
+      "65b889dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "667488dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "67328a0d-e0e7-11f1-a932-72ae03d4ea3d",
+      "67ed0620-e0e7-11f1-a932-72ae03d4ea3d",
+      "6a37742f-fd2d-11f1-8add-ee617803fc52",
+      "6a728a56-fd2d-11f1-8add-ee617803fc52",
+      "6a87dcd7-fd2d-11f1-8add-ee617803fc52",
+      "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+      "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+      "6e147255-fd2c-11f1-8add-ee617803fc52",
+      "84e9e6f7-e0e7-11f1-a932-72ae03d4ea3d",
+      "d9952f01-e0e6-11f1-a932-72ae03d4ea3d",
+      "dac0bf45-e0e6-11f1-a932-72ae03d4ea3d",
+      "db579442-e0e6-11f1-a932-72ae03d4ea3d"
+    ],
+    "sampledAt": "2026-12-21T11:10:43.329982+00:00"
+  },
+  "payments": [
+    {
+      "traceId": "0035e685407642a994f5da146762ec1b",
+      "transactionId": "a9c5945e-e6a6-4d7c-9d65-adae0dd85889",
+      "atMs": 1797851077690
+    },
+    {
+      "traceId": "e313032c69bd4bd99db749e3b915d013",
+      "transactionId": "957293cf-ddb3-4679-9b6e-6c6f39c3b99e",
+      "atMs": 1797851077772
+    },
+    {
+      "traceId": "f50a6a1c5cd64b389115122fb1e917cf",
+      "transactionId": "46fcac21-10af-42b3-a12f-6f342406b2ae",
+      "atMs": 1797851077846
+    },
+    {
+      "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+      "transactionId": "07250b67-4b42-42ea-b488-905e55fb202e",
+      "atMs": 1797851091846
+    },
+    {
+      "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+      "transactionId": "ed5907ab-7f59-4a0a-ba6d-d18b70b0f226",
+      "atMs": 1797851092633
+    },
+    {
+      "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+      "transactionId": "7a20944f-9ae6-4b24-83ae-06548a424879",
+      "atMs": 1797851093628
+    },
+    {
+      "traceId": "d9598fa8fa974f308c2a3b2fab1eb7e5",
+      "transactionId": "a6304920-8fe7-4860-9043-5b19e215951e",
+      "atMs": 1797851398583
+    },
+    {
+      "traceId": "03ad1b4988494eeeba095808664dc533",
+      "transactionId": "d6886271-80f9-4500-b047-62e2658eac7a",
+      "atMs": 1797851398937
+    },
+    {
+      "traceId": "dc76f12f04fc41d3b49b149fbbb37e08",
+      "transactionId": "89c53eb8-b5d7-4c92-bcfd-0ccbdaa75b31",
+      "atMs": 1797851399270
+    }
+  ],
+  "group": "GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID\naccounting      orders          0          27              27              0               rdkafka-8f65a3b4-c877-412c-8f89-95fd0043b92b /10.42.0.35     rdkafka",
+  "probesAfter": {
+    "t11-7a5b88fde0-0": {
+      "name": "t11-7a5b88fde0-0",
+      "uid": "bae93179-2ebd-4007-88d9-7b1f56ba2296",
+      "ip": "10.42.0.43",
+      "container": "containerd://235b01d05ef336f39e67214ea8f89eb955de0fb5473f916ebb672f94f6457bc8",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-7a5b88fde0-1": {
+      "name": "t11-7a5b88fde0-1",
+      "uid": "315599ad-6122-4386-a4df-556282feda58",
+      "ip": "10.42.0.44",
+      "container": "containerd://ca7bcaed11d5bc6e2e12dcb4a02817526fdce17946b25075c9a403c2d73b81e3",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-7a5b88fde0-2": {
+      "name": "t11-7a5b88fde0-2",
+      "uid": "ce5e1695-bab6-4ac5-978a-27913b80b0c5",
+      "ip": "10.42.0.45",
+      "container": "containerd://445b4f1d7215fbba08225e69cd8bc04ad2f35686ae061023fee037084c5e3b3b",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    }
+  },
+  "appsAfter": {
+    "accounting": {
+      "name": "accounting-58c8f49bdb-p24b2",
+      "uid": "cd5f8216-52c3-4394-afce-53f6ef065764",
+      "ip": "10.42.0.35",
+      "container": "containerd://61dc7c2138294283fc83e4616092f96c67350969b06b4aa9521fdf1644bd5591",
+      "image": "ghcr.io/open-telemetry/demo@sha256:24c7a4d180d510179e5f9cbc8cc962804ff5472ada52b9ce6536878d16442f99",
+      "restarts": 1
+    },
+    "astronomy-db": {
+      "name": "astronomy-db-5974b8f76c-sldwz",
+      "uid": "f337a429-44fe-4884-bc1d-64e29541ff80",
+      "ip": "10.42.0.26",
+      "container": "containerd://1b41605e4d493a5d3e943d382e09e5f3caa6da8a733973833f25589665540f3c",
+      "image": "docker.io/library/postgres@sha256:4cc13dede823cab4e05290c7fb3350fb4e599ecabd9b07e6706b5d5e8f5bc929",
+      "restarts": 1
+    },
+    "cart": {
+      "name": "cart-7997d7b45d-48cxs",
+      "uid": "5bc9b6af-8014-496d-8160-0828aa3f85f2",
+      "ip": "10.42.0.21",
+      "container": "containerd://42d3e93891c96163c61acfb817e65f02a460ef6623aa7241f2adf724bb22b8c6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:4b1ecc263cd8b0d63ce7cd6e99012d4cac73a2d39721aad812f2608d1730e846",
+      "restarts": 1
+    },
+    "checkout": {
+      "name": "checkout-794fd6dff5-jp9r8",
+      "uid": "3166b29c-763c-4bb8-a42c-e7c34cc979dd",
+      "ip": "10.42.0.27",
+      "container": "containerd://8ef422513201d52dffba86281f33e8313d976c21fb7dfdf09585112dbbf8e9a6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 2
+    },
+    "currency": {
+      "name": "currency-77cd96bf9d-t2424",
+      "uid": "42732b45-c6e0-4c4e-b7b1-606cf021bca3",
+      "ip": "10.42.0.22",
+      "container": "containerd://676380373643e9457c40b94cd2730067a866f407e2d41dff918b04506f26c7d9",
+      "image": "ghcr.io/open-telemetry/demo@sha256:6bfc08ad09cca353e211ef478b150ebd9c9d360385fe86f4c432a816692eb8ce",
+      "restarts": 1
+    },
+    "email": {
+      "name": "email-55bc9d5779-s9g9f",
+      "uid": "cd11e94c-96e7-46ce-9cdf-9f8e604033b5",
+      "ip": "10.42.0.33",
+      "container": "containerd://4def893d68f0428d29c2051fffa19f40454d8df9bc35bd5d4f4dcfa71bf43784",
+      "image": "ghcr.io/open-telemetry/demo@sha256:c69d721733f5c99fb259b5739cb71639a1a308903f58f42bfeea25820eb14fab",
+      "restarts": 1
+    },
+    "flagd": {
+      "name": "flagd-7fffb4df9f-b47sx",
+      "uid": "65f9d5cc-4445-459f-9fae-c05b4e89b190",
+      "ip": "10.42.0.25",
+      "container": "containerd://d26a0784f6760003d7d150b37473035d6de57dad5b902cabde69620e62dc3112",
+      "image": "ghcr.io/open-feature/flagd@sha256:128e5f6a0d34dc3224c762167997db767b034c0bd660db15a42fc487b5df0541",
+      "restarts": 1
+    },
+    "kafka": {
+      "name": "kafka-74dcbf58c7-w5xvj",
+      "uid": "84969a3b-a368-4048-a4d1-e08a8e3b6073",
+      "ip": "10.42.0.32",
+      "container": "containerd://a32cdd4bf2680649fcef5f790be62380c3cc23b3d793474899012f93c37bfc71",
+      "image": "ghcr.io/open-telemetry/demo@sha256:626584c8e41a5f93cb74c82554d137809b0304a74272c0a9724fdfec7d76c9c2",
+      "restarts": 5
+    },
+    "payment": {
+      "name": "payment-8478ff598b-v2b7w",
+      "uid": "da429910-1cb9-4a09-846f-1ead84cf634f",
+      "ip": "10.42.0.31",
+      "container": "containerd://dabf786f89d0365ff7dcdfc9ac4bad399b0224fd8618ce86d7f62f97e06a16a1",
+      "image": "ghcr.io/open-telemetry/demo@sha256:3f9e0b47920817c98f950a02f7deedd4b32917e9bc5dd82bd49b2b6b2dba7751",
+      "restarts": 1
+    },
+    "product-catalog": {
+      "name": "product-catalog-68f7ff576-fxps5",
+      "uid": "b5181f5b-2bd9-4753-abd0-123f73feed0a",
+      "ip": "10.42.0.29",
+      "container": "containerd://f92f707f5ff840aba12201773499aabf0edd84eb4f9a39c72ff942f04fc5150f",
+      "image": "ghcr.io/open-telemetry/demo@sha256:ab877a13a0496a616b0dfe5bd5979c0afcb297d85811be7264e1c0b950f608d2",
+      "restarts": 4
+    },
+    "quote": {
+      "name": "quote-84d5cc8c84-925wq",
+      "uid": "c2bbb4bd-f342-46a5-93df-6318193f31ce",
+      "ip": "10.42.0.34",
+      "container": "containerd://422a6f0687f53dfee778e4ac97c54a25e23a3f121e15185be97da7bd2c964a24",
+      "image": "ghcr.io/open-telemetry/demo@sha256:b6ab106c25defd5072bcad7d22cdb7895bc7cf5a8fd9dd9f2c5c94d65b6bf5b5",
+      "restarts": 1
+    },
+    "shipping": {
+      "name": "shipping-6866f4f4fb-4tlrn",
+      "uid": "a5f1b963-9253-4198-9417-5878929cb145",
+      "ip": "10.42.0.30",
+      "container": "containerd://c8084cab5a3e6a0396d9c060b11b260ebc7f258a2d527a15c1a26c7096ed0222",
+      "image": "ghcr.io/open-telemetry/demo@sha256:9ac833f24c4976202be61308d7d53038882c13b793029a8fd59d39bb9fadd674",
+      "restarts": 1
+    },
+    "valkey-cart": {
+      "name": "valkey-cart-574b949dd9-djwmp",
+      "uid": "bbe063e7-1d06-4623-bae4-f8b422f79589",
+      "ip": "10.42.0.23",
+      "container": "containerd://84e1ba57f326ae3bad688cbe3a3f0f022a39802ba371c40a7a4d3d37c7f7192c",
+      "image": "ghcr.io/valkey-io/valkey@sha256:b559f9babc64e52c9eefc8734e392707cebf4264be7acf5f7b69ba484e053367",
+      "restarts": 1
+    }
+  },
+  "pendingAtEnd": {
+    "t11-7a5b88fde0-0": [],
+    "t11-7a5b88fde0-1": [],
+    "t11-7a5b88fde0-2": []
+  },
+  "endedAt": "2026-12-21T11:10:47.420802+00:00",
+  "probesRemoved": true
+}

@@ -1,0 +1,126 @@
+{
+  "T03": {
+    "verdict": "PRESENT",
+    "lateCompletions": 240,
+    "requests": 240,
+    "medianAfterTimeoutMs": 101.571,
+    "busyPercent": {
+      "baseline": 0.206,
+      "during": 40.352,
+      "recovery": 0.0
+    }
+  },
+  "T10": {
+    "verdict": "PROTECTED",
+    "attempts": 5,
+    "redelivered": 5,
+    "duplicateOrders": 0,
+    "controls": 6
+  },
+  "T11": {
+    "short": "NOT_TRIGGERED",
+    "long": "PRESENT",
+    "repair": "PROTECTED",
+    "comparison": "REPAIR_SUPPORTED"
+  },
+  "T12": {
+    "verdict": "PRESENT",
+    "restarts": {
+      "external": 2,
+      "local": 0
+    },
+    "outageSeconds": {
+      "quote": 11.0,
+      "external": 26.0,
+      "local": 11.0
+    },
+    "injectedSeconds": 9.12,
+    "drops": 252,
+    "localControl": "NO_RESTART"
+  },
+  "T13": {
+    "verdict": "PRESENT",
+    "baseline": {
+      "requests": 45,
+      "targetShare": 0.3333,
+      "mediansMs": [
+        1.122,
+        0.918,
+        0.846
+      ],
+      "p99Ms": 2.16
+    },
+    "minuteWindows": [
+      {
+        "requests": 180,
+        "targetShare": 0.3333,
+        "mediansMs": [
+          141.496,
+          1.569,
+          1.081
+        ],
+        "p99Ms": 142.748
+      },
+      {
+        "requests": 180,
+        "targetShare": 0.3333,
+        "mediansMs": [
+          141.445,
+          1.204,
+          0.927
+        ],
+        "p99Ms": 142.465
+      },
+      {
+        "requests": 180,
+        "targetShare": 0.3333,
+        "mediansMs": [
+          141.303,
+          1.055,
+          0.862
+        ],
+        "p99Ms": 142.672
+      },
+      {
+        "requests": 180,
+        "targetShare": 0.3333,
+        "mediansMs": [
+          141.306,
+          1.079,
+          0.882
+        ],
+        "p99Ms": 142.511
+      },
+      {
+        "requests": 180,
+        "targetShare": 0.3333,
+        "mediansMs": [
+          141.425,
+          1.11,
+          0.948
+        ],
+        "p99Ms": 142.431
+      }
+    ],
+    "late": {
+      "requests": 720,
+      "targetShare": 0.3333,
+      "mediansMs": [
+        141.374,
+        1.106,
+        0.908
+      ],
+      "p99Ms": 142.435
+    },
+    "recovery": {
+      "requests": 45,
+      "targetShare": 0.3333,
+      "mediansMs": [
+        1.246,
+        0.948,
+        0.847
+      ],
+      "p99Ms": 2.409
+    }
+  }
+}

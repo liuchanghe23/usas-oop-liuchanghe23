@@ -1,0 +1,6 @@
+case,templateVersion,revision,roles,applicable,staticRisk,reviewer,reason
+T03,1,dedc0178918e260823323b8d95005a8cb924b007,caller>relay>quote,,,,
+T10,1,dedc0178918e260823323b8d95005a8cb924b007,kafka>accounting+postgres,,,,
+T11,1,dedc0178918e260823323b8d95005a8cb924b007,checkout>kafka>accounting,,,,
+T12,1,dedc0178918e260823323b8d95005a8cb924b007,shipping(external)>quote,,,,
+T13,1,dedc0178918e260823323b8d95005a8cb924b007,router>quotes,,,,

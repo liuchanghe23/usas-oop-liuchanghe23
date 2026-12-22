@@ -1,4 +1,194 @@
 {
+  "DT-TIMEOUT-INV-001": {
+    "version": "t03-v1",
+    "templateVersion": 1,
+    "sourceHash": "1296e5a927f8172755695564209ada8185e72627031eccaf08c91295fc3c239c",
+    "applicability": [
+      {
+        "id": "A1",
+        "predicate": {
+          "op": "ALL",
+          "operands": [
+            {
+              "op": "RELATION",
+              "source": "caller",
+              "target": "callee",
+              "type": "SYNC_CALL"
+            },
+            {
+              "op": "RELATION",
+              "source": "callee",
+              "target": "downstream",
+              "type": "SYNC_CALL"
+            }
+          ]
+        }
+      },
+      {
+        "id": "A2",
+        "predicate": {
+          "op": "ALL",
+          "operands": [
+            {
+              "op": "AT_LEAST",
+              "subject": "caller",
+              "key": "timeoutMs",
+              "value": 1
+            },
+            {
+              "op": "AT_LEAST",
+              "subject": "callee",
+              "key": "timeoutMs",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ],
+    "defectOperator": "ALL",
+    "defects": [
+      {
+        "id": "D1",
+        "predicate": {
+          "op": "TIMEOUT_INVERSION"
+        }
+      },
+      {
+        "id": "D2",
+        "predicate": {
+          "op": "ALL",
+          "operands": [
+            {
+              "op": "EQ",
+              "subject": "callee",
+              "key": "propagatesDeadline",
+              "value": false
+            },
+            {
+              "op": "EQ",
+              "subject": "callee",
+              "key": "checksCancellation",
+              "value": false
+            }
+          ]
+        }
+      }
+    ],
+    "review": {
+      "status": "IMPLEMENTATION_REVIEW_REQUIRED",
+      "scope": "Static checks for one directed call path or replica group. No runtime conclusion."
+    }
+  },
+  "DT-PROBE-CASCADE-001": {
+    "version": "t12-v1",
+    "templateVersion": 1,
+    "sourceHash": "84c0b428116e5105b447fc947c83dadcf53367d252a74e9239521d03bae5a2ce",
+    "applicability": [
+      {
+        "id": "A1",
+        "predicate": {
+          "op": "AT_LEAST",
+          "subject": "service",
+          "key": "replicaCount",
+          "value": 2
+        }
+      },
+      {
+        "id": "A2",
+        "predicate": {
+          "op": "RELATION",
+          "source": "service",
+          "target": "dependency",
+          "type": "SYNC_CALL"
+        }
+      }
+    ],
+    "defectOperator": "ALL",
+    "defects": [
+      {
+        "id": "D1",
+        "predicate": {
+          "op": "RELATION",
+          "source": "service",
+          "target": "dependency",
+          "type": "LIVENESS_PROBES"
+        }
+      }
+    ],
+    "review": {
+      "status": "IMPLEMENTATION_REVIEW_REQUIRED",
+      "scope": "Static checks for one directed call path or replica group. No runtime conclusion."
+    }
+  },
+  "DT-GRAY-LB-001": {
+    "version": "t13-v1",
+    "templateVersion": 1,
+    "sourceHash": "d5fabd94d57420bbf433222f776b79331c1103c6b5e9d9bc2d428232432dee2f",
+    "applicability": [
+      {
+        "id": "A1",
+        "predicate": {
+          "op": "ALL",
+          "operands": [
+            {
+              "op": "RELATION",
+              "source": "caller",
+              "target": "replicas",
+              "type": "BALANCES"
+            },
+            {
+              "op": "AT_LEAST",
+              "subject": "replicas",
+              "key": "replicaCount",
+              "value": 3
+            }
+          ]
+        }
+      }
+    ],
+    "defectOperator": "ALL",
+    "defects": [
+      {
+        "id": "D1",
+        "predicate": {
+          "op": "EQ",
+          "subject": "replicas",
+          "key": "health.portOrProcessOnly",
+          "value": true
+        }
+      },
+      {
+        "id": "D2",
+        "predicate": {
+          "op": "ALL",
+          "operands": [
+            {
+              "op": "EQ",
+              "subject": "caller",
+              "key": "outlierEjection",
+              "value": false
+            },
+            {
+              "op": "EQ",
+              "subject": "caller",
+              "key": "latencyWeighted",
+              "value": false
+            },
+            {
+              "op": "EQ",
+              "subject": "caller",
+              "key": "inflightWeighted",
+              "value": false
+            }
+          ]
+        }
+      }
+    ],
+    "review": {
+      "status": "IMPLEMENTATION_REVIEW_REQUIRED",
+      "scope": "Static checks for one directed call path or replica group. No runtime conclusion."
+    }
+  },
   "DT-MQ-REDELIVER-001": {
     "version": "t10-v1",
     "applicability": [

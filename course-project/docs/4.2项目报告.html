@@ -1,0 +1,737 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4.2 项目报告</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#1f2937;font-family:"Microsoft YaHei",sans-serif}article{max-width:1100px;margin:32px auto;background:white;padding:60px 72px;box-shadow:0 6px 30px #1f293712}h1{font-size:30px;line-height:1.5;color:#183b60;border-bottom:3px solid #355c82;padding-bottom:18px}h2{font-size:23px;color:#1d4265;margin-top:42px;border-bottom:1px solid #ccd7e3;padding-bottom:10px}h3{font-size:18px;margin-top:27px}p,li{font-size:15px;line-height:1.85;text-align:justify}a{color:#245e9f;text-decoration:none;overflow-wrap:anywhere}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.91em;background:#f1f4f8;padding:1px 3px;border-radius:3px;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f3f6fa;border:1px solid #dbe3ed;padding:14px;line-height:1.65}pre code{background:none;padding:0}table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px;table-layout:fixed}th,td{border:1px solid #b9c8d8;padding:8px 10px;vertical-align:top;overflow-wrap:anywhere;line-height:1.65}th{background:#e9f0f8;color:#1d4265;text-align:left}tr:nth-child(even){background:#f9fbfd}figure{text-align:center;margin:30px 0}figure img{max-width:100%;height:auto}nav{border:1px solid #d9e2ec;background:#f8fafc;padding:20px 25px;margin:32px 0}nav ol{list-style:none;padding-left:0}nav li{line-height:1.65;font-size:14px}blockquote{border-left:3px solid #9cb4d1;margin:14px 0;padding-left:14px}@media(max-width:700px){article{margin:0;padding:24px}h1{font-size:25px}}@media print{@page{size:A4;margin:18mm 17mm 20mm}body{background:white}article{margin:0;padding:0;box-shadow:none;max-width:none}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid;page-break-after:avoid}h3{font-size:12pt;break-after:avoid;page-break-after:avoid}p,li{font-family:SimSun,"Microsoft YaHei",serif;font-size:10.5pt;line-height:1.7}p{orphans:3;widows:3}table{font-size:9pt}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}pre{font-size:9pt;break-inside:avoid}figure{break-before:page;break-after:page;page-break-before:always;page-break-after:always;margin:0;height:253mm;display:flex;align-items:center;justify-content:center}figure img{max-width:100%;max-height:248mm;object-fit:contain}nav{break-after:page;page-break-after:always}a{color:inherit}article>h1+p,article>h1+p+p{font-size:11pt}}
+@media print{h3:has(+figure){break-before:page;margin:0 0 3mm}h3+figure{break-before:auto;page-break-before:auto;height:239mm}h3+figure img{max-height:235mm}}
+</style></head><body><article><h1>基于异构系统的缺陷迁移服务：设计、实现与实验报告</h1>
+<p>面向对象程序设计课程大作业 · 方向 4.2</p>
+<p><strong>报告日期：2026 年 12 月 22 日</strong><br />
+<strong>姓名：________　学号：________</strong><br />
+<strong>项目状态：阶段成果报告</strong><br />
+<strong>代码基线：课程仓库 main，原始提交 32e7da0，另含五条模板规则、实验驱动、修复变体、证据与文档。</strong></p>
+<nav><b>目录</b><ol><li>摘要</li><li>1. 项目背景与目标</li><li>2. 需求分析与完成范围</li><li>3. 总体架构与技术选择</li><li>4. 面向对象分析与关键类设计</li><li>5. 核心功能与算法实现</li><li>6. 测试与静态流程验证</li><li>7. 五条模板的真实实验与修复对照</li><li>8. 运行方法与交付材料</li><li>9. 项目不足与后续改进</li><li>10. 阶段总结</li><li>11. 资料与可核对依据</li><li>12. 用户通过 AI 实现本项目的过程</li></ol></nav><h2>摘要</h2>
+<p>本项目围绕“基于异构系统的缺陷迁移”展开，在 ChaosBlade Space Exploration 平台基础上开发独立的缺陷迁移服务。项目希望将缺陷模板中的因果角色、适用条件和故障机制，映射到目标系统的具体组件，并形成带有证据、执行约束和观察规则的实验计划。目标系统选用 OpenTelemetry Demo，选取下单、消息发布、记账、配送与报价链路开展验证。</p>
+<p>当前实现采用 Java 21 与 Spring Boot 3.5.5，完成了 15 条草稿模板的导入与版本校验、带证据的系统画像、Go/.NET 源码片段线索提取、五条模板的角色与条件匹配、三值逻辑判断、审核用抽象实验计划及 JSON 快照存储。Java 模块 37 项测试、离线判定 17 项测试通过。五份实验画像经 HTTP 接口完成匹配和计划生成，独立脚本完成真实扰动、观察与恢复。</p>
+<p>T11 的三组对照说明了客户端超时、发布失败和下游缺失之间的区别。原版短时丢包后 3 笔订单全部入库。原版长时丢包下，3 笔模拟支付均完成，但发布端在约 302 秒后报告最终失败，网络恢复 45 秒后仍有 3 笔订单缺失。实验修复版在同类失败后保存并补发消息，3 笔订单全部入库。这组结果支持在本次条件下采用持久化补发。T10 五次重投均未重复入账。T12、T13 在多副本配置下分别复现探针级联重启和持续慢分流。T03 在增加实验中间层后复现上游超时、下游工作仍继续的现象。独立人工标注仍待完成。报告末章说明用户借助 AI 推进实现、实验与复核的过程。</p>
+<p><strong>关键词：</strong> 面向对象设计；缺陷迁移；系统画像；三值逻辑；ChaosBlade；OpenTelemetry Demo；AI 辅助开发。</p>
+<h2>1. 项目背景与目标</h2>
+<h3>1.1 问题背景</h3>
+<p>微服务系统通常由多种语言和中间件共同组成。同一种失效机制，在不同系统中可能表现为不同的代码结构和配置形式。例如，“业务副作用已经发生，但随后发送的消息未可靠到达”既可能出现在 Go 服务，也可能出现在其他语言的订单或支付系统中。只按服务名、编程语言或中间件名称搜索，难以判断缺陷是否可以迁移。</p>
+<p>本项目将缺陷模板理解为一组可检验的机制假设：由哪些角色参与、角色之间存在什么关系、哪些条件必须满足、什么扰动可能激活机制、需要哪些证据判断后果。缺陷迁移的核心是将这些抽象条件映射到目标系统，而不仅是生成一段故障注入配置。</p>
+<h3>1.2 项目目标</h3>
+<p>项目的整体目标是建立“模板与目标资料输入—系统画像—角色和条件匹配—实验计划—真实执行与取证—结论”的处理流程。与课程中的对象建模要求相结合，将模板、画像、匹配和计划表示为职责清楚的类型，通过对象之间的协作完成业务。</p>
+<p>当前阶段优先完成静态匹配与计划表达，再使用独立脚本验证真实故障执行路径。这样的安排使服务内的确定性规则可以先被测试，也让执行和取证中的缺口能够单独暴露。</p>
+<h3>1.3 原平台、课程新增内容与目标系统</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>作用</th>
+<th>本项目中的处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChaosBlade Space Exploration</td>
+<td>提供任务资源、拓扑、故障调度、录制回放等基础能力</td>
+<td>使用上游 main 基线，保留原有模块与版权声明</td>
+</tr>
+<tr>
+<td>svc-defect-transfer</td>
+<td>课程新增独立服务，默认端口 8107</td>
+<td>实现模板、画像、匹配、抽象计划和快照保存</td>
+</tr>
+<tr>
+<td>OpenTelemetry Demo</td>
+<td>被测系统，提供多语言微服务业务场景</td>
+<td>使用其 checkout、Kafka、accounting 及相关依赖开展实验</td>
+</tr>
+<tr>
+<td>Python 实验脚本</td>
+<td>五条模板的实验驱动与离线判定</td>
+<td>网络实验复用平台调度器；T10 定向中断临时消费者</td>
+</tr>
+</tbody>
+</table>
+<p>课程平台基于上游提交 <code>e000f5c0e07d929be06f81b4616841690ad513d3</code>，未引入 dev/iscas 风险分析模块。平台原有能力属于复用基础，不能全部计作本项目自行开发的成果。</p>
+<h2>2. 需求分析与完成范围</h2>
+<h3>2.1 功能需求</h3>
+<p>依据课程方向 4.2 的要求，项目应具备系统画像、缺陷模板匹配、风险对象定位、ChaosBlade 实验配置生成、执行后机制与后果判断，以及对不适用、无法判定和执行器不支持的明确表达。验证要求包括至少一个目标系统、不少于五条模板、与人工判断的对照，以及至少一组修改前后实验。</p>
+<p>本项目还提出以下约束：每项判断应可追溯到证据；缺少资料时保留未知；模板版本改变后不能悄悄沿用旧规则；实验负载和故障时长应有明确上限；恢复应有独立证据。</p>
+<h3>2.2 当前验收对应情况</h3>
+<table>
+<thead>
+<tr>
+<th>要求</th>
+<th>当前成果</th>
+<th>完成边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立服务</td>
+<td>已新增 svc-defect-transfer，提供 HTTP API</td>
+<td>真实执行尚未集成进服务</td>
+</tr>
+<tr>
+<td>模板输入</td>
+<td>15 条 YAML 草稿可导入、版本化保存</td>
+<td>模板事故来源尚未逐字段核实，仍标记 draft</td>
+</tr>
+<tr>
+<td>系统画像</td>
+<td>支持组件、方向关系、事实、证据及版本快照</td>
+<td>不具备完整自动运行配置采集能力</td>
+</tr>
+<tr>
+<td>自动匹配</td>
+<td>T03、T10、T11、T12、T13 已有角色和条件规则</td>
+<td>其余 10 条尚无对应机器规则</td>
+</tr>
+<tr>
+<td>实验生成</td>
+<td>五条可生成审核用参数、负载、观察与恢复步骤</td>
+<td>服务尚不生成经运行验证的可执行 CR</td>
+</tr>
+<tr>
+<td>实际故障实验</td>
+<td>原版 T11 长时组复现，T10 验证已有去重；另有三条变体实验</td>
+<td>结论限于具体绑定、配置和观察期</td>
+</tr>
+<tr>
+<td>不少于五条验证</td>
+<td>五条均有静态匹配、动态证据和离线判定</td>
+<td>T03、T12、T13 的结论仅对实验变体成立</td>
+</tr>
+<tr>
+<td>人工判断对照</td>
+<td>已提供五行评审表和独立统计脚本</td>
+<td>尚无完整人工标签集，未计算查准率和查全率</td>
+</tr>
+<tr>
+<td>修改前后对照</td>
+<td>T11 已完成原版和持久化补发变体的对照</td>
+<td>只验证明确失败后的补发路径</td>
+</tr>
+</tbody>
+</table>
+<p>因此，本报告属于阶段性项目报告。导入 15 条模板不等于验证了 15 类缺陷，新增模块测试通过也不等于课程全部验收条件已经满足。</p>
+<h3>2.3 对不确定性的处理</h3>
+<p>系统把“是否适用”“静态缺陷条件是否成立”“计划是否具备执行条件”“实验能否支持缺陷结论”分开表达。静态匹配返回 TRUE 并不直接产生“缺陷存在”结论；缺少证据也不被当作 FALSE。</p>
+<p>例如，从源码中看到数据库唯一键冲突处理，只能作为存在去重线索的依据，不能自动证明所有业务副作用均具备幂等性；没有找到重试代码，也不能自动断言系统没有任何代理或客户端重试。</p>
+<h2>3. 总体架构与技术选择</h2>
+<h3>3.1 两条已实现的处理路径</h3>
+<p>当前项目存在服务内静态处理和独立脚本真实诊断两条路径：</p>
+<pre><code class="language-text">路径一：服务内静态处理
+模板 Markdown / YAML + 结构化检查规则 + 画像资料
+    → 模板与画像校验 → 角色枚举与条件评估
+    → 审核用抽象计划 → JSON 快照与 API 查询
+
+路径二：独立脚本真实诊断
+准备隔离部署 → 正常业务基线 → 网络故障或定向中断消费者
+    → 按请求、实例或消息采样 → 恢复及清理 → 复核业务对照
+    → 关联原始证据 → 按模板离线判定与对照
+</code></pre>
+<p>这两条路径还没有在 <code>svc-defect-transfer</code> 内组成自动执行闭环。网络实验由脚本调用原平台 <code>svc-fault-scheduler</code>。T10 通过 Linux pidfd 定位临时容器主进程。Java 生成的审核计划不会自动下发。</p>
+<h3>3.2 技术环境</h3>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>使用技术</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增服务</td>
+<td>Java 21、Spring Boot 3.5.5、Maven</td>
+<td>HTTP 接口、业务组织与构建</td>
+</tr>
+<tr>
+<td>数据表示</td>
+<td>Java record、Jackson JsonNode、YAML</td>
+<td>领域数据、模板原文与结构化规则</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>JUnit 5、Spring Boot 测试、MockMvc</td>
+<td>三值逻辑、接口及完整静态流程验证</td>
+</tr>
+<tr>
+<td>当前存储</td>
+<td>单进程 JSON 文件快照</td>
+<td>保存模板、画像、匹配与计划</td>
+</tr>
+<tr>
+<td>平台基础设施</td>
+<td>MySQL、Redis</td>
+<td>支持原平台；新增服务自身不依赖这两项</td>
+</tr>
+<tr>
+<td>真实实验</td>
+<td>WSL、K3s v1.32.9+k3s1、containerd</td>
+<td>本机隔离部署</td>
+</tr>
+<tr>
+<td>故障工具</td>
+<td>ChaosBlade Operator/Tool 1.8.0</td>
+<td>对选定 Pod 的网络链路施加扰动</td>
+</tr>
+<tr>
+<td>实验驱动与证据</td>
+<td>Python、grpcurl、kubectl、tc、psql</td>
+<td>下单、资源管理、网络与数据库核验</td>
+</tr>
+<tr>
+<td>建模文档</td>
+<td>PlantUML、PNG/SVG</td>
+<td>类图和对象协作时序图</td>
+</tr>
+</tbody>
+</table>
+<p>12 月 22 日重新构建并测试了新增 Java 模块。动态实验在同一套本机隔离环境中进行，取证与判定脚本独立于 Java 服务。</p>
+<h3>3.3 包与模块职责</h3>
+<p>新增模块划分为 <code>domain</code>、<code>template</code>、<code>profile</code>、<code>matching</code>、<code>planning</code>、<code>store</code> 和 <code>web</code>。领域层定义输入输出类型和三值逻辑；业务服务分别处理模板、画像、匹配和计划；存储层封装文件访问；Web 层处理请求、校验和错误响应。</p>
+<p>这种划分将改变频率不同的内容分开。例如，调整存储目录不必改变匹配算法；增加一项规则运算时主要修改求值逻辑；修改 HTTP 响应封装也不必重新设计领域数据。</p>
+<h2>4. 面向对象分析与关键类设计</h2>
+<h3>4.1 从问题概念到代码类型</h3>
+<table>
+<thead>
+<tr>
+<th>问题概念</th>
+<th>实际类型</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺陷模板</td>
+<td>Template</td>
+<td>保存原始 YAML、解析文档、版本、状态和摘要</td>
+</tr>
+<tr>
+<td>系统画像</td>
+<td>Profile、ProfileInput</td>
+<td>分别保存快照元数据与组件、关系、事实、证据正文</td>
+</tr>
+<tr>
+<td>系统对象</td>
+<td>Entity、Edge</td>
+<td>表示组件及发布、投递、去重保护、同步调用、探针访问和分流关系</td>
+</tr>
+<tr>
+<td>可核对的事实</td>
+<td>Fact、Evidence</td>
+<td>区分事实值、确定程度与支持依据</td>
+</tr>
+<tr>
+<td>匹配结果</td>
+<td>Match、Binding</td>
+<td>保存模板版本、画像、角色绑定和枚举范围</td>
+</tr>
+<tr>
+<td>条件判定</td>
+<td>Condition、Assessment、Truth</td>
+<td>保存条件、真值、原因、缺失项并组合计算</td>
+</tr>
+<tr>
+<td>实验计划</td>
+<td>Plan、Parameter、Observation</td>
+<td>保存目标、参数依据和应当收集的信号</td>
+</tr>
+<tr>
+<td>执行约束</td>
+<td>Workload、Limits、Catalog、Blocker</td>
+<td>表达负载、限制、能力声明及阻塞原因</td>
+</tr>
+</tbody>
+</table>
+<p>多数领域类型是 <code>Model</code> 的静态嵌套 record 或枚举。<code>Model</code> 是组织这些类型的 final 容器，私有构造器禁止实例化；它本身不是包含全部业务行为的“总控对象”。</p>
+<h3>4.2 关键服务类及协作</h3>
+<figure><img alt="图 1 关键服务类协作" src="uml/rendered/01_service_classes.png" /></figure>
+<p><code>TransferController</code> 作为入口，接收并转交不同类型的请求。<code>TemplateService</code> 解析和验证模板；<code>ProfileService</code> 验证画像中的组件与证据引用；<code>SourceHintService</code> 从有限的源码模式提取待核实线索。</p>
+<p><code>MatchingService</code> 负责组织匹配过程，它依赖模板服务、画像服务、规则注册表、条件求值器和存储对象。<code>PredicateEvaluator</code> 专注于求值，不负责决定整个实验结论。<code>PlanningService</code> 读取已保存的匹配和画像，生成计划并核对执行约束。<code>SnapshotStore</code> 为这些服务提供统一的读写入口。</p>
+<p>关键依赖通过构造器传入并保存为私有字段。例如，匹配服务持有求值器对象，但两者不存在继承关系。这体现了通过对象关联组织业务：调用者决定何时评估，求值器封装如何评估。</p>
+<h3>4.3 系统画像、事实与证据</h3>
+<figure><img alt="图 2 系统画像与证据类图" src="uml/rendered/02_profile_and_evidence.png" /></figure>
+<p><code>ProfileInput</code> 中的实体列表描述有哪些组件，边列表描述组件间有什么方向关系，系统级事实描述资料覆盖等全局信息。组件自身还可保存独立事实表。每个 <code>Fact</code> 包含标量 <code>value</code>、<code>Certainty</code> 和非空证据 ID 列表。</p>
+<p><code>Certainty</code> 区分 CONFIRMED、INFERRED、UNKNOWN。<code>Evidence</code> 记录来源类型、位置、范围、说明及审核者。人工证据必须署名；真实画像不能混入标记为 SYNTHETIC 的演示证据。<code>ProfileService</code> 会拒绝悬空的组件关系和不存在的证据引用。</p>
+<p>类图中的实线表示对象字段引用，虚线表示按 ID 形成的逻辑引用。<code>Edge.from/to</code> 和 <code>evidenceIds</code> 实际保存字符串，不是直接指向另一个 Java 对象。输入允许最多 64 个实体、1024 条边和 2048 条证据，这些多重性来自当前校验规则。</p>
+<h3>4.4 匹配结果与三值逻辑</h3>
+<figure><img alt="图 3 匹配与三值逻辑类图" src="uml/rendered/03_matching_and_logic.png" /></figure>
+<p>一个 <code>Match</code> 可以包含多个 <code>Binding</code>。每个绑定的 <code>roles</code> 保存“模板角色名→组件 ID”，例如 T11 中 producer、broker、downstream 分别可能对应 checkout、Kafka 和 accounting。绑定不是为每一种服务创建继承子类，而是对同一机制建立不同对象映射。</p>
+<p>每项条件由 <code>Condition</code> 保存原编号、表达式和 <code>Assessment</code>。评估结果除了 <code>Truth</code>，还包含证据引用、缺失信息和解释。这样既能回答“结果是什么”，也能回答“为什么得到这个结果”。</p>
+<p><code>Truth</code> 实现 all、any、not 运算，<code>Assessment.combine</code> 同时合并真值和依据。例如，ALL 中存在 FALSE 则返回 FALSE，全部为 TRUE 才返回 TRUE，其余情况返回 UNKNOWN。ANY 中存在 TRUE 则返回 TRUE，全部为 FALSE 才返回 FALSE，其余情况返回 UNKNOWN。</p>
+<h3>4.5 实验计划与约束对象</h3>
+<figure><img alt="图 4 实验计划及约束类图" src="uml/rendered/04_plan_and_constraints.png" /></figure>
+<p><code>PlanRequest</code> 通过 <code>matchId</code> 与 <code>bindingIndex</code> 选择一个已有绑定，并携带负载、能力声明和限制。<code>PlanningService</code> 据此生成 <code>Plan</code>，其中 <code>Parameter</code> 记录参数值、单位、证据和计算依据；<code>Observation</code> 描述应观察的信号；<code>Blocker</code> 解释缺少什么条件。</p>
+<p>当前 <code>Plan</code> 的 <code>executionEnabled</code> 固定为 false，<code>conclusion</code> 是带 NOT_EVALUATED 前缀的字符串。readiness、strategy 和 conclusion 目前也均使用字符串，没有将尚未实现的独立结论类画成现有类型。</p>
+<h3>4.6 复用平台故障调度类</h3>
+<figure><img alt="图 5 真实实验复用的故障调度类图" src="uml/rendered/05_fault_scheduler_classes.png" /></figure>
+<p><code>FaultsController</code> 委托 <code>FaultsService</code> 处理故障创建、状态和停止。后者使用 <code>SpecNormalizer</code> 规范化配置，使用 <code>ChaosBladeApi</code> 管理资源，使用 <code>FaultRedisRepo</code> 保存故障信息，并通过 <code>ThreadPoolTaskScheduler</code> 调度 TTL 清理。</p>
+<p>当前 <code>ChaosBladeApi</code> 创建 CR 时实际调用 kubectl 子进程，查询和删除使用 KubernetesClient。该实现细节与真实实验一致，不能因为类持有客户端对象就认为所有操作都只经由该客户端。</p>
+<h3>4.7 面向对象原则的体现与局限</h3>
+<p>本项目主要体现职责分配、封装、具名数据建模和对象协作。模板解析、画像校验、匹配和规划各有负责对象；快照文件布局与冲突处理被封装在存储类中；<code>Truth</code> 与 <code>Assessment</code> 将数据和相关组合行为放在一起。</p>
+<p>继承并不是当前业务设计的主要组织手段。现有 <code>Problem extends RuntimeException</code> 是实际的异常继承，用于携带 HTTP 状态和业务错误码，由统一错误处理类转成响应。当前没有已经实现的 <code>ProfileAdapter</code>、<code>FaultExecutor</code>、<code>EvidenceCollector</code> 等策略接口，不能把未来设计说成现有多态能力。Spring 构造器注入也不等于已经完成对业务接口的抽象。</p>
+<p>当前扩展性有明确边界：部分匹配规则通过 JSON 数据增加，但源码线索适配和计划生成仍有按类型或模板分支的逻辑。后续可以在重复模式稳定后引入策略接口，减少新增技术栈或模板对已有服务的修改。</p>
+<p>Java record 的字段为 private final，可减少样板代码，但不自动保证其中集合、Map 和 JsonNode 深层不可变。服务会在多个输出位置复制集合，快照层禁止覆盖历史内容，但这些措施不等于整个内存对象图都具备深层不可变性。</p>
+<h2>5. 核心功能与算法实现</h2>
+<h3>5.1 模板解析、版本和来源</h3>
+<p><code>TemplateService</code> 从 Markdown 中提取 YAML 代码块，检查模板编号、版本、角色、适用条件、缺陷条件和观察字段。模板同时保留原文、JsonNode 文档与 SHA-256 摘要，方便将运行规则与具体输入版本对应。</p>
+<p>同版本相同内容可重复导入而不增加记录；同版本不同内容返回冲突。批量导入先完成全部解析和冲突检查，再写入记录，避免已知格式或版本错误造成部分导入。不过，多个文件之间仍不具备断电事务保证。</p>
+<p>15 条输入目前是草稿。保留 provenance 字段不代表来源已经核实，更不能将它们表述为已完成真实事故知识提取的成果。</p>
+<h3>5.2 有限源码线索提取</h3>
+<p><code>SourceHintService</code> 只识别少量 Go/Kafka 和 .NET 词法模式。例如，Go 中的 <code>RequiredAcks = sarama.NoResponse</code> 可产生 publish.acks 线索；.NET 中的自动提交、SaveChanges 和唯一键冲突处理可产生提交方式、副作用写入和去重线索。</p>
+<p>这些输出全部为 INFERRED，带文件名、行号和上传片段范围。服务不进行完整控制流分析，不读取服务器任意文件，也不自行验证上传的 Git 版本。源码中未出现某段逻辑，不能据此生成“该功能不存在”的确定事实。</p>
+<h3>5.3 角色枚举与条件评估</h3>
+<p>匹配流程包括：读取模板和画像；用模板编号、版本和摘要选择规则；按角色所需能力筛选和排序候选；枚举可能绑定；逐项评估能力、关系、适用条件和静态缺陷条件；汇总绑定级和画像范围内的结论。</p>
+<p>当前候选排序优先考虑已确认能力和与已绑定对象相连的关系。它是启发式排序，不是经训练得到的风险概率；排序分数不能替代未知条件。枚举的 maxBindings 被限制在 1～512，超过上限会记录截断，不能因此宣布整个系统不适用。</p>
+<p>条件求值采用白名单，支持 EQ、RELATION、ALL、ANY、NOT、AT_LEAST 和 TIMEOUT_INVERSION。中文自然语言表达式用于展示，不被当成代码执行。所有角色组合在最坏情况下仍可能迅速增长，因此当前实现适用于有界画像和少量角色，尚未宣称解决大规模图匹配问题。</p>
+<p>一个绑定不适用，也不代表整个系统不适用。系统范围的否定要求候选枚举完整，并且组件、能力和拓扑覆盖有已确认依据。对于普通事实，例如是否存在 outbox，仍必须提供相应证据，不能仅用“拓扑完整”代替。</p>
+<h3>5.4 五条模板的静态检查</h3>
+<p>T03 需要明确的两跳同步调用与正整数超时。求值器比较 caller.timeoutMs 与 callee.timeoutMs × maxAttempts，并检查中间层是否传播截止时间、是否检查取消。乘积使用大整数比较，避免溢出改变判断。缺少关键事实时保留 UNKNOWN。</p>
+<p>T10 关注消息重投后副作用重复。系统检查 broker 的投递能力、consumer 的写入能力、DELIVERS 关系以及副作用与提交顺序，再评估稳定业务键和去重原子性等条件。可选 guard 未绑定不等于不存在去重；发现防护与负面事实冲突时，结果保留 UNKNOWN。</p>
+<p>T11 关注业务副作用与消息发布非原子造成的下游缺失。系统检查 producer→broker→downstream 关系、副作用先于发布、两者独立，以及持久化重试、outbox、CDC 和对账补偿等事实。T11 静态条件为 TRUE 只说明输入满足检查规则，不证明运行时已经丢消息。</p>
+<p>T12 分别检查业务调用边和存活探针边，二者必须指向同一依赖，且服务至少有两个副本。T13 用一个实体表示实例组，检查其副本数至少为三、端口健康检查、分流关系，以及是否按延迟或在途请求加权、是否剔除异常实例。</p>
+<h3>5.5 计划参数与能力检查</h3>
+<p>本次画像下，T03 的预算中点为 200 ms，T12 的失效阈值乘周期再乘 1.5 为 9 秒，T13 的上游预算乘 0.7 为 140 ms。计算缺少依据、发生溢出或结果不足 1 ms 时，计划会列出阻塞原因。</p>
+<p>T11 抽象计划要求已确认的总发布预算 <code>publish.totalBudgetMs</code>，将其乘以 2 形成扰动时长，并要求明确给出下游恢复观察期限。该策略不直接用“重试次数×单次超时”近似完整预算，也不会在重试次数为零时生成零秒故障。</p>
+<p>例如，人工演示画像提供 2500ms 预算时，系统生成 5000ms 扰动。这只是 SYNTHETIC 示例中的参数计算，不是后续 20 秒真实实验已经核实的配置。11 月的 20 秒是人工诊断设置。12 月的长时实验按实际发布终态停止，最长 360 秒。</p>
+<p>T10 目前采用模板中的 5 分钟扰动和每分钟一次进程扰动参数。计划同时区分精准窗口与概率策略，并要求实际重投证据。故障时长、请求总数、请求速率超限时返回阻塞，不静默截断参数后称计划就绪。请求总数还必须足以覆盖对应故障窗口。</p>
+<p>当前能力目录由调用者声明，不是自动探测结果。即使输入完整，服务仍加入执行适配器未实现的阻塞项，保证审核计划不会被误认为实际可执行计划。</p>
+<h3>5.6 快照存储与可追溯性</h3>
+<p><code>SnapshotStore</code> 按 templates、profiles、matches、plans 分类保存 JSON 文件。它检查分类和编号格式，写入临时文件后优先采用原子移动；已有编号的不同内容不能覆盖，相同内容不会重复写入。存储方法的同步控制面向同一服务进程，不支持多进程共享目录的并发事务。</p>
+<p>匹配保存模板摘要、规则版本和画像编号；计划再保存匹配编号、绑定索引及相关版本信息，使输入变化后仍可解释历史结果。当前采用文件而非原设计的六张数据库表，是为减轻第一阶段部署成本，不应将它描述为已完成数据库模型落地。</p>
+<h3>5.7 API 与对象交互</h3>
+<p>接口统一前缀为 <code>/api/defect-transfer</code>，主要入口如下：</p>
+<table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET /health</td>
+<td>查询服务状态与 executionEnabled</td>
+</tr>
+<tr>
+<td>POST /templates/import</td>
+<td>导入模板 Markdown</td>
+</tr>
+<tr>
+<td>GET /templates</td>
+<td>查询已有模板版本</td>
+</tr>
+<tr>
+<td>GET /operational-specs</td>
+<td>查询结构化检查规则</td>
+</tr>
+<tr>
+<td>POST /profiles</td>
+<td>导入带证据的系统画像</td>
+</tr>
+<tr>
+<td>POST /profiles/source-hints</td>
+<td>上传源码片段并生成待核实线索</td>
+</tr>
+<tr>
+<td>POST /matches</td>
+<td>生成角色绑定与逐项评估</td>
+</tr>
+<tr>
+<td>POST /plans</td>
+<td>编译审核用抽象计划</td>
+</tr>
+<tr>
+<td>GET /profiles/{id}、/matches/{id}、/plans/{id}</td>
+<td>查询历史快照</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="图 6 静态流程对象协作时序" src="uml/rendered/06_static_flow_sequence.png" /></figure>
+<p>Web 层使用输入校验与统一错误响应。无对应规则或缺少证据时返回明确限制；当前没有 runs 或 comparisons 实现，因此不将方案中的未来接口列作已交付能力。</p>
+<h2>6. 测试与静态流程验证</h2>
+<h3>6.1 测试数据与时间范围</h3>
+<p>下表来自 2026 年 12 月 22 日在 WSL 运行 test-defect 的 Surefire 结果。原有 33 项基础上新增 4 项，覆盖五份画像、预算边界、探针依赖和慢节点条件。</p>
+<table>
+<thead>
+<tr>
+<th>测试类</th>
+<th>运行项数</th>
+<th>主要覆盖内容</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PredicateEvaluatorTest</td>
+<td>11</td>
+<td>三值逻辑、未知事实、类型不符</td>
+<td>全部通过</td>
+</tr>
+<tr>
+<td>TemplateStoreTest</td>
+<td>5</td>
+<td>15 条模板导入、幂等、版本冲突、批量校验、快照保存</td>
+<td>全部通过</td>
+</tr>
+<tr>
+<td>TransferFlowTest</td>
+<td>21</td>
+<td>HTTP 流程、角色枚举、证据与防护冲突、参数和负载限制</td>
+<td>全部通过</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>37</td>
+<td>失败 0、错误 0、跳过 0</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table>
+<p>37 是实际执行项数，包含参数化测试的多组输入。</p>
+<h3>6.2 有代表性的边界验证</h3>
+<p>测试专门覆盖了容易造成错误结论的情况：未知或待核实事实不转成确定的否定；某个绑定不适用不排除其他绑定；枚举截断不形成系统级结论；模板变化后不沿用旧摘要规则；ack=0 不将本地发送成功当作消息到达；参数超限不被裁剪；负载总数不足时不能声称覆盖完整故障窗口。</p>
+<p>这些测试的价值在于验证结论边界，而不仅是让正常示例返回成功。与此同时，测试使用模拟输入验证静态逻辑，不能代替真实集群中的机制验证。</p>
+<h3>6.3 HTTP 演示结果</h3>
+<p>已有 HTTP 演示验证了全部 15 条模板的导入与重复导入行为。T11 人工画像得到静态缺陷条件 TRUE；T10 人工防护画像得到静态缺陷条件 FALSE，并保留为后续防护实验候选。二者均明确标记为 SYNTHETIC，计划不可执行，动态结论未评估。</p>
+<p>11 月对 OpenTelemetry Demo 源码提交 <code>85c2cb253ae3519ef2b3a02984c32614106de5ea</code> 提取了 5 条待核实事实。对应的 15 条预筛结果均为 UNKNOWN：当时有 13 条缺少机器规则，T10/T11 仍缺少足够的画像和有效配置证据。因此，报告不计算或宣称自动匹配准确率。</p>
+<p>12 月 22 日，通过本机 HTTP 接口重新导入模板和五份限定范围的部署画像。五条均匹配到满足适用条件的角色绑定；T10 的静态风险为 FALSE，其余四条为 TRUE。回放不声明可用执行器与观察器，各计划显示 EVIDENCE_UNAVAILABLE。输入来自源码、部署和实验配置的整理，没有自动发现所有事实，也没有独立人工真值可用于计算准确率。</p>
+<h3>6.4 原平台测试问题与构建范围</h3>
+<p>已有记录显示，新增模块并入后的 11 模块项目可完成跳过测试的整体打包；这不等于全项目测试全部通过。原故障调度器的一组 23 项测试中，19 项通过，另有 3 项失败、1 项错误，涉及不可变嵌套 Map 被修改、YAML 字符串期望差异，以及异常类型契约不一致。</p>
+<p>这些问题已单独记录，未合并到新增模块的 37 项通过结果中。本项目保留这一差别，以便读者区分“新增功能测试通过”“整体可打包”和“所有历史测试均通过”三个不同判断。</p>
+<h2>7. 五条模板的真实实验与修复对照</h2>
+<h3>7.1 T11 机制假设与证据标准</h3>
+<p>checkout 先调用 payment 完成模拟支付，再发布订单事件。accounting 需要消费该事件才能记账。如果两步之间缺少原子性，且发布失败后没有补偿，支付已完成的订单可能在下游缺失。本实验把同一笔业务的支付完成、发布最终失败以及恢复后仍缺少处理记录作为缺陷存在的必要证据。</p>
+<h3>7.2 目标版本</h3>
+<p>实验在本机 WSL 的独立 K3s 节点 oop-t11 上进行。OpenTelemetry Demo 3.1.0 的 13 个常驻组件均位于同名命名空间，ChaosBlade 使用独立命名空间。镜像按 linux/amd64 注册表摘要固定。</p>
+<p>12 月使用标签提交 <code>dedc0178918e260823323b8d95005a8cb924b007</code> 和 Go 1.27.1 重建 checkout，所得可执行文件与六个原版临时实例运行的文件具有相同 SHA-256。该核验只覆盖 checkout。此前静态预筛用的 <code>85c2cb2</code> 是另一个源码版本。</p>
+<h3>7.3 11 月的探索性实验</h3>
+<p>2026 年 11 月 15 日，先用正常下单验证基线，再选取同一个 checkout Pod，对 Kafka Service 和 Pod 地址的 9092 端口实施约 20 秒的 100% 丢包。在故障期间下单 5 次，恢复后按约 5 秒间隔查询数据库，观察 30 秒并补一笔健康对照。每轮均核对 ChaosBlade 资源和 tc 网络规则的清理状态。</p>
+<h3>7.4 11 月两轮实验结果</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>首轮</th>
+<th>复跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要记录开始时间（UTC）</td>
+<td>2026-11-15 11:26:23</td>
+<td>2026-11-15 11:32:20</td>
+</tr>
+<tr>
+<td>正常基线入库</td>
+<td>3/3</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>故障窗口下单尝试</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>返回订单号的请求</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>客户端超时</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>已知订单号恢复后入库</td>
+<td>5/5</td>
+<td>4/4</td>
+</tr>
+<tr>
+<td>tc 观察到的丢包数</td>
+<td>10</td>
+<td>16</td>
+</tr>
+<tr>
+<td>恢复后对照订单</td>
+<td>入库成功</td>
+<td>入库成功</td>
+</tr>
+<tr>
+<td>清理状态</td>
+<td>RESTORED</td>
+<td>RESTORED</td>
+</tr>
+<tr>
+<td>严格诊断结论</td>
+<td>INCONCLUSIVE</td>
+<td>INCONCLUSIVE</td>
+</tr>
+</tbody>
+</table>
+<p>首轮在恢复后的 +10 秒标记采样中看到全部 5 个故障窗口订单。此前较早的采样没有立即出现这些记录，表明观察期内曾存在下游滞后，但不能据此认定永久缺失。</p>
+<p>复跑中有一次 DeadlineExceeded。后续查到请求时段唯一的物流号，对应订单从恢复后标记为 +5 秒的采样起已入库，其 UUID 生成时间也与请求吻合。由于旧物流日志缺少 traceId，这仍是间接关联，两轮原始结论均保留 INCONCLUSIVE。</p>
+<h3>7.5 12 月的验证方法</h3>
+<p>2026 年 12 月 21 日，每组使用三个新启动的临时 checkout 实例，每个实例在丢包窗口内只处理一笔订单，使首次业务发布需要在扰动期间建立连接。常驻实例先完成 3 笔基线。恢复后，每个临时实例再处理 1 笔健康对照。每组只有一次共同的扰动窗口，组内三笔订单不能算作三轮独立实验。</p>
+<p>采集器通过 traceId 关联 payment 的交易记录与 checkout 的 charged 事件，取得订单号、物流号和发布子 span。后台错误日志不带 traceId，因此通过单实例、单一在途订单和时序对应。脚本连续读取 Kafka 的 orders 分区，核对消息头及业务键，再核对 accounting 数据库和消费组位点。只要分区扫描不完整、证据矛盾或恢复失败，评估器就保留未知结论。</p>
+<p>原版使用 Sarama 1.60.2 和 ack=0。客户端 12 秒超时后，异步发布仍在继续。首次连接、刷新元数据和重新查找分区负责人共发生 10 次 30 秒超时，另有约 1.6 秒退避。原版三笔订单从发布开始至最终失败为 301.615～301.616 秒。这个时长取决于连接状态和拓扑，只适用于本次路径。长时组在三个实例均报告最终失败后停止丢包，上限为 360 秒。</p>
+<h3>7.6 三组结果</h3>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>丢包时长</th>
+<th>丢包数</th>
+<th>发布终态失败</th>
+<th>进入 Kafka</th>
+<th>记账成功</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原版短时</td>
+<td>6.055 秒</td>
+<td>15</td>
+<td>0/3</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>NOT_TRIGGERED</td>
+</tr>
+<tr>
+<td>原版长时</td>
+<td>304.520 秒</td>
+<td>285</td>
+<td>3/3</td>
+<td>0/3</td>
+<td>0/3</td>
+<td>PRESENT</td>
+</tr>
+<tr>
+<td>修复版长时</td>
+<td>304.651 秒</td>
+<td>287</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>PROTECTED</td>
+</tr>
+</tbody>
+</table>
+<p>各组的 3 笔基线和 3 笔恢复对照均正常入库，消费积压为零，网络恢复为 RESTORED。短时组的 3 笔订单恢复后都到达。原版长时组支付完成，发布端最终报告失败，恢复后 45 秒仍查不到对应消息或记账记录。该结果支持 T11 在本次条件下存在，无法从有限观察推断永久丢失。</p>
+<h3>7.7 修改内容与证据边界</h3>
+<p>修复版保留原有主发布配置，在两个读取 producer.Errors 的位置都接入 SaveFailed。收到最终错误后，以订单号为键保存原始消息和追踪头。RetryFailed 独立读取待发文件，使用 WaitForAll 补发，收到 Kafka 确认后删除文件。三个实例都留下落盘、确认和清空待发目录的证据，确认偏移量与 Kafka 实际记录一致，最终每个业务键恰有一条消息。</p>
+<p>长时两组都发生了最初的发布失败。修复后由 0/3 变为 3/3 入库，对照结果为 REPAIR_SUPPORTED。客户端在两组中仍然超时，修改解决的是已知失败后的消息补偿。它尚未覆盖支付后到落盘前的进程崩溃、ack=0 的静默丢失和确认丢失导致的重复投递。当前只有一台 broker，也没有证明跨服务事务原子性。</p>
+<h3>7.8 其余四条模板的实测结果</h3>
+<p>2026 年 12 月 22 日补跑四条模板。T10 使用独立实验主题和原版消费者；T12、T13 增加多副本配置；T03 引入带独立超时的实验中间层。三次新增网络扰动的生效区间互不重叠，T10 的部分运行时间与它们重合，共用一台实验机。</p>
+<table>
+<thead>
+<tr>
+<th>模板</th>
+<th>激活证据</th>
+<th>后果与对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T10 消息重投</td>
+<td>5 次中断均在写库后、位点提交前命中，重启后收到同一业务键</td>
+<td>5 笔均有去重记录，订单、明细和配送各 1 条，PROTECTED</td>
+</tr>
+<tr>
+<td>T12 存活探针级联</td>
+<td>依赖故障约 11 秒，外部探活组两个实例均因探针失败重启</td>
+<td>业务中断约 26 秒，本地探活组约 11 秒且无重启，部署变体 PRESENT</td>
+</tr>
+<tr>
+<td>T13 慢节点分流</td>
+<td>目标变慢后仍通过 TCP 就绪检查，60 秒后仍获 240/720 个请求</td>
+<td>整体 P99 从 2.160 升至 142.435 ms，恢复至 2.409 ms，部署变体 PRESENT</td>
+</tr>
+<tr>
+<td>T03 超时预算倒挂</td>
+<td>调用方 100 ms，中间层 300 ms，报价响应延迟 200 ms</td>
+<td>240 次超时后中间层均取得有效报价，忙碌占比从 0.206% 升至 40.352%，链路变体 PRESENT</td>
+</tr>
+</tbody>
+</table>
+<p>T10 每轮先正常消费并提交一条记录，再写入一条挑战记录。五次中断相隔约 63～64 秒；受重启退避影响，整组约 369 秒。按订单号、同一分区的偏移和消息摘要核对，只发布一次，前后容器各有一次接收日志。一次 SaveChanges 与数据库唯一键约束保护了实测三张业务表。没有测试其他副作用，也不能用定向命中率估计随机中断的效果。</p>
+<p>T12 比较两个各有两个 shipping 实例的服务，均调用同一个 quote。探针周期 3 秒，连续失败阈值 2，目标扰动 9 秒。按每 0.5 秒的业务采样，quote 和本地探活组均连续失败 22 次，外部探活组 52 次。两组均设置 18 秒初次就绪等待，模拟冷启动。只有外部探活组因重启再次经历该等待。约 26 秒的中断不能外推为原版启动耗时。</p>
+<p>T13 使用按就绪状态轮询的客户端，每个 quote 实例一条长连接。只对目标连接增加 140 ms 延迟，持续 300 秒。全部业务请求均成功，目标实例的延迟未影响端口检查。均分来自明确的轮询策略，不能外推为所有 Kubernetes Service 的请求分布。</p>
+<p>T03 通过同一追踪号和本机单调时钟关联超时、关闭和中间层完成的先后顺序。中间层完成时间相对超时的中位差为 101.571 ms。忙碌比例来自约每 5 ms 一次的处理状态采样，表示线程仍在等待工作完成的时间占比。此处的真实下游为 quote，不能据此认定原版 frontend 或 checkout 存在同样问题。</p>
+<h3>7.9 证据范围与人工对照</h3>
+<p>五条模板均有匹配与动态记录。T11 对原版和补发版进行了相同类型的长时挑战，T12 两组同时经历相同依赖中断。其余新增场景各完成一组，组内请求不是独立重复实验。恢复后已核对临时实例、服务和故障资源清理，T10 消费组恢复稳定。</p>
+<p><a href="../experiments/five/2026-12-22/manual-review.csv">评审表</a>按模板版本、角色绑定和目标版本设置五行。评审人应先依据源码、配置和观测填写适用性与静态风险，再查看自动结果。目前没有独立人工标签，查准率、查全率与准确率均未计算。</p>
+<h2>8. 运行方法与交付材料</h2>
+<h3>8.1 静态服务演示</h3>
+<p>在已配置 Java 21、Maven 和本项目 WSL 开发环境后，从 course-project 目录执行：</p>
+<pre><code class="language-bash">bash scripts/dev.sh test-defect
+cd platform
+mvn -B -ntp -pl svc-defect-transfer -am -DskipTests package
+cd ..
+bash scripts/dev.sh start svc-defect-transfer
+bash scripts/dev.sh demo-defect --source-root ../../opentelemetry-demo
+</code></pre>
+<p>服务默认只监听本机 8107。上述源码路径假设目标仓库位于课程仓库同级；若目录不同，应使用实际路径。演示包含原有 SYNTHETIC 示例和五份实验画像，输出 five-lab-matches.json，接口演示不触发真实故障。</p>
+<h3>8.2 初诊、复核与重跑</h3>
+<p>11 月的两轮初诊使用下列命令。已准备好 K3s、ChaosBlade、目标部署、8103 调度服务及本地实验资料后，在具备访问该本机实验环境权限的 WSL 会话中，从课程仓库根目录执行：</p>
+<pre><code class="language-bash">python3 course-project/scripts/t11-baseline.py
+python3 course-project/scripts/t11-diagnostic.py
+</code></pre>
+<p>脚本依赖 <code>.local/t11-tools</code> 中的镜像清单、源码快照和 grpcurl 等资料。这两个命令不是新机器的一键完整安装入口；实验部署清单生成脚本为 <code>t11-lab-prepare.py</code>，仍需配合已有环境准备记录。脚本退出码成功只代表流程完成，应继续查看实验摘要中的结论与清理状态。</p>
+<p>12 月的验证使用 t11-verify.py 驱动三组实验。每组会创建新的临时实例。环境和修复程序构建方法见 <a href="T11验证.md">T11 验证说明</a>。下列命令在 course-project 目录离线复核原版与修复版的结果。</p>
+<pre><code class="language-bash">python3 scripts/t11_verdict.py experiments/t11/2026-12-21/long-evidence.json --repair experiments/t11/2026-12-21/repair-evidence.json
+python3 scripts/template_verdict.py
+python3 -m unittest discover -s scripts -p 'test_*verdict.py'
+python3 scripts/compare_reviews.py
+</code></pre>
+<p>离线判定共 17 项测试通过，含 T11 的 7 项及新增 10 项，覆盖证据缺失、错误关联、重复副作用、异常控制组和清理失败等情况。前文的 37 项为 Java 模块测试。四条新增实验的环境条件、运行命令和口径见<a href="五条缺陷模板验证.md">五条模板验证说明</a>。</p>
+<h3>8.3 主要交付目录</h3>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>platform/svc-defect-transfer/</td>
+<td>新增 Java 服务、领域类型与测试</td>
+</tr>
+<tr>
+<td>templates/</td>
+<td>15 条草稿模板</td>
+</tr>
+<tr>
+<td>examples/defect-transfer/</td>
+<td>人工演示画像与计划输入</td>
+</tr>
+<tr>
+<td>scripts/</td>
+<td>开发启动、HTTP 回放、实验驱动、取证与离线判定</td>
+</tr>
+<tr>
+<td>experiments/t11/2026-11-15/</td>
+<td>首轮、复跑的可核对实验记录</td>
+</tr>
+<tr>
+<td>experiments/t11/2026-12-21/</td>
+<td>三组验证证据、逐单摘要、构建散列与旧超时复核</td>
+</tr>
+<tr>
+<td>experiments/five/2026-12-22/</td>
+<td>四条新增实验原始记录、五条静态匹配和复算摘要、人工评审表</td>
+</tr>
+<tr>
+<td>scripts/t11-repair/</td>
+<td>失败消息持久化与重投的 Go 代码、构建程序</td>
+</tr>
+<tr>
+<td>docs/uml/</td>
+<td>5 张类图、1 张时序图、PNG/SVG、PlantUML 源码</td>
+</tr>
+<tr>
+<td>docs/</td>
+<td>范围、设计、验证、实验记录和本报告</td>
+</tr>
+</tbody>
+</table>
+<p>已有代码和实验提交包括 <code>46b7350</code>（静态匹配与计划）与 <code>32e7da0</code>（真实 T11 诊断与证据）。本次新增的五条验证、修复变体、UML 和报告均随项目文件提供。</p>
+<h2>9. 项目不足与后续改进</h2>
+<p>五条模板已有动态证据和审核计划。已有结果支持继续将独立脚本中的运行阶段、目标选择、证据与清理状态建模为对象，并把实际执行能力接到 Java 服务内。需要保留实验执行状态和缺陷判定之间的区别。</p>
+<p>对 T11，后续应分别改变连接初始状态和扰动时间，增加独立重复次数，并验证进程重启、补发重复和确认丢失场景。修复版仍有支付成功后尚未落盘的时间窗口。</p>
+<p>下一步应扩展原版链路与独立重复实验，核实课程对实验变体的验收口径。人工评估应以模板版本、角色绑定和目标版本的组合为单位，独立建立标签集。在可人工判定的样本上统计查准率和查全率，同时报告 UNKNOWN 比例及覆盖率。</p>
+<p>从面向对象设计看，后续可以引入技术取证和计划编译的策略接口，改善单个服务中的分支增长；将稳定状态逐步改为枚举或具名对象；补充服务层输入不变量和集合防御性复制；当需要多实例与跨对象事务时再迁移数据库。上述内容均是后续改进，不计为当前已完成成果。</p>
+<h2>10. 阶段总结</h2>
+<p>本项目已形成可运行的缺陷迁移静态原型：将模板、画像、事实、证据、角色绑定和审核计划组织为清晰的对象，通过独立业务服务协作处理；利用版本和摘要约束输入一致性，利用三值逻辑表达证据不足，并通过测试覆盖容易导致错误结论的边界。</p>
+<p>真实实验方面，最初两轮 20 秒诊断未能确认缺陷。补齐程序版本和业务证据后，原版长时组复现了支付成功、订单事件发布失败且下游缺失的情况。相同条件下的持久化补发恢复了三笔订单。T10 的重投未导致重复入账，T03、T12 和 T13 在限定的实验变体中复现。服务内动态执行、其余十条模板的机器规则和独立人工评估仍需补充。</p>
+<h2>11. 资料与可核对依据</h2>
+<ol>
+<li><a href="../../课程资料、/课程大作业说明%2020260911%20(1).pdf">课程大作业说明（2026-09-11）</a>，第 5～6 页、方向 4.2。</li>
+<li><a href="4.2范围与基线.md">4.2 范围与代码基线</a>：课程要求、上游复用范围和待确认事项。</li>
+<li><a href="4.2实现方案.md">4.2 实现方案</a>：阶段设计、规则语义、实验和评价口径。</li>
+<li><a href="4.2阶段1实现与验证.md">第一阶段实现与验证</a>及<a href="VALIDATION.md">环境验证记录</a>：测试、构建、接口验证与历史问题。</li>
+<li><a href="../platform/svc-defect-transfer/README.md">新增服务说明</a>及<a href="../platform/svc-defect-transfer/src/main/java/com/chaosblade/transfer/domain/Model.java">领域类型</a>：当前 API、对象和实现边界。</li>
+<li><a href="T11首次真实实验记录.md">T11 真实实验记录</a>、<a href="../experiments/t11/2026-11-15/summary.json">首轮摘要</a>及<a href="../experiments/t11/2026-11-15/repeat-113219Z/summary.json">复跑摘要</a>：实际扰动、结果与结论。</li>
+<li><a href="../experiments/t11/2026-11-15/images.lock.json">镜像清单</a>、<a href="../experiments/t11/2026-11-15/runtime.json">运行对象</a>及各目录 SHA256SUMS：实验制品和记录一致性依据。</li>
+<li><a href="uml/README.md">UML 文档</a>：类图、时序图、源码对应与面向对象讲解。</li>
+<li>
+<p><a href="T11验证.md">T11 三组验证说明</a>、<a href="../experiments/t11/2026-12-21/short-summary.json">原版短时</a>、<a href="../experiments/t11/2026-12-21/long-summary.json">原版长时</a>和<a href="../experiments/t11/2026-12-21/repair-summary.json">修复版长时</a>。</p>
+</li>
+<li>
+<p><a href="五条缺陷模板验证.md">五条验证说明</a>、<a href="../experiments/five/2026-12-22/static-matches.json">静态接口回放</a>、<a href="../experiments/five/2026-12-22/summary.json">实测结果复算</a>及<a href="../scripts/template_verdict.py">离线判定脚本</a>。</p>
+</li>
+</ol>
+<h2>12. 用户通过 AI 实现本项目的过程</h2>
+<h3>12.1 使用方式与分工</h3>
+<p>本项目使用 AI 编程助手参与需求整理、代码阅读、方案分析、新增模块实现、测试运行、环境排障、实验驱动和文档生成。用户通过自然语言提出任务和阶段目标，由助手在共享工作区中检查文件、编写代码、执行命令并反馈结果，再依据用户的新指令推进。</p>
+<p>从实际协作记录看，用户主要负责明确选题和交付方向、决定工作顺序、授权远程推送与实验，以及提出 UML 和报告要求。AI 助手完成了大量具体代码、测试、脚本和文档工作，也执行了本地构建、部署与验证命令。因此，本报告不将 AI 的工作缩写为“只帮助润色”，也不声称所有代码均由用户独立逐行编写。</p>
+<p>用户提出需求或接受阶段结果，并不自动证明已经逐行审查全部实现或独立复做全部实验。最终提交前，用户仍应实际阅读关键类、运行演示、核对报告并确认能够解释实现；未在记录中发生的人工检查，不写成已完成事实。报告中的姓名和学号由用户填写。</p>
+<h3>12.2 第一阶段：检查现状并明确差距</h3>
+<p>用户先提出“看一下项目4.2做到什么程度了”。AI 助手据此查看课程仓库、设计文档、Git 记录、Java 源码、测试和本地演示产物，区分已有平台能力、课程新增模块、人工示例和真实实验。</p>
+<p>这一阶段的产出不是笼统的完成百分比，而是可核对的进度说明：15 条模板可以导入；T10/T11 可以静态匹配并生成审核计划；新增模块 33 项测试通过；服务还没有动态执行能力，五条验证和修复对照尚未完成。这样的反馈帮助用户选择下一步具体任务。</p>
+<h3>12.3 第二阶段：提交阶段代码并推进真实 T11 诊断</h3>
+<p>用户随后提出“可以，推到远程然后跑一下T11”。AI 助手检查待提交内容、远端分支和本地差异后，将第一阶段实现提交并推送到课程仓库；之后检查实验环境，发现本机还缺少 Kubernetes、ChaosBlade 和目标部署。</p>
+<p>助手进一步准备本机隔离环境，处理制品下载、离线镜像导入、Kafka 启动和调度器认证问题，先建立正常业务基线，再通过原平台调度器施加真实链路丢包。故障创建、业务请求、数据库查询和恢复证据由工具命令实际产生，不是根据预期结果填写。</p>
+<p>首轮全部已知订单在恢复后到达；复跑出现一个超时请求。助手保留了两轮差异，并将结论记录为 INCONCLUSIVE，而不是为了形成“缺陷复现成功”而忽略不符合预期的证据。代码与实验材料分阶段推送，形成 <code>46b7350</code>、<code>32e7da0</code> 等可追溯提交。</p>
+<h3>12.4 第三阶段：围绕课程目标补充 UML</h3>
+<p>用户指出“这是面向对象程序设计课的大作业”，并要求生成项目关键类的 UML 图。助手重新核对类、字段、方法和依赖关系，生成 5 张类图与 1 张对象协作时序图，同时提供 PlantUML 源码、SVG、PNG 和浏览页。</p>
+<p>这一阶段特别区分了持有对象的成员关联、按 ID 形成的逻辑引用、Java record 的字段，以及只存在于未来方案中的接口。图示没有将 PlanningService 画成已经调用故障调度器，也没有虚构运行和结论领域类。已有核对记录覆盖 32 个项目类型与 146 个展示成员。</p>
+<h3>12.5 第四阶段：整理项目报告并披露 AI 参与</h3>
+<p>用户要求“写一下项目报告，报告最后要写用户通过ai实现这个项目的过程”，并在中断后要求继续。助手据此整合课程要求、当前源码、测试记录、UML 和两轮实验材料，按需求、架构、对象设计、实现、验证、问题与改进组织本报告，并将实际协作过程置于最后一章。</p>
+<p>本次报告生成以仓库内容和已发生的实验为依据，不把后续计划改写为已完成能力，不以历史测试结果假称本次重新运行，也不杜撰用户的人工操作、具体 AI 模型版本或匹配准确率。</p>
+<h3>12.6 第五阶段　复现 T11 并验证补偿</h3>
+<p>用户在阅读阶段报告后询问下一步，并提出“可以，完成T11”。AI 助手在本机恢复隔离环境，从固定提交重新构建程序，追查旧超时订单，新增采集和离线判断脚本。为使缺少订单号的异步错误可追溯，助手选择让每个临时实例只处理一笔故障订单，并在相同条件下验证失败后补发的实验变体。</p>
+<p>助手将初诊和新实验分别保留。对旧请求仅记录间接关联，对新请求逐条核对模拟交易、发布、消息和记账状态。代码变体、实验条件和结果均保存在项目内，结论只覆盖实际试验场景。</p>
+<h3>12.7 第六阶段　扩展到五条验证</h3>
+<p>用户提出“可以，开展5条缺陷模板验证工作”。AI 助手沿用 T11 归档并复核，补跑 T10、T12、T13 和 T03。检查发现原部署为单副本，且原调用链的超时条件未完全确定，因此对新增的多副本部署和实验中间层明确标记适用范围。</p>
+<p>助手补充 Java 规则、画像样例和审核参数，运行模块测试与 HTTP 回放，再用离线脚本核对实际扰动、日志、位点、时间顺序和恢复状态。助手保留了 T10 已受保护的结果，并准备独立人工评审表。人工标签需由评审人填写，AI 生成的判断没有作为人工对照。</p>
+<h3>12.8 AI 输出如何被校验</h3>
+<table>
+<thead>
+<tr>
+<th>AI 参与内容</th>
+<th>使用的核对方式</th>
+<th>当前仍有的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增 Java 模块与规则</td>
+<td>阅读实际源码，运行 37 项模块测试，核对接口返回</td>
+<td>尚未覆盖完整动态执行与所有模板</td>
+</tr>
+<tr>
+<td>工程配置和构建</td>
+<td>留存 Maven、启动、HTTP 与历史测试记录</td>
+<td>原平台仍有独立记录的测试失败</td>
+</tr>
+<tr>
+<td>T11 实验脚本</td>
+<td>校验二进制、追踪、分区位点、数据库、清理和补发</td>
+<td>旧超时订单为间接关联，每组只有一次共同的扰动</td>
+</tr>
+<tr>
+<td>新增四条实验</td>
+<td>核对三张业务表、重投、探针事件、实例延迟和同一请求的时间顺序</td>
+<td>部署或链路变体的结论限于当前配置</td>
+</tr>
+<tr>
+<td>UML 图</td>
+<td>与已有类、成员和调用关系比对，渲染并检查图片</td>
+<td>类图为便于阅读省略辅助成员</td>
+</tr>
+<tr>
+<td>项目报告</td>
+<td>将数字、状态、图和引用与源码及实验文件对应</td>
+<td>属于阶段报告，仍需用户审核后正式提交</td>
+</tr>
+</tbody>
+</table>
+<p>项目运行时的新增缺陷匹配服务没有通过大模型自由回答来判定缺陷；它执行的是人工整理、版本化的 JSON 检查规则和确定性三值逻辑。开发过程使用 AI，与系统运行时是否依赖大模型，是两个不同问题。</p>
+<h3>12.9 使用体会与责任</h3>
+<p>AI 的主要价值是帮助用户把较大的任务拆成具体、可运行、可检查的步骤，快速串联代码实现、构建排障、实验和文档。但自动生成并不保证语义正确：代码能编译不等于机制判断正确，实验命令成功也不等于缺陷已经被验证。</p>
+<p>本项目的经验是，把每次 AI 产出尽量落实为源代码、测试、配置和证据文件，并主动保留未知、失败和未完成项。对用户而言，使用 AI 完成课程项目还应以理解关键对象的职责、能够解释实验结论和承担最终提交责任为前提。用户应在此基础上审核本报告，保留对 AI 参与的真实披露。</p></article></body></html>

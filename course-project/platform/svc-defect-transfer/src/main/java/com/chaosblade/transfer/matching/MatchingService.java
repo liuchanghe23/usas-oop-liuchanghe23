@@ -150,7 +150,11 @@ public class MatchingService {
   private Assessment capabilities(String id, JsonNode spec, ProfileInput p) {
     List<Assessment> checks = new ArrayList<>();
     spec.path("needs")
-        .forEach(n -> checks.add(evaluator.equalsFact(p, id, "capability." + n.asText(), true)));
+        .forEach(n -> {
+          // "any" means no capability constraint. The topology edge is still required.
+          if (!n.asText().equals("any"))
+            checks.add(evaluator.equalsFact(p, id, "capability." + n.asText(), true));
+        });
     return Assessment.combine(true, checks);
   }
 

@@ -1,0 +1,19 @@
+{
+  "source": "dedc0178918e260823323b8d95005a8cb924b007",
+  "go": "go version go1.27.1 linux/amd64",
+  "command": [
+    "go",
+    "build",
+    "-mod=readonly",
+    "-ldflags",
+    "-s -w",
+    "-o",
+    "checkout",
+    "main.go"
+  ],
+  "original": "38b080e2d608bd2ef5bf9423a6da20bc767e75ae096617109fe2b11f15a161b8",
+  "repaired": "283ddb9994c0ba931ea90a855559329fc03f32a7bd13b9db40f69f3f1c78382d",
+  "overlay": "6b8669ace7d5d29a3a7dbd0776155e09c36f3010e3531523d967e67e8bb85b0d",
+  "builder": "3d08b8996eec774b4d5b0af4f347eff605c3b3b79953808812205b7fc1d2d08a",
+  "goSum": "200e84cb01ba97eab759eaf42d1226fe3939d7f6f8201ce0cb0115119e0b2f36"
+}

@@ -85,6 +85,70 @@ class TransferFlowTest {
   }
 
   @Test
+  void labProfilesBindFiveTemplatesWithoutRunningAnExperiment() throws Exception {
+    var ids = Map.of(
+        "t03", "DT-TIMEOUT-INV-001", "t10", "DT-MQ-REDELIVER-001",
+        "t11", "DT-DUALWRITE-LOST-001", "t12", "DT-PROBE-CASCADE-001", "t13", "DT-GRAY-LB-001");
+    for (var entry : ids.entrySet()) {
+      String key = entry.getKey();
+      var input = fixture(key + "-lab.json");
+      mvc.perform(post("/api/defect-transfer/profiles").contentType(MediaType.APPLICATION_JSON)
+              .content(mapper.writeValueAsBytes(input)))
+          .andExpect(status().isOk());
+      Match m = match(profile(input), entry.getValue());
+      assertEquals("APPLICABLE", m.suitability(), key);
+      var binding = m.bindings().stream().filter(b -> b.applicability() == Truth.TRUE)
+          .findFirst().orElseThrow();
+      assertEquals(key.equals("t10") ? Truth.FALSE : Truth.TRUE, binding.defectConditions(), key);
+      var catalog = new Catalog("empty", "1", Set.of(), Set.of(), List.of("config"));
+      Plan plan = planning.plan(new PlanRequest(m.id(), m.bindings().indexOf(binding), "PRECISE",
+          catalog, new Workload("Bounded lab", "id", 2, 600), new Limits(300000, 5, 1000)));
+      assertFalse(plan.executionEnabled());
+      assertFalse(plan.reviewInputsComplete());
+      switch (key) {
+        case "t03" -> assertEquals(200, plan.parameters().get("delay").value());
+        case "t12" -> assertEquals(9000, plan.parameters().get("duration").value());
+        case "t13" -> assertEquals(140, plan.parameters().get("delay").value());
+        case "t11" -> assertFalse(plan.parameters().containsKey("duration"));
+      }
+    }
+  }
+
+  @Test
+  void timeoutBudgetAndUnknownCancellationAreIndependent() throws Exception {
+    var input = fixture("t03-lab.json");
+    var caller = (ObjectNode) input.at("/entities/0/facts/timeoutMs");
+    var relay = (ObjectNode) input.at("/entities/1/facts");
+    caller.put("value", 301);
+    assertEquals(Truth.FALSE, labBinding(input, "DT-TIMEOUT-INV-001").defectConditions());
+    caller.put("value", 300);
+    assertEquals(Truth.TRUE, labBinding(input, "DT-TIMEOUT-INV-001").defectConditions());
+    relay.remove("checksCancellation");
+    assertEquals(Truth.UNKNOWN, labBinding(input, "DT-TIMEOUT-INV-001").defectConditions());
+  }
+
+  private Binding labBinding(JsonNode node, String template) throws Exception {
+    return match(profile(node), template).bindings().stream()
+        .filter(b -> b.applicability() == Truth.TRUE).findFirst().orElseThrow();
+  }
+
+  @Test
+  void businessDependencyAloneDoesNotImplyLivenessDependency() throws Exception {
+    var input = fixture("t12-lab.json");
+    ((com.fasterxml.jackson.databind.node.ArrayNode) input.path("edges")).remove(1);
+    assertEquals(Truth.UNKNOWN, labBinding(input, "DT-PROBE-CASCADE-001").defectConditions());
+  }
+
+  @Test
+  void grayFailureNeedsThreeConfirmedReplicasAndNoEjection() throws Exception {
+    var input = fixture("t13-lab.json");
+    ((ObjectNode) input.at("/entities/0/facts/outlierEjection")).put("value", true);
+    assertEquals(Truth.FALSE, labBinding(input, "DT-GRAY-LB-001").defectConditions());
+    ((ObjectNode) input.at("/entities/1/facts/replicaCount")).put("value", 2);
+    assertEquals("UNKNOWN", match(profile(input), "DT-GRAY-LB-001").suitability());
+  }
+
+  @Test
   void t11SyntheticFlowIsAStaticCandidateNotAClaimedDefect() throws Exception {
     Match m = match(profile("t11-synthetic.json"), "DT-DUALWRITE-LOST-001");
     assertEquals("APPLICABLE", m.suitability());

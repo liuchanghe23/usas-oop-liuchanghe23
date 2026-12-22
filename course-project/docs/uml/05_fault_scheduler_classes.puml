@@ -1,0 +1,63 @@
+@startuml
+!include _style.puml
+title
+真实 T11 实验复用的故障调度：关键类图
+原平台 svc-fault-scheduler
+end title
+class FaultsController <<RestController>> {
+  + execute(name : String, durationSec : Integer, faultJson : Map) : ApiResponse
+  + status(bladeName : String) : ApiResponse
+  + stop(bladeName : String) : ApiResponse
+}
+class FaultsService <<Service>> {
+  - eventsLimit : int
+  - defaultTtlSeconds : int
+  - namePrefix : String
+  + execute(faultJson : Map, name : String, durationSec : Integer) : Map
+  + statusAndEvents(bladeName : String) : Map
+  + stop(bladeName : String) : void
+  - scheduleAutoDelete(bladeName : String, ttlSec : long) : void
+}
+class SpecNormalizer <<Component>> {
+  + normalize(input : Map, bladeName : String, labels : Map) : Map
+  + validateSpec(spec : Map) : boolean
+  + toYaml(normalized : Map) : String
+}
+class ChaosBladeApi <<Component>> {
+  + create(name : String, labels : Map, spec : Map) : GenericKubernetesResource
+  + get(name : String) : GenericKubernetesResource
+  + delete(name : String) : boolean
+  + status(blade : GenericKubernetesResource) : Map
+  + eventsForBlade(bladeName : String, limit : int) : List<Map>
+  - createResourceWithKubectl(yamlContent : String) : boolean
+}
+class FaultRedisRepo <<Repository>> {
+  + save(bladeName : String, data : Map, ttlSec : long) : void
+  + updateStatus(bladeName : String, status : String) : void
+  + delete(bladeName : String) : void
+}
+class ThreadPoolTaskScheduler <<external>>
+interface KubernetesClient <<external>>
+class StringRedisTemplate <<external>>
+FaultsController --> FaultsService : faultsService
+FaultsService --> SpecNormalizer : normalizer
+FaultsService --> ChaosBladeApi : bladeApi
+FaultsService --> FaultRedisRepo : repo
+FaultsService --> ThreadPoolTaskScheduler : scheduler / TTL
+ChaosBladeApi --> KubernetesClient : client
+FaultRedisRepo --> StringRedisTemplate : redis
+note bottom of ChaosBladeApi
+  创建 CR 的实现使用 kubectl 子进程；
+  查询和删除使用 KubernetesClient。
+  外部客户端存在不表示只通过该客户端完成全部操作。
+end note
+note bottom of FaultsController
+  T11 Python 诊断脚本通过 HTTP 调用这里。
+  PlanningService 当前没有持有或调用本服务。
+end note
+legend bottom left
+  当前已有平台类；external 为依赖库类型，仅展示相关 API。
+  未将 Python 脚本、Kubernetes 资源或目标微服务画成 Java 类。
+  泛型 Map / ApiResponse 的参数为阅读省略。
+endlegend
+@enduml

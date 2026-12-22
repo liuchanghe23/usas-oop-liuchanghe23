@@ -63,7 +63,7 @@ public final class Model {
   public record Edge(
       @NotBlank String from,
       @NotBlank String to,
-      @NotBlank @Pattern(regexp = "PUBLISHES|DELIVERS|PROTECTS") String type,
+      @NotBlank @Pattern(regexp = "PUBLISHES|DELIVERS|PROTECTS|SYNC_CALL|LIVENESS_PROBES|BALANCES") String type,
       @NotNull Certainty certainty,
       @NotEmpty List<@NotBlank String> evidenceIds) {}
 

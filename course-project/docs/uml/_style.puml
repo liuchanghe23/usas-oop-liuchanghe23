@@ -1,0 +1,29 @@
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam classFontSize 16
+skinparam classAttributeFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam ArrowColor #526581
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFF8DD
+skinparam NoteBorderColor #D2AD59
+skinparam NoteFontSize 13
+skinparam class {
+  BackgroundColor #F3F7FC
+  BorderColor #42618B
+  HeaderBackgroundColor #E1EBF7
+  FontColor #1F2937
+  BackgroundColor<<record>> #F0F8F4
+  BorderColor<<record>> #4F816C
+  BackgroundColor<<enumeration>> #FFF3E3
+  BorderColor<<enumeration>> #B68B50
+  BackgroundColor<<external>> #F5F5F5
+  BorderColor<<external>> #8B95A5
+}
+hide empty members

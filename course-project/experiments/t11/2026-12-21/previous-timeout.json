@@ -1,0 +1,28 @@
+{
+  "traceId": "a7683b822596427f88bc750ff9fdc6c2",
+  "clientStart": "2026-11-15T11:32:27.155653+00:00",
+  "clientEnd": "2026-11-15T11:32:37.336151+00:00",
+  "transactionId": "9de16061-38da-4be7-bb16-6f79c97940ae",
+  "simulatedPaymentAtMs": 1794742347359,
+  "shippingAt": "2026-11-15T11:32:27.360760Z",
+  "trackingId": "a75fc681-2d34-406a-a45a-22c721175d0d",
+  "matchingTrackingIdsDuringRpc": 1,
+  "candidateOrderId": "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+  "uuidV1Time": "2026-11-15T11:32:27.350102+00:00",
+  "presentInDatabaseSamplesSeconds": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "presentInFinal": true,
+  "association": "INDIRECT_ONLY",
+  "reason": "Shipping has no trace ID. A single tracking event in this RPC window joins to accounting by tracking ID. The UUID timestamp also falls in the window. No direct trace to order mapping.",
+  "sourceHashes": {
+    "shipping.log": "532c9fd2251680f0af1b95e9de5fa635cba16fd7db09475a0639b6c36ee46656",
+    "payment.log": "d4b449b69b8d1c830387cb8028db2bebc5cbe2d629cb9fdd8f5f5fb2e31ab43b",
+    "accounting.log": "d462ce7a4404dfb790c429d1a7bc2b0d447866d7a8144423c188ce5eaab1b7f9"
+  }
+}

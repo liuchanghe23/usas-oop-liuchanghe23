@@ -1,0 +1,120 @@
+{
+  "systemId": "otel-demo-t10",
+  "revision": "dedc0178918e260823323b8d95005a8cb924b007",
+  "environment": "DEPLOYMENT",
+  "entities": [
+    {
+      "id": "kafka",
+      "kind": "service",
+      "facts": {
+        "capability.at_least_once_delivery": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "accounting",
+      "kind": "service",
+      "facts": {
+        "capability.side_effect_write": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "commitMode": {
+          "value": "periodic",
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "dedup.present": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "dedup.stableKey": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "dedup.atomicWithEffect": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "postgres",
+      "kind": "service",
+      "facts": {
+        "capability.dedup": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "kafka",
+      "to": "accounting",
+      "type": "DELIVERS",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    },
+    {
+      "from": "postgres",
+      "to": "accounting",
+      "type": "PROTECTS",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    }
+  ],
+  "facts": {},
+  "evidence": [
+    {
+      "id": "config",
+      "kind": "SOURCE",
+      "scope": "oop-t11/t10",
+      "locator": "OpenTelemetry Demo 3.1.0: src/accounting/Consumer.cs, src/postgresql/init.sql",
+      "detail": "实验主题、自动提交、一次 SaveChanges、唯一约束和回滚；只覆盖三张业务表。"
+    },
+    {
+      "id": "runtime",
+      "kind": "RUNTIME",
+      "scope": "oop-t11/t10",
+      "locator": "experiments/five/2026-12-22/t10.json",
+      "detail": "核对目标、镜像和实际参数；动态结论未作为匹配输入。"
+    }
+  ]
+}

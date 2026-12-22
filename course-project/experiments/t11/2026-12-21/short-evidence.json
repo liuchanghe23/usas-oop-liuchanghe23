@@ -1,0 +1,1170 @@
+{
+  "templateId": "DT-DUALWRITE-LOST-001",
+  "name": "t11-aa718c4f9b",
+  "mode": "short",
+  "limitSeconds": 6,
+  "startedAt": "2026-12-21T10:56:40.446990+00:00",
+  "cleanupStatus": "RESTORED",
+  "recoverySeconds": 45,
+  "events": [
+    {
+      "podIp": "10.42.0.37",
+      "atNs": 1797850607588907653,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "atNs": 1797850608131239066,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "atNs": 1797850608595280263,
+      "message": "client/metadata fetching metadata for all topics from broker kafka:9092",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.37",
+      "atNs": 1797850616809330021,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.37",
+      "atNs": 1797850616809343446,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "atNs": 1797850617369935579,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "atNs": 1797850617369953843,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "atNs": 1797850618366448443,
+      "message": "producer/broker/1 starting up",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "atNs": 1797850618366460305,
+      "message": "producer/broker/1 state change to [open] on orders/0",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+      "startNs": 1797850618366212083,
+      "endNs": 1797850623489487978,
+      "spanId": "cfb1467cda42e4b0",
+      "parentId": "4db0b55e265f605e",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+      "startNs": 1797850618330518108,
+      "endNs": 1797850623489547077,
+      "spanId": "4db0b55e265f605e",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "trackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+      "transactionIds": [
+        "d868b876-1233-47e7-96de-845a41d26778"
+      ]
+    },
+    {
+      "podIp": "10.42.0.39",
+      "atNs": 1797850623487832215,
+      "message": "Successful to write message. offset: 0, duration: 5.121601258s",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.37",
+      "traceId": "5956848a4b494023b07db0568e892283",
+      "startNs": 1797850616809099332,
+      "endNs": 1797850623937459324,
+      "spanId": "8bb97685df8404ee",
+      "parentId": "b9862cf4c8b887f4",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.37",
+      "traceId": "5956848a4b494023b07db0568e892283",
+      "startNs": 1797850616478790284,
+      "endNs": 1797850623937544142,
+      "spanId": "b9862cf4c8b887f4",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "trackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+      "transactionIds": [
+        "ed4f78be-575b-4c39-b561-a0f34c2d65c7"
+      ]
+    },
+    {
+      "podIp": "10.42.0.37",
+      "atNs": 1797850623936006870,
+      "message": "Successful to write message. offset: 0, duration: 7.126882231s",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "atNs": 1797850624512211538,
+      "message": "Successful to write message. offset: 0, duration: 7.14242649s",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+      "startNs": 1797850617369763078,
+      "endNs": 1797850624514619941,
+      "spanId": "cec395b20a699e05",
+      "parentId": "c863029ea1834520",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+      "startNs": 1797850617329153933,
+      "endNs": 1797850624514771093,
+      "spanId": "c863029ea1834520",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "trackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+      "transactionIds": [
+        "8508547f-33fb-4210-8310-d9389c3b2767"
+      ]
+    },
+    {
+      "podIp": "10.42.0.37",
+      "traceId": "9a6e290c347041919b9c30568cd6890f",
+      "startNs": 1797850625636046490,
+      "endNs": 1797850625659306766,
+      "spanId": "7b109ef99f101167",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+      "trackingId": "c3b201de-c8bb-4ead-8685-dd1acf9e489c",
+      "transactionIds": [
+        "e3a2ae7f-9512-4f8b-8200-0be27cf67bb0"
+      ]
+    },
+    {
+      "podIp": "10.42.0.37",
+      "traceId": "9a6e290c347041919b9c30568cd6890f",
+      "startNs": 1797850625659081667,
+      "endNs": 1797850625659268084,
+      "spanId": "0b5bc65bf838b834",
+      "parentId": "7b109ef99f101167",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.37",
+      "atNs": 1797850625659252405,
+      "message": "Successful to write message. offset: 0, duration: 155.32\u00b5s",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+      "startNs": 1797850625966450235,
+      "endNs": 1797850625984232942,
+      "spanId": "c9c21ce9221697f0",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+      "trackingId": "e1892330-6c67-4bce-880c-79412aaf73ce",
+      "transactionIds": [
+        "c2af4c43-842f-4ae3-b4d1-350d25a08a94"
+      ]
+    },
+    {
+      "podIp": "10.42.0.39",
+      "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+      "startNs": 1797850625983952530,
+      "endNs": 1797850625984180985,
+      "spanId": "517cf7f18088e19e",
+      "parentId": "c9c21ce9221697f0",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    },
+    {
+      "podIp": "10.42.0.39",
+      "atNs": 1797850625984163943,
+      "message": "Successful to write message. offset: 0, duration: 195.374\u00b5s",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "atNs": 1797850625912172692,
+      "message": "Successful to write message. offset: 0, duration: 249.404\u00b5s",
+      "traceId": ""
+    },
+    {
+      "podIp": "10.42.0.38",
+      "traceId": "9952334811904a7d9f416488014f1556",
+      "startNs": 1797850625888100596,
+      "endNs": 1797850625912245779,
+      "spanId": "f2a8ed8eadfec2b2",
+      "parentId": "0123456789abcdef",
+      "span": "oteldemo.CheckoutService/PlaceOrder",
+      "orderId": "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+      "trackingId": "e3141eba-feb3-4a73-8ffa-6f2a97d4d2f0",
+      "transactionIds": [
+        "d3b7168a-8067-4c64-b243-8cd9601b6044"
+      ]
+    },
+    {
+      "podIp": "10.42.0.38",
+      "traceId": "9952334811904a7d9f416488014f1556",
+      "startNs": 1797850625911905034,
+      "endNs": 1797850625912191187,
+      "spanId": "21fcf12aac831f6c",
+      "parentId": "f2a8ed8eadfec2b2",
+      "span": "orders publish",
+      "success": true,
+      "status": ""
+    }
+  ],
+  "orders": [
+    {
+      "phase": "baseline",
+      "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+      "podIp": "10.43.101.125",
+      "startedAt": "2026-12-21T10:56:41.318007+00:00",
+      "placeOrderAt": "2026-12-21T10:56:41.527692+00:00",
+      "responseId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "responseTrackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+      "endedAt": "2026-12-21T10:56:41.750127+00:00"
+    },
+    {
+      "phase": "baseline",
+      "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+      "podIp": "10.43.101.125",
+      "startedAt": "2026-12-21T10:56:41.750168+00:00",
+      "placeOrderAt": "2026-12-21T10:56:41.944149+00:00",
+      "responseId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "responseTrackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+      "endedAt": "2026-12-21T10:56:42.159304+00:00"
+    },
+    {
+      "phase": "baseline",
+      "traceId": "b9d83dc492f940798f672829b6c8deca",
+      "podIp": "10.43.101.125",
+      "startedAt": "2026-12-21T10:56:42.159341+00:00",
+      "placeOrderAt": "2026-12-21T10:56:42.347479+00:00",
+      "responseId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "responseTrackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+      "endedAt": "2026-12-21T10:56:42.396430+00:00"
+    },
+    {
+      "phase": "fault",
+      "traceId": "5956848a4b494023b07db0568e892283",
+      "podIp": "10.42.0.37",
+      "startedAt": "2026-12-21T10:56:56.275829+00:00",
+      "placeOrderAt": "2026-12-21T10:56:56.448903+00:00",
+      "responseId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "responseTrackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+      "endedAt": "2026-12-21T10:57:03.941355+00:00"
+    },
+    {
+      "phase": "fault",
+      "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+      "podIp": "10.42.0.38",
+      "startedAt": "2026-12-21T10:56:57.276505+00:00",
+      "placeOrderAt": "2026-12-21T10:56:57.307181+00:00",
+      "responseId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "responseTrackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+      "endedAt": "2026-12-21T10:57:04.522444+00:00"
+    },
+    {
+      "phase": "fault",
+      "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+      "podIp": "10.42.0.39",
+      "startedAt": "2026-12-21T10:56:58.277183+00:00",
+      "placeOrderAt": "2026-12-21T10:56:58.304081+00:00",
+      "responseId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "responseTrackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+      "endedAt": "2026-12-21T10:57:03.494019+00:00"
+    },
+    {
+      "phase": "control",
+      "traceId": "9a6e290c347041919b9c30568cd6890f",
+      "podIp": "10.42.0.37",
+      "startedAt": "2026-12-21T10:57:05.225279+00:00",
+      "placeOrderAt": "2026-12-21T10:57:05.438055+00:00",
+      "responseId": "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+      "responseTrackingId": "c3b201de-c8bb-4ead-8685-dd1acf9e489c",
+      "endedAt": "2026-12-21T10:57:05.664656+00:00"
+    },
+    {
+      "phase": "control",
+      "traceId": "9952334811904a7d9f416488014f1556",
+      "podIp": "10.42.0.38",
+      "startedAt": "2026-12-21T10:57:05.664696+00:00",
+      "placeOrderAt": "2026-12-21T10:57:05.859899+00:00",
+      "responseId": "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+      "responseTrackingId": "e3141eba-feb3-4a73-8ffa-6f2a97d4d2f0",
+      "endedAt": "2026-12-21T10:57:05.913483+00:00"
+    },
+    {
+      "phase": "control",
+      "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+      "podIp": "10.42.0.39",
+      "startedAt": "2026-12-21T10:57:05.913526+00:00",
+      "placeOrderAt": "2026-12-21T10:57:05.940581+00:00",
+      "responseId": "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+      "responseTrackingId": "e1892330-6c67-4bce-880c-79412aaf73ce",
+      "endedAt": "2026-12-21T10:57:05.987499+00:00"
+    }
+  ],
+  "apps": {
+    "accounting": {
+      "name": "accounting-58c8f49bdb-p24b2",
+      "uid": "cd5f8216-52c3-4394-afce-53f6ef065764",
+      "ip": "10.42.0.35",
+      "container": "containerd://61dc7c2138294283fc83e4616092f96c67350969b06b4aa9521fdf1644bd5591",
+      "image": "ghcr.io/open-telemetry/demo@sha256:24c7a4d180d510179e5f9cbc8cc962804ff5472ada52b9ce6536878d16442f99",
+      "restarts": 1
+    },
+    "astronomy-db": {
+      "name": "astronomy-db-5974b8f76c-sldwz",
+      "uid": "f337a429-44fe-4884-bc1d-64e29541ff80",
+      "ip": "10.42.0.26",
+      "container": "containerd://1b41605e4d493a5d3e943d382e09e5f3caa6da8a733973833f25589665540f3c",
+      "image": "docker.io/library/postgres@sha256:4cc13dede823cab4e05290c7fb3350fb4e599ecabd9b07e6706b5d5e8f5bc929",
+      "restarts": 1
+    },
+    "cart": {
+      "name": "cart-7997d7b45d-48cxs",
+      "uid": "5bc9b6af-8014-496d-8160-0828aa3f85f2",
+      "ip": "10.42.0.21",
+      "container": "containerd://42d3e93891c96163c61acfb817e65f02a460ef6623aa7241f2adf724bb22b8c6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:4b1ecc263cd8b0d63ce7cd6e99012d4cac73a2d39721aad812f2608d1730e846",
+      "restarts": 1
+    },
+    "checkout": {
+      "name": "checkout-794fd6dff5-jp9r8",
+      "uid": "3166b29c-763c-4bb8-a42c-e7c34cc979dd",
+      "ip": "10.42.0.27",
+      "container": "containerd://8ef422513201d52dffba86281f33e8313d976c21fb7dfdf09585112dbbf8e9a6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 2
+    },
+    "currency": {
+      "name": "currency-77cd96bf9d-t2424",
+      "uid": "42732b45-c6e0-4c4e-b7b1-606cf021bca3",
+      "ip": "10.42.0.22",
+      "container": "containerd://676380373643e9457c40b94cd2730067a866f407e2d41dff918b04506f26c7d9",
+      "image": "ghcr.io/open-telemetry/demo@sha256:6bfc08ad09cca353e211ef478b150ebd9c9d360385fe86f4c432a816692eb8ce",
+      "restarts": 1
+    },
+    "email": {
+      "name": "email-55bc9d5779-s9g9f",
+      "uid": "cd11e94c-96e7-46ce-9cdf-9f8e604033b5",
+      "ip": "10.42.0.33",
+      "container": "containerd://4def893d68f0428d29c2051fffa19f40454d8df9bc35bd5d4f4dcfa71bf43784",
+      "image": "ghcr.io/open-telemetry/demo@sha256:c69d721733f5c99fb259b5739cb71639a1a308903f58f42bfeea25820eb14fab",
+      "restarts": 1
+    },
+    "flagd": {
+      "name": "flagd-7fffb4df9f-b47sx",
+      "uid": "65f9d5cc-4445-459f-9fae-c05b4e89b190",
+      "ip": "10.42.0.25",
+      "container": "containerd://d26a0784f6760003d7d150b37473035d6de57dad5b902cabde69620e62dc3112",
+      "image": "ghcr.io/open-feature/flagd@sha256:128e5f6a0d34dc3224c762167997db767b034c0bd660db15a42fc487b5df0541",
+      "restarts": 1
+    },
+    "kafka": {
+      "name": "kafka-74dcbf58c7-w5xvj",
+      "uid": "84969a3b-a368-4048-a4d1-e08a8e3b6073",
+      "ip": "10.42.0.32",
+      "container": "containerd://a32cdd4bf2680649fcef5f790be62380c3cc23b3d793474899012f93c37bfc71",
+      "image": "ghcr.io/open-telemetry/demo@sha256:626584c8e41a5f93cb74c82554d137809b0304a74272c0a9724fdfec7d76c9c2",
+      "restarts": 5
+    },
+    "payment": {
+      "name": "payment-8478ff598b-v2b7w",
+      "uid": "da429910-1cb9-4a09-846f-1ead84cf634f",
+      "ip": "10.42.0.31",
+      "container": "containerd://dabf786f89d0365ff7dcdfc9ac4bad399b0224fd8618ce86d7f62f97e06a16a1",
+      "image": "ghcr.io/open-telemetry/demo@sha256:3f9e0b47920817c98f950a02f7deedd4b32917e9bc5dd82bd49b2b6b2dba7751",
+      "restarts": 1
+    },
+    "product-catalog": {
+      "name": "product-catalog-68f7ff576-fxps5",
+      "uid": "b5181f5b-2bd9-4753-abd0-123f73feed0a",
+      "ip": "10.42.0.29",
+      "container": "containerd://f92f707f5ff840aba12201773499aabf0edd84eb4f9a39c72ff942f04fc5150f",
+      "image": "ghcr.io/open-telemetry/demo@sha256:ab877a13a0496a616b0dfe5bd5979c0afcb297d85811be7264e1c0b950f608d2",
+      "restarts": 4
+    },
+    "quote": {
+      "name": "quote-84d5cc8c84-925wq",
+      "uid": "c2bbb4bd-f342-46a5-93df-6318193f31ce",
+      "ip": "10.42.0.34",
+      "container": "containerd://422a6f0687f53dfee778e4ac97c54a25e23a3f121e15185be97da7bd2c964a24",
+      "image": "ghcr.io/open-telemetry/demo@sha256:b6ab106c25defd5072bcad7d22cdb7895bc7cf5a8fd9dd9f2c5c94d65b6bf5b5",
+      "restarts": 1
+    },
+    "shipping": {
+      "name": "shipping-6866f4f4fb-4tlrn",
+      "uid": "a5f1b963-9253-4198-9417-5878929cb145",
+      "ip": "10.42.0.30",
+      "container": "containerd://c8084cab5a3e6a0396d9c060b11b260ebc7f258a2d527a15c1a26c7096ed0222",
+      "image": "ghcr.io/open-telemetry/demo@sha256:9ac833f24c4976202be61308d7d53038882c13b793029a8fd59d39bb9fadd674",
+      "restarts": 1
+    },
+    "valkey-cart": {
+      "name": "valkey-cart-574b949dd9-djwmp",
+      "uid": "bbe063e7-1d06-4623-bae4-f8b422f79589",
+      "ip": "10.42.0.23",
+      "container": "containerd://84e1ba57f326ae3bad688cbe3a3f0f022a39802ba371c40a7a4d3d37c7f7192c",
+      "image": "ghcr.io/valkey-io/valkey@sha256:b559f9babc64e52c9eefc8734e392707cebf4264be7acf5f7b69ba484e053367",
+      "restarts": 1
+    }
+  },
+  "services": {
+    "astronomy-db": "10.43.99.134",
+    "cart": "10.43.98.48",
+    "checkout": "10.43.101.125",
+    "currency": "10.43.126.200",
+    "email": "10.43.114.126",
+    "flagd": "10.43.165.112",
+    "kafka": "10.43.32.231",
+    "payment": "10.43.84.169",
+    "product-catalog": "10.43.154.101",
+    "quote": "10.43.32.189",
+    "shipping": "10.43.147.104",
+    "valkey-cart": "10.43.186.215"
+  },
+  "node": "v1.32.9+k3s1",
+  "before": {
+    "at": "2026-12-21T10:56:46.396600+00:00",
+    "broker": {
+      "topic": "orders",
+      "partition": 0,
+      "begin": 0,
+      "end": 6,
+      "records": [
+        {
+          "offset": 0,
+          "orderId": "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "7242ec25-2067-4a63-ae54-a84de9bd7987",
+          "traceId": "eb2c5c1eb55dfd2e56ee747d5ac6a8c1",
+          "producerSpanId": "40de265c50c2f660"
+        },
+        {
+          "offset": 1,
+          "orderId": "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "ff1875b9-42dc-4171-808e-13b7205099f1",
+          "traceId": "1f11b72cdd17f0edbf2f47ba10cf3353",
+          "producerSpanId": "94d6e6507d308789"
+        },
+        {
+          "offset": 2,
+          "orderId": "6e147255-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "24137be1-e2e0-42f7-af7b-4c8a1dfaf2c7",
+          "traceId": "aaf0a07b17598cca0001b13ab38b07c0",
+          "producerSpanId": "6a8716ff024e84b2"
+        },
+        {
+          "offset": 3,
+          "orderId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+          "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+          "producerSpanId": "3a9a54b59de9a5c4"
+        },
+        {
+          "offset": 4,
+          "orderId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+          "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+          "producerSpanId": "a973722234b80f73"
+        },
+        {
+          "offset": 5,
+          "orderId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+          "traceId": "b9d83dc492f940798f672829b6c8deca",
+          "producerSpanId": "5a4a29bec50e5d04"
+        }
+      ]
+    },
+    "database": [
+      "333c3c35-e0e8-11f1-a932-72ae03d4ea3d",
+      "33c174ff-e0e8-11f1-a932-72ae03d4ea3d",
+      "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "34442ae7-e0e8-11f1-a932-72ae03d4ea3d",
+      "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "39584cbf-e0e8-11f1-a932-72ae03d4ea3d",
+      "3a163b7d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3ad164ef-e0e8-11f1-a932-72ae03d4ea3d",
+      "3b8d1030-e0e8-11f1-a932-72ae03d4ea3d",
+      "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+      "596087f5-e0e8-11f1-a932-72ae03d4ea3d",
+      "64fc88bd-e0e7-11f1-a932-72ae03d4ea3d",
+      "65b889dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "667488dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "67328a0d-e0e7-11f1-a932-72ae03d4ea3d",
+      "67ed0620-e0e7-11f1-a932-72ae03d4ea3d",
+      "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+      "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+      "6e147255-fd2c-11f1-8add-ee617803fc52",
+      "84e9e6f7-e0e7-11f1-a932-72ae03d4ea3d",
+      "d9952f01-e0e6-11f1-a932-72ae03d4ea3d",
+      "dac0bf45-e0e6-11f1-a932-72ae03d4ea3d",
+      "db579442-e0e6-11f1-a932-72ae03d4ea3d"
+    ],
+    "sampledAt": "2026-12-21T10:56:46.842201+00:00"
+  },
+  "probes": {
+    "t11-aa718c4f9b-0": {
+      "name": "t11-aa718c4f9b-0",
+      "uid": "353b5f38-e996-4e80-bb7f-7ec0fdb9a251",
+      "ip": "10.42.0.37",
+      "container": "containerd://1d51f766f0d3d03f8f52912b421617e735ab45d61d54edffc567ea74afba8960",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-aa718c4f9b-1": {
+      "name": "t11-aa718c4f9b-1",
+      "uid": "8a2c29be-9d3e-46cf-86a6-1823777e5f52",
+      "ip": "10.42.0.38",
+      "container": "containerd://6ed9cc2781de2eb77bbe001f79d0f855cf3af452f48f6ebb2c0fdae249ab9f45",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-aa718c4f9b-2": {
+      "name": "t11-aa718c4f9b-2",
+      "uid": "12a810cb-3fed-4bc7-80f4-10832eb47af7",
+      "ip": "10.42.0.39",
+      "container": "containerd://46a3efff2418cc875646f67fb47d0d7fe20d94dcf8d6fd47952dce8bb3e0a0c6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    }
+  },
+  "executableSha256": {
+    "t11-aa718c4f9b-0": "38b080e2d608bd2ef5bf9423a6da20bc767e75ae096617109fe2b11f15a161b8",
+    "t11-aa718c4f9b-1": "38b080e2d608bd2ef5bf9423a6da20bc767e75ae096617109fe2b11f15a161b8",
+    "t11-aa718c4f9b-2": "38b080e2d608bd2ef5bf9423a6da20bc767e75ae096617109fe2b11f15a161b8"
+  },
+  "tcBefore": {
+    "t11-aa718c4f9b-0": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-aa718c4f9b-1": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-aa718c4f9b-2": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    }
+  },
+  "fault": {
+    "apiVersion": "chaosblade.io/v1alpha1",
+    "kind": "ChaosBlade",
+    "metadata": {
+      "name": "t11-aa718c4f9b"
+    },
+    "spec": {
+      "experiments": [
+        {
+          "scope": "pod",
+          "target": "network",
+          "action": "loss",
+          "matchers": [
+            {
+              "name": "names",
+              "value": [
+                "t11-aa718c4f9b-0",
+                "t11-aa718c4f9b-1",
+                "t11-aa718c4f9b-2"
+              ]
+            },
+            {
+              "name": "namespace",
+              "value": [
+                "oop-t11"
+              ]
+            },
+            {
+              "name": "interface",
+              "value": [
+                "eth0"
+              ]
+            },
+            {
+              "name": "percent",
+              "value": [
+                "100"
+              ]
+            },
+            {
+              "name": "remote-port",
+              "value": [
+                "9092"
+              ]
+            },
+            {
+              "name": "destination-ip",
+              "value": [
+                "10.43.32.231",
+                "10.42.0.32"
+              ]
+            },
+            {
+              "name": "use-sidecar-container-network",
+              "value": [
+                "true"
+              ]
+            },
+            {
+              "name": "timeout",
+              "value": [
+                "41"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "schedulerTtl": 66,
+  "created": {
+    "faultId": "1d321b7b86684a7298555ce416a86a37",
+    "bladeName": "t11-aa718c4f9b"
+  },
+  "operator": {
+    "expStatuses": [
+      {
+        "action": "loss",
+        "resStatuses": [
+          {
+            "id": "9ac0b29cd10227b9",
+            "identifier": "oop-t11/oop-t11/t11-aa718c4f9b-2/checkout/46a3efff2418cc875646f67fb47d0d7fe20d94dcf8d6fd47952dce8bb3e0a0c6/containerd",
+            "kind": "pod",
+            "state": "Success",
+            "success": true
+          },
+          {
+            "id": "fe2b8099ee508863",
+            "identifier": "oop-t11/oop-t11/t11-aa718c4f9b-1/checkout/6ed9cc2781de2eb77bbe001f79d0f855cf3af452f48f6ebb2c0fdae249ab9f45/containerd",
+            "kind": "pod",
+            "state": "Success",
+            "success": true
+          },
+          {
+            "id": "c922bb810c8e5eb7",
+            "identifier": "oop-t11/oop-t11/t11-aa718c4f9b-0/checkout/1d51f766f0d3d03f8f52912b421617e735ab45d61d54edffc567ea74afba8960/containerd",
+            "kind": "pod",
+            "state": "Success",
+            "success": true
+          }
+        ],
+        "scope": "pod",
+        "state": "Success",
+        "success": true,
+        "target": "network"
+      }
+    ],
+    "phase": "Running"
+  },
+  "injectedAt": "2026-12-21T10:56:56.250281+00:00",
+  "tcInjected": {
+    "t11-aa718c4f9b-0": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 4852279741613178258\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 0 success 0)\n  match 0a2b20e7/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 0 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 0
+    },
+    "t11-aa718c4f9b-1": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 155 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 10735020241322361296\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2b20e7/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 0
+    },
+    "t11-aa718c4f9b-2": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 155 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 2650059366411867403\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2b20e7/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 2 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 0
+    }
+  },
+  "tcEnd": {
+    "t11-aa718c4f9b-0": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 21178 bytes 144 pkt (dropped 6, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 4852279741613178258\n Sent 0 bytes 0 pkt (dropped 6, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 141 success 6)\n  match 0a2b20e7/ffffffff at 16 (success 6 ) \n  match 00002384/0000ffff at 20 (success 6 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 135 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 6
+    },
+    "t11-aa718c4f9b-1": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 19204 bytes 137 pkt (dropped 5, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 10735020241322361296\n Sent 0 bytes 0 pkt (dropped 5, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 132 success 5)\n  match 0a2b20e7/ffffffff at 16 (success 5 ) \n  match 00002384/0000ffff at 20 (success 5 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 127 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 5
+    },
+    "t11-aa718c4f9b-2": {
+      "qdisc": "qdisc prio 1: root refcnt 17 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\n Sent 18808 bytes 131 pkt (dropped 4, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 40: parent 1:4 limit 1000 loss 100% seed 2650059366411867403\n Sent 0 bytes 0 pkt (dropped 4, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "filter parent 1: protocol ip pref 4 u32 chain 0 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 125 success 4)\n  match 0a2b20e7/ffffffff at 16 (success 4 ) \n  match 00002384/0000ffff at 20 (success 4 ) \nfilter parent 1: protocol ip pref 4 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:4 not_in_hw (rule hit 121 success 0)\n  match 0a2a0020/ffffffff at 16 (success 0 ) \n  match 00002384/0000ffff at 20 (success 0 )",
+      "drops": 4
+    }
+  },
+  "releaseAt": "2026-12-21T10:57:02.330663+00:00",
+  "elapsedSeconds": 6.055,
+  "tcAfter": {
+    "t11-aa718c4f9b-0": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-aa718c4f9b-1": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    },
+    "t11-aa718c4f9b-2": {
+      "qdisc": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+      "filters": "",
+      "drops": null
+    }
+  },
+  "restoredAt": "2026-12-21T10:57:04.753413+00:00",
+  "after": {
+    "at": "2026-12-21T10:57:04.777661+00:00",
+    "broker": {
+      "topic": "orders",
+      "partition": 0,
+      "begin": 0,
+      "end": 9,
+      "records": [
+        {
+          "offset": 0,
+          "orderId": "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "7242ec25-2067-4a63-ae54-a84de9bd7987",
+          "traceId": "eb2c5c1eb55dfd2e56ee747d5ac6a8c1",
+          "producerSpanId": "40de265c50c2f660"
+        },
+        {
+          "offset": 1,
+          "orderId": "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "ff1875b9-42dc-4171-808e-13b7205099f1",
+          "traceId": "1f11b72cdd17f0edbf2f47ba10cf3353",
+          "producerSpanId": "94d6e6507d308789"
+        },
+        {
+          "offset": 2,
+          "orderId": "6e147255-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "24137be1-e2e0-42f7-af7b-4c8a1dfaf2c7",
+          "traceId": "aaf0a07b17598cca0001b13ab38b07c0",
+          "producerSpanId": "6a8716ff024e84b2"
+        },
+        {
+          "offset": 3,
+          "orderId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+          "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+          "producerSpanId": "3a9a54b59de9a5c4"
+        },
+        {
+          "offset": 4,
+          "orderId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+          "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+          "producerSpanId": "a973722234b80f73"
+        },
+        {
+          "offset": 5,
+          "orderId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+          "traceId": "b9d83dc492f940798f672829b6c8deca",
+          "producerSpanId": "5a4a29bec50e5d04"
+        },
+        {
+          "offset": 6,
+          "orderId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+          "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+          "producerSpanId": "cfb1467cda42e4b0"
+        },
+        {
+          "offset": 7,
+          "orderId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+          "traceId": "5956848a4b494023b07db0568e892283",
+          "producerSpanId": "8bb97685df8404ee"
+        },
+        {
+          "offset": 8,
+          "orderId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+          "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+          "producerSpanId": "cec395b20a699e05"
+        }
+      ]
+    },
+    "database": [
+      "333c3c35-e0e8-11f1-a932-72ae03d4ea3d",
+      "33c174ff-e0e8-11f1-a932-72ae03d4ea3d",
+      "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "34442ae7-e0e8-11f1-a932-72ae03d4ea3d",
+      "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "39584cbf-e0e8-11f1-a932-72ae03d4ea3d",
+      "3a163b7d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3ad164ef-e0e8-11f1-a932-72ae03d4ea3d",
+      "3b8d1030-e0e8-11f1-a932-72ae03d4ea3d",
+      "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "596087f5-e0e8-11f1-a932-72ae03d4ea3d",
+      "64fc88bd-e0e7-11f1-a932-72ae03d4ea3d",
+      "65b889dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "667488dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "67328a0d-e0e7-11f1-a932-72ae03d4ea3d",
+      "67ed0620-e0e7-11f1-a932-72ae03d4ea3d",
+      "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+      "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+      "6e147255-fd2c-11f1-8add-ee617803fc52",
+      "84e9e6f7-e0e7-11f1-a932-72ae03d4ea3d",
+      "d9952f01-e0e6-11f1-a932-72ae03d4ea3d",
+      "dac0bf45-e0e6-11f1-a932-72ae03d4ea3d",
+      "db579442-e0e6-11f1-a932-72ae03d4ea3d"
+    ],
+    "sampledAt": "2026-12-21T10:57:05.215663+00:00"
+  },
+  "final": {
+    "at": "2026-12-21T10:57:49.777837+00:00",
+    "broker": {
+      "topic": "orders",
+      "partition": 0,
+      "begin": 0,
+      "end": 12,
+      "records": [
+        {
+          "offset": 0,
+          "orderId": "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "7242ec25-2067-4a63-ae54-a84de9bd7987",
+          "traceId": "eb2c5c1eb55dfd2e56ee747d5ac6a8c1",
+          "producerSpanId": "40de265c50c2f660"
+        },
+        {
+          "offset": 1,
+          "orderId": "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "ff1875b9-42dc-4171-808e-13b7205099f1",
+          "traceId": "1f11b72cdd17f0edbf2f47ba10cf3353",
+          "producerSpanId": "94d6e6507d308789"
+        },
+        {
+          "offset": 2,
+          "orderId": "6e147255-fd2c-11f1-8add-ee617803fc52",
+          "trackingId": "24137be1-e2e0-42f7-af7b-4c8a1dfaf2c7",
+          "traceId": "aaf0a07b17598cca0001b13ab38b07c0",
+          "producerSpanId": "6a8716ff024e84b2"
+        },
+        {
+          "offset": 3,
+          "orderId": "343f397d-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "7ced49c3-e88f-4d97-aa82-fbb32183a8c3",
+          "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+          "producerSpanId": "3a9a54b59de9a5c4"
+        },
+        {
+          "offset": 4,
+          "orderId": "347f2601-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "47859e92-4b9e-4690-9102-1a4c03c7acd2",
+          "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+          "producerSpanId": "a973722234b80f73"
+        },
+        {
+          "offset": 5,
+          "orderId": "34a46c33-fd2d-11f1-8add-ee617803fc52",
+          "trackingId": "5e5e8691-e1be-499b-9ee3-f125e90caa95",
+          "traceId": "b9d83dc492f940798f672829b6c8deca",
+          "producerSpanId": "5a4a29bec50e5d04"
+        },
+        {
+          "offset": 6,
+          "orderId": "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "880cb902-3c2b-4025-8d0a-b78386f381db",
+          "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+          "producerSpanId": "cfb1467cda42e4b0"
+        },
+        {
+          "offset": 7,
+          "orderId": "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "298875a5-29c4-4f31-8e86-5de2c9b923b0",
+          "traceId": "5956848a4b494023b07db0568e892283",
+          "producerSpanId": "8bb97685df8404ee"
+        },
+        {
+          "offset": 8,
+          "orderId": "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "19dd3641-7756-4e48-91bd-7eac9018eabc",
+          "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+          "producerSpanId": "cec395b20a699e05"
+        },
+        {
+          "offset": 9,
+          "orderId": "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+          "trackingId": "c3b201de-c8bb-4ead-8685-dd1acf9e489c",
+          "traceId": "9a6e290c347041919b9c30568cd6890f",
+          "producerSpanId": "0b5bc65bf838b834"
+        },
+        {
+          "offset": 10,
+          "orderId": "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+          "trackingId": "e3141eba-feb3-4a73-8ffa-6f2a97d4d2f0",
+          "traceId": "9952334811904a7d9f416488014f1556",
+          "producerSpanId": "21fcf12aac831f6c"
+        },
+        {
+          "offset": 11,
+          "orderId": "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+          "trackingId": "e1892330-6c67-4bce-880c-79412aaf73ce",
+          "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+          "producerSpanId": "517cf7f18088e19e"
+        }
+      ]
+    },
+    "database": [
+      "333c3c35-e0e8-11f1-a932-72ae03d4ea3d",
+      "33c174ff-e0e8-11f1-a932-72ae03d4ea3d",
+      "343f397d-fd2d-11f1-8add-ee617803fc52",
+      "34442ae7-e0e8-11f1-a932-72ae03d4ea3d",
+      "347f2601-fd2d-11f1-8add-ee617803fc52",
+      "34a46c33-fd2d-11f1-8add-ee617803fc52",
+      "39584cbf-e0e8-11f1-a932-72ae03d4ea3d",
+      "3a163b7d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3ad164ef-e0e8-11f1-a932-72ae03d4ea3d",
+      "3b8d1030-e0e8-11f1-a932-72ae03d4ea3d",
+      "3c46c35d-e0e8-11f1-a932-72ae03d4ea3d",
+      "3d0d1375-fd2d-11f1-adc5-dea529fa9c73",
+      "3d8ecd1f-fd2d-11f1-bdd3-0208bd2ef3db",
+      "3e277981-fd2d-11f1-a88e-5630eafd2fd0",
+      "4281efd9-fd2d-11f1-adc5-dea529fa9c73",
+      "42a85fc6-fd2d-11f1-bdd3-0208bd2ef3db",
+      "42b452d2-fd2d-11f1-a88e-5630eafd2fd0",
+      "596087f5-e0e8-11f1-a932-72ae03d4ea3d",
+      "64fc88bd-e0e7-11f1-a932-72ae03d4ea3d",
+      "65b889dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "667488dd-e0e7-11f1-a932-72ae03d4ea3d",
+      "67328a0d-e0e7-11f1-a932-72ae03d4ea3d",
+      "67ed0620-e0e7-11f1-a932-72ae03d4ea3d",
+      "6cf5e65e-fd2c-11f1-8add-ee617803fc52",
+      "6d94afaa-fd2c-11f1-8add-ee617803fc52",
+      "6e147255-fd2c-11f1-8add-ee617803fc52",
+      "84e9e6f7-e0e7-11f1-a932-72ae03d4ea3d",
+      "d9952f01-e0e6-11f1-a932-72ae03d4ea3d",
+      "dac0bf45-e0e6-11f1-a932-72ae03d4ea3d",
+      "db579442-e0e6-11f1-a932-72ae03d4ea3d"
+    ],
+    "sampledAt": "2026-12-21T10:57:50.187226+00:00"
+  },
+  "payments": [
+    {
+      "traceId": "7eb4885d81ed43e8a0a7c4225f156d42",
+      "transactionId": "a4bc6ae9-4da6-4352-b30b-ca7a0abc8baf",
+      "atMs": 1797850601728
+    },
+    {
+      "traceId": "12d7370fbe1c47c4b08153b63e1de688",
+      "transactionId": "38e00252-6dd8-4a33-a0a4-9ceb10eb9983",
+      "atMs": 1797850602140
+    },
+    {
+      "traceId": "b9d83dc492f940798f672829b6c8deca",
+      "transactionId": "8e3094a2-0d2e-4b06-acab-35ffc7f67dd0",
+      "atMs": 1797850602384
+    },
+    {
+      "traceId": "5956848a4b494023b07db0568e892283",
+      "transactionId": "ed4f78be-575b-4c39-b561-a0f34c2d65c7",
+      "atMs": 1797850616796
+    },
+    {
+      "traceId": "50a57fbf2aae4b72bba90355e37cb659",
+      "transactionId": "8508547f-33fb-4210-8310-d9389c3b2767",
+      "atMs": 1797850617359
+    },
+    {
+      "traceId": "5e325c8bf4c74ef8b0f72586fa5a5b2e",
+      "transactionId": "d868b876-1233-47e7-96de-845a41d26778",
+      "atMs": 1797850618354
+    },
+    {
+      "traceId": "9a6e290c347041919b9c30568cd6890f",
+      "transactionId": "e3a2ae7f-9512-4f8b-8200-0be27cf67bb0",
+      "atMs": 1797850625649
+    },
+    {
+      "traceId": "9952334811904a7d9f416488014f1556",
+      "transactionId": "d3b7168a-8067-4c64-b243-8cd9601b6044",
+      "atMs": 1797850625902
+    },
+    {
+      "traceId": "d6735cdae2294cf4ac686bc0079756a9",
+      "transactionId": "c2af4c43-842f-4ae3-b4d1-350d25a08a94",
+      "atMs": 1797850625975
+    }
+  ],
+  "group": "GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID\naccounting      orders          0          12              12              0               rdkafka-8f65a3b4-c877-412c-8f89-95fd0043b92b /10.42.0.35     rdkafka",
+  "probesAfter": {
+    "t11-aa718c4f9b-0": {
+      "name": "t11-aa718c4f9b-0",
+      "uid": "353b5f38-e996-4e80-bb7f-7ec0fdb9a251",
+      "ip": "10.42.0.37",
+      "container": "containerd://1d51f766f0d3d03f8f52912b421617e735ab45d61d54edffc567ea74afba8960",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-aa718c4f9b-1": {
+      "name": "t11-aa718c4f9b-1",
+      "uid": "8a2c29be-9d3e-46cf-86a6-1823777e5f52",
+      "ip": "10.42.0.38",
+      "container": "containerd://6ed9cc2781de2eb77bbe001f79d0f855cf3af452f48f6ebb2c0fdae249ab9f45",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    },
+    "t11-aa718c4f9b-2": {
+      "name": "t11-aa718c4f9b-2",
+      "uid": "12a810cb-3fed-4bc7-80f4-10832eb47af7",
+      "ip": "10.42.0.39",
+      "container": "containerd://46a3efff2418cc875646f67fb47d0d7fe20d94dcf8d6fd47952dce8bb3e0a0c6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 0
+    }
+  },
+  "appsAfter": {
+    "accounting": {
+      "name": "accounting-58c8f49bdb-p24b2",
+      "uid": "cd5f8216-52c3-4394-afce-53f6ef065764",
+      "ip": "10.42.0.35",
+      "container": "containerd://61dc7c2138294283fc83e4616092f96c67350969b06b4aa9521fdf1644bd5591",
+      "image": "ghcr.io/open-telemetry/demo@sha256:24c7a4d180d510179e5f9cbc8cc962804ff5472ada52b9ce6536878d16442f99",
+      "restarts": 1
+    },
+    "astronomy-db": {
+      "name": "astronomy-db-5974b8f76c-sldwz",
+      "uid": "f337a429-44fe-4884-bc1d-64e29541ff80",
+      "ip": "10.42.0.26",
+      "container": "containerd://1b41605e4d493a5d3e943d382e09e5f3caa6da8a733973833f25589665540f3c",
+      "image": "docker.io/library/postgres@sha256:4cc13dede823cab4e05290c7fb3350fb4e599ecabd9b07e6706b5d5e8f5bc929",
+      "restarts": 1
+    },
+    "cart": {
+      "name": "cart-7997d7b45d-48cxs",
+      "uid": "5bc9b6af-8014-496d-8160-0828aa3f85f2",
+      "ip": "10.42.0.21",
+      "container": "containerd://42d3e93891c96163c61acfb817e65f02a460ef6623aa7241f2adf724bb22b8c6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:4b1ecc263cd8b0d63ce7cd6e99012d4cac73a2d39721aad812f2608d1730e846",
+      "restarts": 1
+    },
+    "checkout": {
+      "name": "checkout-794fd6dff5-jp9r8",
+      "uid": "3166b29c-763c-4bb8-a42c-e7c34cc979dd",
+      "ip": "10.42.0.27",
+      "container": "containerd://8ef422513201d52dffba86281f33e8313d976c21fb7dfdf09585112dbbf8e9a6",
+      "image": "ghcr.io/open-telemetry/demo@sha256:5835cc2c382533bc5532c4958f9fbbc93ae38a4090dd66d7ddafdf00a5b359be",
+      "restarts": 2
+    },
+    "currency": {
+      "name": "currency-77cd96bf9d-t2424",
+      "uid": "42732b45-c6e0-4c4e-b7b1-606cf021bca3",
+      "ip": "10.42.0.22",
+      "container": "containerd://676380373643e9457c40b94cd2730067a866f407e2d41dff918b04506f26c7d9",
+      "image": "ghcr.io/open-telemetry/demo@sha256:6bfc08ad09cca353e211ef478b150ebd9c9d360385fe86f4c432a816692eb8ce",
+      "restarts": 1
+    },
+    "email": {
+      "name": "email-55bc9d5779-s9g9f",
+      "uid": "cd11e94c-96e7-46ce-9cdf-9f8e604033b5",
+      "ip": "10.42.0.33",
+      "container": "containerd://4def893d68f0428d29c2051fffa19f40454d8df9bc35bd5d4f4dcfa71bf43784",
+      "image": "ghcr.io/open-telemetry/demo@sha256:c69d721733f5c99fb259b5739cb71639a1a308903f58f42bfeea25820eb14fab",
+      "restarts": 1
+    },
+    "flagd": {
+      "name": "flagd-7fffb4df9f-b47sx",
+      "uid": "65f9d5cc-4445-459f-9fae-c05b4e89b190",
+      "ip": "10.42.0.25",
+      "container": "containerd://d26a0784f6760003d7d150b37473035d6de57dad5b902cabde69620e62dc3112",
+      "image": "ghcr.io/open-feature/flagd@sha256:128e5f6a0d34dc3224c762167997db767b034c0bd660db15a42fc487b5df0541",
+      "restarts": 1
+    },
+    "kafka": {
+      "name": "kafka-74dcbf58c7-w5xvj",
+      "uid": "84969a3b-a368-4048-a4d1-e08a8e3b6073",
+      "ip": "10.42.0.32",
+      "container": "containerd://a32cdd4bf2680649fcef5f790be62380c3cc23b3d793474899012f93c37bfc71",
+      "image": "ghcr.io/open-telemetry/demo@sha256:626584c8e41a5f93cb74c82554d137809b0304a74272c0a9724fdfec7d76c9c2",
+      "restarts": 5
+    },
+    "payment": {
+      "name": "payment-8478ff598b-v2b7w",
+      "uid": "da429910-1cb9-4a09-846f-1ead84cf634f",
+      "ip": "10.42.0.31",
+      "container": "containerd://dabf786f89d0365ff7dcdfc9ac4bad399b0224fd8618ce86d7f62f97e06a16a1",
+      "image": "ghcr.io/open-telemetry/demo@sha256:3f9e0b47920817c98f950a02f7deedd4b32917e9bc5dd82bd49b2b6b2dba7751",
+      "restarts": 1
+    },
+    "product-catalog": {
+      "name": "product-catalog-68f7ff576-fxps5",
+      "uid": "b5181f5b-2bd9-4753-abd0-123f73feed0a",
+      "ip": "10.42.0.29",
+      "container": "containerd://f92f707f5ff840aba12201773499aabf0edd84eb4f9a39c72ff942f04fc5150f",
+      "image": "ghcr.io/open-telemetry/demo@sha256:ab877a13a0496a616b0dfe5bd5979c0afcb297d85811be7264e1c0b950f608d2",
+      "restarts": 4
+    },
+    "quote": {
+      "name": "quote-84d5cc8c84-925wq",
+      "uid": "c2bbb4bd-f342-46a5-93df-6318193f31ce",
+      "ip": "10.42.0.34",
+      "container": "containerd://422a6f0687f53dfee778e4ac97c54a25e23a3f121e15185be97da7bd2c964a24",
+      "image": "ghcr.io/open-telemetry/demo@sha256:b6ab106c25defd5072bcad7d22cdb7895bc7cf5a8fd9dd9f2c5c94d65b6bf5b5",
+      "restarts": 1
+    },
+    "shipping": {
+      "name": "shipping-6866f4f4fb-4tlrn",
+      "uid": "a5f1b963-9253-4198-9417-5878929cb145",
+      "ip": "10.42.0.30",
+      "container": "containerd://c8084cab5a3e6a0396d9c060b11b260ebc7f258a2d527a15c1a26c7096ed0222",
+      "image": "ghcr.io/open-telemetry/demo@sha256:9ac833f24c4976202be61308d7d53038882c13b793029a8fd59d39bb9fadd674",
+      "restarts": 1
+    },
+    "valkey-cart": {
+      "name": "valkey-cart-574b949dd9-djwmp",
+      "uid": "bbe063e7-1d06-4623-bae4-f8b422f79589",
+      "ip": "10.42.0.23",
+      "container": "containerd://84e1ba57f326ae3bad688cbe3a3f0f022a39802ba371c40a7a4d3d37c7f7192c",
+      "image": "ghcr.io/valkey-io/valkey@sha256:b559f9babc64e52c9eefc8734e392707cebf4264be7acf5f7b69ba484e053367",
+      "restarts": 1
+    }
+  },
+  "endedAt": "2026-12-21T10:57:54.212578+00:00",
+  "probesRemoved": true
+}

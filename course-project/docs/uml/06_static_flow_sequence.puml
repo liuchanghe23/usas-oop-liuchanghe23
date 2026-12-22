@@ -1,0 +1,73 @@
+@startuml
+!include _style.puml
+title
+模板、画像 → 匹配 → 审核计划：对象协作时序
+与当前 TransferController / MatchingService / PlanningService 对应
+end title
+actor "调用者" as User
+participant "TransferController" as Web
+participant "TemplateService" as Templates
+participant "ProfileService" as Profiles
+participant "MatchingService" as Matching
+participant "RuleRegistry" as Rules
+participant "PredicateEvaluator" as Evaluator
+participant "PlanningService" as Planning
+database "SnapshotStore\nJSON 文件快照" as Store
+User -> Web : importTemplates(ImportRequest)
+Web -> Templates : importMarkdown(markdown)
+Templates -> Store : put("templates", key, template)
+Store --> Templates : created
+Templates --> Web : List<Imported>
+Web --> User : 导入结果
+User -> Web : profile(ProfileInput)
+Web -> Profiles : create(input)
+Profiles -> Profiles : 校验证据、组件和边的引用
+Profiles -> Store : put("profiles", id, profile)
+Profiles --> Web : Profile
+Web --> User : profileId
+User -> Web : match(MatchRequest)
+Web -> Matching : match(request)
+Matching -> Templates : get(templateId, templateVersion)
+Templates -> Store : get("templates", key, Template.class)
+Store --> Templates : Template
+Templates --> Matching : Template
+Matching -> Profiles : get(profileId)
+Profiles -> Store : get("profiles", id, Profile.class)
+Store --> Profiles : Profile
+Profiles --> Matching : Profile
+Matching -> Rules : find(template)
+Rules --> Matching : JsonNode / null
+alt 找到对应模板版本与摘要的规则
+  loop 枚举角色绑定并评估每项条件
+    Matching -> Evaluator : evaluate(predicate, roles, profile.snapshot)
+    Evaluator --> Matching : Assessment(TRUE / FALSE / UNKNOWN)
+  end
+else 尚无对应规则
+  Matching -> Matching : 保留 UNKNOWN 与规则缺口
+end
+Matching -> Store : put("matches", id, match)
+Matching --> Web : Match
+Web --> User : matchId、绑定和条件结果
+opt 匹配结果包含可选绑定（例如 T10 / T11）
+User -> Web : plan(PlanRequest)
+Web -> Planning : plan(request)
+Planning -> Matching : get(matchId)
+Matching -> Store : get("matches", id, Match.class)
+Store --> Matching : Match
+Matching --> Planning : Match
+Planning -> Profiles : get(match.profileId)
+Profiles -> Store : get("profiles", id, Profile.class)
+Store --> Profiles : Profile
+Profiles --> Planning : Profile
+Planning -> Evaluator : fact(profile, subject, key)
+Evaluator --> Planning : Fact / null
+Planning -> Planning : 计算参数、核对负载与能力、收集 blockers
+Planning -> Store : put("plans", id, plan)
+Planning --> Web : Plan
+Web --> User : executionEnabled=false\nconclusion=NOT_EVALUATED...
+end
+note over Planning, Store
+  至此生成审核计划；本时序没有执行故障或产生动态结论。
+  T11 真实诊断由独立脚本通过 HTTP 调用原故障调度器完成。
+end note
+@enduml

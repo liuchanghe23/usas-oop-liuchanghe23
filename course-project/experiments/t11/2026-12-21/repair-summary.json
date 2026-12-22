@@ -1,0 +1,53 @@
+{
+  "mode": "repair",
+  "verdict": "PROTECTED",
+  "elapsedSeconds": 304.651,
+  "recoverySeconds": 45,
+  "cleanupStatus": "RESTORED",
+  "baselineDelivered": 3,
+  "controlsDelivered": 3,
+  "orders": [
+    {
+      "orderId": "58587aca-fd2e-11f1-87fb-b6ce08cb16c1",
+      "traceId": "06ad02ee1a1648d38b365ab641b696ab",
+      "transactionId": "07250b67-4b42-42ea-b488-905e55fb202e",
+      "probe": "t11-7a5b88fde0-0",
+      "clientTimedOut": true,
+      "dropped": 96,
+      "terminalFailure": true,
+      "terminalSeconds": 301.62,
+      "kafkaOffset": 22,
+      "inAccounting": true,
+      "retryConfirmed": true,
+      "verdict": "PROTECTED"
+    },
+    {
+      "orderId": "58d92976-fd2e-11f1-ba4e-268d442b2457",
+      "traceId": "f0da2fa88ed14dfda42349d4d6e4be38",
+      "transactionId": "ed5907ab-7f59-4a0a-ba6d-d18b70b0f226",
+      "probe": "t11-7a5b88fde0-1",
+      "clientTimedOut": true,
+      "dropped": 96,
+      "terminalFailure": true,
+      "terminalSeconds": 301.623,
+      "kafkaOffset": 23,
+      "inAccounting": true,
+      "retryConfirmed": true,
+      "verdict": "PROTECTED"
+    },
+    {
+      "orderId": "59709d49-fd2e-11f1-b9de-264bbff84591",
+      "traceId": "8a91e3b23c4e4cb98eec1d45b6ba9baf",
+      "transactionId": "7a20944f-9ae6-4b24-83ae-06548a424879",
+      "probe": "t11-7a5b88fde0-2",
+      "clientTimedOut": true,
+      "dropped": 95,
+      "terminalFailure": true,
+      "terminalSeconds": 301.624,
+      "kafkaOffset": 21,
+      "inAccounting": true,
+      "retryConfirmed": true,
+      "verdict": "PROTECTED"
+    }
+  ]
+}

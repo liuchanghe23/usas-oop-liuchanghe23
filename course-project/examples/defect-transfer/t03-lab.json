@@ -1,0 +1,135 @@
+{
+  "systemId": "otel-demo-t03",
+  "revision": "dedc0178918e260823323b8d95005a8cb924b007",
+  "environment": "DEPLOYMENT",
+  "entities": [
+    {
+      "id": "caller",
+      "kind": "service",
+      "facts": {
+        "capability.sync_call": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "capability.timeout": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "timeoutMs": {
+          "value": 100,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "relay",
+      "kind": "service",
+      "facts": {
+        "capability.sync_call": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "capability.timeout": {
+          "value": true,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "timeoutMs": {
+          "value": 300,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "maxAttempts": {
+          "value": 1,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "propagatesDeadline": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        },
+        "checksCancellation": {
+          "value": false,
+          "certainty": "CONFIRMED",
+          "evidenceIds": [
+            "config",
+            "runtime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quote",
+      "kind": "service",
+      "facts": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "caller",
+      "to": "relay",
+      "type": "SYNC_CALL",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    },
+    {
+      "from": "relay",
+      "to": "quote",
+      "type": "SYNC_CALL",
+      "certainty": "CONFIRMED",
+      "evidenceIds": [
+        "config",
+        "runtime"
+      ]
+    }
+  ],
+  "facts": {},
+  "evidence": [
+    {
+      "id": "config",
+      "kind": "SOURCE",
+      "scope": "oop-t11/t03",
+      "locator": "scripts/verify_t03.py",
+      "detail": "实验客户端和独立 HTTP 中间层；中间层仅在拿到报价后检查断连。"
+    },
+    {
+      "id": "runtime",
+      "kind": "RUNTIME",
+      "scope": "oop-t11/t03",
+      "locator": "experiments/five/2026-12-22/t03.json",
+      "detail": "核对目标、镜像和实际参数；动态结论未作为匹配输入。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+@startuml
+!include _style.puml
+title
+4.2 缺陷迁移：关键服务类协作
+当前实现 · 主要关联
+end title
+class TransferController <<RestController>> {
+  + importTemplates(request : ImportRequest) : Object
+  + profile(request : ProfileInput) : Object
+  + sources(request : Request) : Object
+  + match(request : MatchRequest) : Object
+  + plan(request : PlanRequest) : Object
+}
+together {
+  class TemplateService <<Service>> {
+    + importMarkdown(markdown : String) : List<Imported>
+    + get(id : String, version : int) : Template
+  }
+  class ProfileService <<Service>> {
+    + create(input : ProfileInput) : Profile
+    + get(id : String) : Profile
+  }
+  class SourceHintService <<Service>> {
+    + extract(request : Request) : Result
+  }
+}
+together {
+  class MatchingService <<Service>> {
+    + match(request : MatchRequest) : Match
+    + get(id : String) : Match
+  }
+  class PlanningService <<Service>> {
+    + plan(request : PlanRequest) : Plan
+    + get(id : String) : Plan
+  }
+}
+together {
+  class PredicateEvaluator <<Component>> {
+    + evaluate(...) : Assessment
+    + fact(...) : Fact
+  }
+  class RuleRegistry <<Component>> {
+    - rules : JsonNode
+    + find(template : Template) : JsonNode
+    + all() : JsonNode
+  }
+  class SnapshotStore <<Component>> {
+    - root : Path
+    + put(kind : String, id : String, value : Object) : boolean
+    + get(kind : String, id : String, type : Class<T>) : T
+    + list(kind : String) : List<JsonNode>
+  }
+}
+TransferController --> TemplateService : templates
+TransferController --> ProfileService : profiles
+TransferController --> SourceHintService : sources
+TransferController --> MatchingService : matching
+TransferController --> PlanningService : planning
+SourceHintService -[norank]-> ProfileService : profiles
+PlanningService -[norank]-> MatchingService : matches
+MatchingService --> PredicateEvaluator : evaluator
+MatchingService --> RuleRegistry : registry
+TemplateService --> SnapshotStore : store
+ProfileService --> SnapshotStore : store
+note bottom of SnapshotStore
+  TemplateService、ProfileService、MatchingService、PlanningService
+  均持有 SnapshotStore；这里仅画前两条存储关联。
+end note
+note bottom of PlanningService
+  当前只生成审核用抽象计划：executionEnabled=false。
+  尚未持有或调用故障调度服务。
+end note
+legend bottom left
+  实线箭头：持有对象的字段，由构造器注入。
+  总览只画主要关联；完整字段依赖见 README 中的对应表。
+  Service / Component 是 Spring 注解标记，不表示继承。
+  ... 表示省略方法参数，record 及规则细节见后续分图。
+endlegend
+@enduml

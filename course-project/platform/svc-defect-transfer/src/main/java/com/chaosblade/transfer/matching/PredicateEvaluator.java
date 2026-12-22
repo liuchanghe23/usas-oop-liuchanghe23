@@ -23,6 +23,17 @@ public class PredicateEvaluator {
               roles.get(rule.path("subject").asText()),
               rule.path("key").asText(),
               rule.get("value"));
+      case "AT_LEAST" -> {
+        String subject = roles.get(rule.path("subject").asText());
+        String key = rule.path("key").asText();
+        Fact f = fact(p, subject, key);
+        if (!positive(f)) yield Assessment.unknown(subject + "." + key + " (positive integer)");
+        long minimum = rule.path("value").asLong();
+        yield new Assessment(
+            f.value().longValue() >= minimum ? Truth.TRUE : Truth.FALSE,
+            f.evidenceIds(), List.of(), subject + "." + key + " >= " + minimum);
+      }
+      case "TIMEOUT_INVERSION" -> timeoutInversion(roles, p);
       case "RELATION" ->
           relation(
               p,
@@ -38,6 +49,25 @@ public class PredicateEvaluator {
       case "NOT" -> evaluate(rule.path("operand"), roles, p).not();
       default -> throw new IllegalStateException("Unregistered operational predicate");
     };
+  }
+
+  private static boolean positive(Fact f) {
+    return f != null && f.certainty() == Certainty.CONFIRMED
+        && f.value().isIntegralNumber() && f.value().canConvertToLong() && f.value().longValue() > 0;
+  }
+
+  private Assessment timeoutInversion(Map<String, String> roles, ProfileInput p) {
+    Fact caller = fact(p, roles.get("caller"), "timeoutMs");
+    Fact callee = fact(p, roles.get("callee"), "timeoutMs");
+    Fact attempts = fact(p, roles.get("callee"), "maxAttempts");
+    if (!positive(caller) || !positive(callee) || !positive(attempts))
+      return Assessment.unknown("Confirm caller.timeoutMs, callee.timeoutMs and callee.maxAttempts");
+    var budget = callee.value().bigIntegerValue().multiply(attempts.value().bigIntegerValue());
+    var refs = List.of(caller, callee, attempts).stream()
+        .flatMap(f -> f.evidenceIds().stream()).distinct().toList();
+    return new Assessment(
+        caller.value().bigIntegerValue().compareTo(budget) <= 0 ? Truth.TRUE : Truth.FALSE,
+        refs, List.of(), caller.value() + " ms <= " + budget + " ms");
   }
 
   public Fact fact(ProfileInput p, String subject, String key) {

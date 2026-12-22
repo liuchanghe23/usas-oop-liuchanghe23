@@ -1,0 +1,94 @@
+@startuml
+!include _style.puml
+title 4.2 实验计划与执行约束：关键类图
+class PlanningService <<Service>> {
+  + plan(request : PlanRequest) : Plan
+  + get(id : String) : Plan
+  - positiveFact(...) : Long
+  - parameter(...) : Parameter
+}
+class PlanRequest <<record>> {
+  - matchId : String
+  - bindingIndex : int
+  - strategy : String
+  - catalog : Catalog
+  - workload : Workload
+  - limits : Limits
+}
+class Plan <<record>> {
+  - id : String
+  - matchId : String
+  - bindingIndex : int
+  - profileId : String
+  - readiness : String
+  - reviewInputsComplete : boolean
+  - executionEnabled : boolean
+  - blockers : List<Blocker>
+  - faultType : String
+  - targets : Map<String, String>
+  - injectPoint : String
+  - strategy : String
+  - parameters : Map<String, Parameter>
+  - workload : Workload
+  - limits : Limits
+  - declaredCatalog : Catalog
+  - observations : List<Observation>
+  - steps : List<String>
+  - conclusion : String
+}
+class Parameter <<record>> {
+  - value : long
+  - unit : String
+  - evidenceIds : List<String>
+  - derivation : String
+}
+class Blocker <<record>> {
+  - code : String
+  - detail : String
+}
+class Workload <<record>> {
+  - description : String
+  - businessKey : String
+  - ratePerSecond : double
+  - requests : int
+}
+class Limits <<record>> {
+  - maxFaultDurationMs : long
+  - maxRatePerSecond : double
+  - maxRequests : int
+}
+class Catalog <<record>> {
+  - id : String
+  - version : String
+  - executorCapabilities : Set<String>
+  - observerCapabilities : Set<String>
+  - evidenceIds : List<String>
+}
+class Observation <<record>> {
+  - dimension : String
+  - rule : String
+  - capabilities : List<String>
+}
+PlanningService ..> PlanRequest : 接收
+PlanningService ..> Plan : 创建并保存
+PlanRequest "0..*" --> "1" Catalog : catalog
+PlanRequest "0..*" --> "1" Workload : workload
+PlanRequest "0..*" --> "1" Limits : limits
+Plan "0..*" --> "1" Catalog : declaredCatalog
+Plan "0..*" --> "1" Workload : workload
+Plan "0..*" --> "1" Limits : limits
+Plan "0..*" --> "0..*" Parameter : parameters
+Plan "0..*" --> "1..*" Blocker : blockers（当前实现）
+Plan "0..*" --> "4" Observation : observations（T10 / T11）
+note bottom of Plan
+  matchId + bindingIndex 定位 Match 中的一个 Binding。
+  当前固定 executionEnabled=false，conclusion 为 NOT_EVALUATED 前缀字符串。
+  始终记录 EXECUTION_ADAPTER_NOT_IMPLEMENTED 阻塞项。
+  Observation 是观察规则，尚未表示实际采集到的实验结果。
+end note
+legend bottom left
+  实线表示对象字段引用，虚线表示方法输入或创建依赖。
+  readiness / conclusion / strategy 当前均为 String，未实现对应枚举或结论类。
+  为阅读省略部分时间、版本元数据和 record 自动生成的访问器。
+endlegend
+@enduml
